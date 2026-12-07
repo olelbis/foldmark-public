@@ -11,7 +11,7 @@
 - Package verification, isolated native smoke and source reconstruction passed. The owner confirmed **Help → Report a Problem** opens the correct issue form.
 - Downloaded second-Mac opening/signing/edit/save/conflict/recovery, owner normal use of this exact candidate and co-creator marker/syntax review remain **open**, by explicit experimental-beta decision. Stable readiness and the final stable performance benchmark remain separate.
 
-The [beta.2/build 25 release](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) and its [installation guide](PUBLIC_BETA_INSTALLATION.md) remain available for historical reference and rollback.
+The [beta.2/build 25 release](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) and its [installation guide](PUBLIC_BETA_INSTALLATION.md) remain available for historical reference and rollback. See the [isolated beta.2 ↔ beta.3 results and rollback guidance](M5_PRIVATE_UPDATES.md#public-beta2-and-beta3-transition-evidence) for the exact packages and tested user state.
 
 ## Code, identity and contacts
 

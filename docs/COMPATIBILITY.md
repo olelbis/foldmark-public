@@ -67,7 +67,7 @@ Merged PR #93 integrates alpha.18/build 18 for [reproducible local packaging](PR
 
 The alpha.17 [header/About work](M4_APP_MENUS.md) is merged. Its new private ZIP is distinct from the preserved alpha.16 ZIP and does not expand platform support.
 
-[Private update/recovery guidance](private-package/UPDATE-RECOVERY.txt) and [M5 evidence](M5_PRIVATE_UPDATES.md) now cover the original alpha.16 ↔ alpha.17 pair on disposable data. This establishes no other downgrade pair. Future ZIPs must include the canonical instructions and manifest hashes; the existing ZIPs remain unchanged.
+[Private update/recovery guidance](private-package/UPDATE-RECOVERY.txt) and [M5 evidence](M5_PRIVATE_UPDATES.md) now cover the original alpha.16 ↔ alpha.17 pair on disposable data. The [public beta.2/build 25 ↔ beta.3/build 26 exercise](M5_PRIVATE_UPDATES.md#public-beta2-and-beta3-transition-evidence) separately verified cross-version draft recovery, saved Markdown and relative assets, Recent entries and the sidebar preference on the reference Mac. The two results apply to their exact pairs. Future ZIPs must include the canonical instructions and manifest hashes; the existing ZIPs remain unchanged.
 
 The existing evaluation package retains its own proprietary terms, NDA reference and third-party notices. Complete recipient authorization and signed legal-party/build fields before restricted delivery. Do not silently replace the package or its checksum with a newer build. See [licensing](../LICENSING.md) and [private packaging](PRIVATE_PACKAGING.md).
 
