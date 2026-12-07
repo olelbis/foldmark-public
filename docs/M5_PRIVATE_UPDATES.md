@@ -1,6 +1,6 @@
 # M5 — Private package updates, recovery and rollback
 
-Merged in PR #91 (private archive) as `47a3e0c` on 27 November 2026. The owner confirmed integration. Local evidence below remains tied to the original alpha.16/17 packages; Actions was disabled and no PR CI ran.
+Merged in PR #91 (private archive) as `47a3e0c` on 27 November 2026. The owner confirmed integration. The November evidence is tied to the original alpha.16/17 packages. Actions was disabled for that PR.
 
 This bounded M5 slice prepares manual maintenance of private macOS packages while real alpha use continues. It does not close the stable installation/signing gate, second-Mac acceptance, real-writing feedback or co-creator syntax review. Performance benchmarking remains the final stable-candidate task. No app code, dependency, document format or product version changes.
 
@@ -45,10 +45,40 @@ During the run, a save-panel field interpreted a pasted full path as a colon-con
 
 Final fixture SHA-256: `4b33046b27fde5506c741eb73387cbb953c7714521ffe2b0f4a6f76bf5e9ba72`. Recovered UTF-8 text SHA-256: `91fe24ff5e674147734c3a62e2b0812568077e6476a523d01fe1dd55be3fd183`. Image SHA-256: `461997b0750ee52b80433e247b14470f91669b93e7eb299678f21c704bf9883b`. Fixture and operational evidence are disposable local material, not personal documents or a new shipped test harness.
 
+## Public beta.2 and beta.3 transition evidence
+
+On 7–8 December 2026, the published ZIPs were downloaded and checked against their published SHA-256 files before extraction. Both extracted bundles passed strict local signature verification. The native exercise ran on Apple Silicon, macOS 26.7.3 (25G342).
+
+| Package | Clean source | Published ZIP SHA-256 |
+| --- | --- | --- |
+| [Beta.2 / build 25](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) | `f86ce951f5242c1f84a746357cb49710655e6e50` | `65e17d71914a96979d5fc1283613a48630cf87f48ed2d74d36665d476f55f774` |
+| [Beta.3 / build 26](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.3) | `6e15424eb1b42d0f7dc0633455e6ad0da337196a` | `bbe9960b79e83f5381d3fac643d281b95ef2129bb922f657b3c7f411b7ec4ce3` |
+
+Both builds used the same disposable process home, Application Support and WebKit profile, with a sandbox denying access to the owner's home. Foundation ignored `TMPDIR` for the native single-instance lock, so the test used a temporary runtime shim that redirected only `NSTemporaryDirectory()`. The Foundation probe and each process's lock descriptor confirmed isolation. The downloaded binaries and their signatures were unchanged. The native file chooser can share system history. The test only selected disposable paths in it.
+
+The recovery store, document model, Recent file storage and sidebar preference code matched after normalizing the Go module rename. Native results covered both directions:
+
+| Step | Observed result |
+| --- | --- |
+| Prepare in beta.2 | Opened a disposable UTF-8 BOM/CRLF document with Japanese text, emoji, bold, an HTML comment and a relative image link. Saved one intended text change. Set Outline/collapsed and created a separate untitled draft. Checked its version-1 JSON, digest and owner-only file mode before terminating the disposable process to simulate a crash. |
+| Update to beta.3 | The native Recover dialog opened the beta.2 draft as unsaved, untitled text. Saved it to a new Markdown file and compared its exact UTF-8 bytes with the original snapshot. Outline/collapsed persisted. Recent reopened the saved document and beta.3 saved its own text change. Set Recent/expanded, created a beta.3 draft and checked its bytes before simulating another exit. |
+| Roll back to beta.2 | The native Recover dialog opened the beta.3 draft. The separate Markdown rescue file matched its exact bytes. Recent/expanded and the original Recent entries persisted. The new rescue file also appeared in Recent after save. Beta.2 reopened the beta.3-edited document and saved the intended rollback edit. The final document retained its BOM, all seven CRLF line endings and the original relative path. The recovery file was cleared after save. |
+| Confirm the relative asset | The first image fixture had an invalid PNG checksum. Repeated the relevant open, render and save checks in beta.3 and beta.2 with a valid PNG. Both displayed the asset and both saves left its exact bytes intact. |
+
+Final document SHA-256 `e3d338149bae70a5ef65408a7d1e5f39026da62d578f2ef085e45451aa6d0c5d`. Valid relative image SHA-256 `c3b15dac49849f5e510ccde9c0ca51c1a0f6672401be69776bc3723c73715139`. The app in use and real documents, settings and drafts were outside the exercise.
+
+### Rollback guidance for this pair
+
+1. Recover and save any pending work to a new Markdown file with the build that produced it. Quit every Foldmark copy.
+2. Keep the latest documents and assets, a separate backup of user state, and both verified app packages. Replace only the app. Avoid restoring an older user-state snapshot over newer work.
+3. Reopen a copy of the saved document and verify text, local assets and save/reopen before returning to normal use. If anything is missing or rejected, quit, retain both backups and return to the producing build.
+
+The result applies to this exact beta.2/build 25 and beta.3/build 26 pair, the exercised profile data and the stated Mac. Clean-machine Gatekeeper acceptance, the second Mac, signer changes and full backup restoration remain open. The standalone guide inside the published ZIPs retains its original bytes and historical alpha evidence.
+
 ## Evidence reused and limits
 
 Reuse [M2 recovery](M2_RECOVERY.md), [document safety / single-instance evidence](M3_DOCUMENT_SAFETY_REVIEW.md) and existing recovery/document/frontend regressions. This slice adds one bounded cross-version native exercise, not another general acceptance suite. Relevant existing tests and content/package checks are recorded in the work log.
 
-The result establishes the tested alpha.16/17 pair and scenarios only. It does not certify arbitrary downgrades, future schema changes, earlier licensing builds, every Markdown construct, corrupt-draft repair, a downloaded package on a second Mac, or a full Time Machine/user-profile restoration. Whole-folder backup restoration is a conservative procedure, not a claim that every macOS storage layout has been independently restored. Keep the producing build and seek diagnosis when uncertain. Previous builds do not become maintained security releases through this rollback check.
+The November result establishes the tested alpha.16/17 pair and scenarios only. It does not certify arbitrary downgrades, future schema changes, earlier licensing builds, every Markdown construct, corrupt-draft repair, a downloaded package on a second Mac, or a full Time Machine/user-profile restoration. Whole-folder backup restoration is a conservative procedure, not a claim that every macOS storage layout has been independently restored. Keep the producing build and seek diagnosis when uncertain. Previous builds do not become maintained security releases through this rollback check.
 
-Future package owners must review format changes and update this guide's supported pair/evidence before claiming another transition. Never infer downgrade safety from SemVer or identical JSON version numbers. Actions remains disabled through 7 December 2026 inclusive and must not be automatically re-enabled afterward without a verified hard zero-overage limit or a new owner instruction.
+Future package owners must review format changes and update this guide's supported pair/evidence before claiming another transition. Never infer downgrade safety from SemVer or identical JSON version numbers.
