@@ -20,7 +20,9 @@ import (
 // Host injects native dialogs/events; the frontend never supplies filesystem paths.
 type Host struct {
 	// ApplicationAction performs only fixed macOS Hide/Hide Others/Show All menu commands.
-	ApplicationAction  func(string)
+	ApplicationAction func(string)
+	// OpenBrowser is used by native menu commands with fixed destinations.
+	OpenBrowser        func(context.Context, string)
 	Open               func(context.Context) (string, error)
 	OpenTemplate       func(context.Context) (string, error)
 	OpenSnippet        func(context.Context) (string, error)

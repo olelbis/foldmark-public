@@ -49,6 +49,8 @@ The first command is mandatory immediately after creating each topic branch. Run
 
 ## Contribute and contact
 
+In beta.3 and later, choose **Help → Report a Problem** to open the bug report form. Find your version and build in **Foldmark → About Foldmark**.
+
 Use [GitHub Issues](https://github.com/olelbis/foldmark-public/issues) for questions, reproducible bugs and feature proposals. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a PR: topic branches, GPL-compatible contributions, relevant local checks and review are required; main is protected with review required for contributors and a permanent PR-only review bypass for owner olelbis. Force pushes/deletion stay blocked for everyone, including the owner. CI is maintainer-controlled; do not dispatch/rerun workflows without approval, incur paid usage or claim checks passed without results.
 
 For vulnerabilities use [Security → Report a vulnerability](https://github.com/olelbis/foldmark-public/security/advisories/new); read [SECURITY.md](SECURITY.md). No public exploit details, personal documents, drafts or credentials. Project contacts use GitHub only: no personal email, phone, messaging account or external contact form.

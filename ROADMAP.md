@@ -268,6 +268,8 @@ Once an alpha is runnable and passes the applicable gates, review publication wi
 
 **Outcome:** a user can install and trust the agreed initial feature set.
 
+- [ ] Make beta feedback easier to reproduce with an English bug report form and a **Help → Report a Problem** entry in beta.3/build 26. Confirm the menu opens the public form and that the form requires version, macOS and reproduction steps.
+
 **Beta-entry assessment, 3 December 2026 (integrated in PR #105 (private archive)):** [existing evidence and actual remaining gates](docs/M5_BETA_ENTRY.md) support proposing an internal beta candidate; no new implementation blocker is identified in the reviewed records. Co-creator review and downloaded second-Mac acceptance remain open. No beta declaration, stable-gate waiver or candidate preparation is implied.
 
 - [x] Prepare the independent local public-source beta.2/build25 snapshot and new GPL app/source ZIPs, receipts/checksums, byte-identical repeat packaging, source reconstruction and isolated native smoke. [Exact identity and limits](docs/M5_PUBLIC_BETA2_CANDIDATE.md): clean root `f86ce951f524`; documentation integrated in PR #110 (private archive) as `61c1cc9`, without a new CI result; installed app unchanged. No public repository, upload or publication; existing acceptance/activation gates remain open.

@@ -51,8 +51,28 @@ func TestNativeConfiguration(t *testing.T) {
 		if shell.Smoke() {
 			t.Fatal("normal launch enables smoke")
 		}
-		config.OnStartup(context.Background())
-		config.OnDomReady(context.Background())
+		ctx := context.Background()
+		opened := ""
+		shell.host.OpenBrowser = func(got context.Context, url string) {
+			if got != ctx || opened != "" {
+				t.Fatal("unexpected browser invocation")
+			}
+			opened = url
+		}
+		help := config.Menu.Items[len(config.Menu.Items)-1]
+		if help.Label != "Help" || help.SubMenu == nil || len(help.SubMenu.Items) != 1 || help.SubMenu.Items[0].Label != "Report a Problem" {
+			t.Fatal("missing Help → Report a Problem")
+		}
+		help.SubMenu.Items[0].Click(nil)
+		if opened != "" {
+			t.Fatal("report link opened before native startup")
+		}
+		config.OnStartup(ctx)
+		help.SubMenu.Items[0].Click(nil)
+		if opened != "https://github.com/olelbis/foldmark-public/issues/new?template=bug_report.yml" {
+			t.Fatalf("unexpected report destination: %q", opened)
+		}
+		config.OnDomReady(ctx)
 		shell.ReportReady(Report{OK: false, Error: "ignored outside smoke"})
 		config.OnShutdown(context.Background())
 		return nil

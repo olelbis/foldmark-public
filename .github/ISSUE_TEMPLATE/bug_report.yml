@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: GPL-3.0-only
+name: Bug report
+description: Report a reproducible problem in Foldmark.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Use a disposable example and remove personal or confidential content. For security issues, use [private vulnerability reporting](https://github.com/olelbis/foldmark-public/security/advisories/new).
+  - type: input
+    id: foldmark-version
+    attributes:
+      label: Foldmark version and build
+      description: Copy the version, build number, and source revision from Foldmark → About Foldmark.
+      placeholder: v0.1.0-beta.2 (build 25, f86ce951f524)
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      description: Find your version in the Apple menu → About This Mac.
+      placeholder: macOS 26.7.3
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: List the steps in order. Include a small disposable Markdown example when it helps reproduce the problem.
+      placeholder: |
+        1. Open a new document.
+        2. Enter the example text.
+        3. Choose the menu command.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true

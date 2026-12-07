@@ -33,3 +33,14 @@ func (s *Shell) applicationMenu() *menu.MenuItem {
 	result.AddText("Quit Foldmark", keys.CmdOrCtrl("q"), func(*menu.CallbackData) { s.quit(s.context()) })
 	return menu.SubMenu("Foldmark", result)
 }
+
+// helpMenu opens the public bug report form only after the native menu is selected.
+func (s *Shell) helpMenu() *menu.MenuItem {
+	result := menu.NewMenu()
+	result.AddText("Report a Problem", nil, func(*menu.CallbackData) {
+		if ctx := s.context(); ctx != nil && s.host.OpenBrowser != nil {
+			s.host.OpenBrowser(ctx, "https://github.com/olelbis/foldmark-public/issues/new?template=bug_report.yml")
+		}
+	})
+	return menu.SubMenu("Help", result)
+}

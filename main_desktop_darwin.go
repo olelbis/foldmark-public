@@ -36,6 +36,7 @@ func main() {
 func nativeHost(smoke bool) desktop.Host {
 	return desktop.Host{
 		ApplicationAction: applicationAction,
+		OpenBrowser:       runtime.BrowserOpenURL,
 		Open: func(ctx context.Context) (string, error) {
 			return runtime.OpenFileDialog(ctx, runtime.OpenDialogOptions{
 				Title:   "Open Markdown",
