@@ -1,0 +1,86 @@
+name: Desktop shell checks
+
+on:
+  pull_request:
+    paths-ignore:
+      - 'AUTHORS.md'
+      - 'README.md'
+      - 'CHANGELOG.md'
+      - 'ROADMAP.md'
+      - 'CONTRIBUTING.md'
+      - 'LICENSING.md'
+      - 'docs/**'
+      - 'site/**'
+      - 'scripts/site_tools.py'
+      - 'tests/test_site_tools.py'
+  workflow_dispatch:
+
+concurrency:
+  group: desktop-shell-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  macos-shell:
+    # Hosted build/smoke only; the supported-Mac acceptance remains macOS 26.7.3.
+    name: macOS hosted build and smoke
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      CGO_CFLAGS: '-mmacosx-version-min=26.7.1'
+      CGO_LDFLAGS: '-mmacosx-version-min=26.7.1 -framework UniformTypeIdentifiers'
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5 (Node 24)
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.19.0'
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: |
+            go.sum
+            tools/wails/go.sum
+      - name: Set up pinned pnpm
+        run: npm install --global pnpm@11.25.0
+      - name: Build the native bundle with the pinned patched CLI
+        run: make desktop
+      - name: Cover all owned Go sources including the native entry point
+        run: |
+          test -z "$(gofmt -l main_desktop_darwin.go assets/brand/brand.go cmd internal frontend/assets.go)"
+          go test -race -tags 'desktop production' -coverprofile=go-desktop-coverage.out ./...
+          go vet -tags 'desktop production' ./...
+          go mod verify
+          go -C tools/wails mod verify
+          go tool cover -func=go-desktop-coverage.out
+          awk '
+            NR > 1 { total += $2; hit += ($3 > 0 ? $2 : 0) }
+            /\/internal\/(appserver|desktop|documents|recovery)\// { critical += $2; criticalHit += ($3 > 0 ? $2 : 0) }
+            END { if (!total || !critical || hit / total < 0.80 || criticalHit / critical < 0.90) exit 1 }' go-desktop-coverage.out
+      - name: Scan application and build tool
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
+          govulncheck -tags 'desktop,production' ./...
+          govulncheck -mode binary build/bin/wails
+      - name: Smoke-test the actual macOS webview and packaged process
+        run: |
+          python3 - <<'PYCODE'
+          import subprocess
+          # The packaged app also saves/reopens exact UTF-8 fixtures in an isolated temporary directory.
+          subprocess.run(['build/bin/Foldmark.app/Contents/MacOS/Foldmark', '-smoke'], check=True, timeout=60)
+          PYCODE
+          codesign --verify --deep --strict build/bin/Foldmark.app
+      - name: Preserve native coverage
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-shell-evidence
+          path: go-desktop-coverage.out
+          if-no-files-found: warn
+          retention-days: 7

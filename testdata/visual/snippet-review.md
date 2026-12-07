@@ -1,0 +1,3 @@
+- [ ] Review the timeline
+- [ ] Confirm the action owner
+- [ ] Share the verified outcome

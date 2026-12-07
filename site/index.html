@@ -1,0 +1,417 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Foldmark beta.2: a local visual Markdown editor for Apple Silicon Macs. GPL-3.0-only code. Technical beta with recipient-local signing; publication preview.">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="theme-color" content="#0d1117">
+    <title>
+      Foldmark — Write naturally. Keep Markdown.
+    </title>
+    <link rel="icon" href="assets/app-icon.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header wrap">
+      <a class="brand" href="#home" aria-label="Foldmark home">
+        <img src="assets/app-icon.png" alt="" width="36" height="36">
+        Foldmark
+        <span class="brand-dot">
+          .
+        </span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#experience">
+          The idea
+        </a>
+        <a href="#roadmap">
+          Roadmap
+        </a>
+        <a href="#questions">
+          Questions
+        </a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero wrap" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot">
+            </span>
+            Beta.2 · Visual Markdown for macOS
+          </p>
+          <p class="alpha-ribbon">Publication preview · Downloads not live</p>
+          <h1 id="hero-title">
+            Your words.
+            <br>
+            <span>
+              Without the markup.
+            </span>
+          </h1>
+          <p class="lede">
+            A quieter place to write. Format naturally, keep your files in Markdown, and let your ideas lead the way.
+          </p>
+          <p class="hero-note">
+            Free. Local first. Designed for people, with or without Markdown experience.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#beta-install">
+              Beta installation guide
+              <span aria-hidden="true">
+                ↗
+              </span>
+            </a>
+            <a class="text-link" href="#github">
+              Code and feedback
+              <span aria-hidden="true">
+                ↓
+              </span>
+            </a>
+          </div>
+          <p class="availability">
+            Technical beta · Apple Silicon · Reference macOS 26.7.3 · Local signing required
+          </p>
+        </div>
+        <div class="mascot-stage">
+          <div class="orbit orbit-one" aria-hidden="true">
+          </div>
+          <div class="orbit orbit-two" aria-hidden="true">
+          </div>
+          <span class="spark spark-one" aria-hidden="true">
+            ✦
+          </span>
+          <span class="spark spark-two" aria-hidden="true">
+            ✧
+          </span>
+          <img class="mascot" src="assets/mascot.png" alt="Kori, Foldmark’s origami fox mascot, holding a fountain pen" width="1280" height="1229" fetchpriority="high">
+          <div class="mascot-label">
+            <span aria-hidden="true">
+              ✎
+            </span>
+            Meet Kori · A little paper. A lot of possibility.
+          </div>
+        </div>
+      </section>
+      <section class="principles wrap" aria-label="Product principles">
+        <p>
+          <span>
+            01
+          </span>
+          Write visually
+        </p>
+        <p>
+          <span>
+            02
+          </span>
+          Keep ordinary files
+        </p>
+        <p>
+          <span>
+            03
+          </span>
+          Make room for ideas
+        </p>
+      </section>
+      <section class="experience wrap section" id="experience" aria-labelledby="experience-title">
+        <div class="section-intro">
+          <p class="eyebrow">
+            Familiar by design
+          </p>
+          <h2 id="experience-title">
+            Less syntax.
+            <br>
+            More flow.
+          </h2>
+          <p>
+            Write in Visual mode with controls for headings, links, quotes, lists, tasks and code; switch to Markdown whenever you want the source. Visual previews local images and GFM tables; selecting an existing table cell opens its content and column-alignment form, with Bold, Italic and Link controls plus a live preview. Find and replace, word count and Undo/Redo are available in the development app.
+          </p>
+          <p>
+            Use File for local documents and Export for HTML/PDF copies, with Copy formatted directly available. Open and save local Markdown files, including from Finder. Unsaved-change choices, external-edit conflict handling and private crash drafts protect your work. Local templates start new drafts, and Markdown snippets add text to an existing document.
+          </p>
+          <p>
+            Copy formatted content or plain code, and export HTML or A4 PDF copies with local images and simple document metadata. The Markdown original remains yours. Beta users verify the download and locally sign their own app copy; no Apple-verified publisher or notarization is provided.
+          </p>
+          <p class="small-note">
+            Screenshot: real macOS 26.7.3 alpha.17 candidate from 26 November 2026, showing the compact File menu. Historical capture, not a beta.2 screenshot. Downloaded second-Mac acceptance remains open.
+          </p>
+        </div>
+        <figure class="native-preview">
+          <img src="assets/m4-file-menu-native-2026-11-26.jpg" alt="Foldmark native workspace with the compact File menu open" width="2400" height="1744" loading="lazy">
+          <figcaption>Alpha.17 / build 17 candidate · 237d94ed84eb-dirty · macOS 26.7.3 · 26 November 2026 · Historical capture</figcaption>
+        </figure>
+      </section>
+      <section class="native-details wrap" aria-label="More views of the current development app">
+        <figure>
+          <img src="assets/m3-current-main-markdown-2026-11-11.jpg" alt="An earlier checklist in Markdown source mode, with emphasis, tasks and table alignment intact" width="2400" height="1744" loading="lazy">
+          <figcaption>Markdown source · merged main adad8a7 · macOS 26.7.1</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/m3-current-main-images-2026-11-11.jpg" alt="Foldmark showing Kori from a local image and a visible missing-image placeholder" width="2400" height="1744" loading="lazy">
+          <figcaption>Local images and missing-image feedback · merged main adad8a7 · macOS 26.7.1</figcaption>
+        </figure>
+      </section>
+      <section class="features wrap section" aria-labelledby="features-title">
+        <div class="section-heading">
+          <p class="eyebrow">
+            The things that matter
+          </p>
+          <h2 id="features-title">
+            Simple on the surface.
+            <br>
+            Thoughtful underneath.
+          </h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span class="feature-icon" aria-hidden="true">
+              Aa
+            </span>
+            <h3>
+              Formatting, without memorizing
+            </h3>
+            <p>
+              Visible controls for headings, emphasis, quotes, inline links, lists, and labeled code blocks. Markdown shortcuts when you want them.
+            </p>
+          </article>
+          <article>
+            <span class="feature-icon" aria-hidden="true">
+              ↳
+            </span>
+            <h3>
+              Your files, close to home
+            </h3>
+            <p>
+              Plain Markdown documents on your device. Switch the sidebar between recent files and a heading outline, or hide its panel. Core editing works offline, without an account.
+            </p>
+          </article>
+          <article>
+            <span class="feature-icon" aria-hidden="true">
+              ◇
+            </span>
+            <h3>
+              Care where it counts
+            </h3>
+            <p>
+              The development app asks before replacing external edits and keeps a private recovery draft after an unexpected exit.
+            </p>
+          </article>
+        </div>
+        <p class="small-note">
+          The local development app opens and saves Markdown files, asks about unsaved edits, offers conflict choices, and keeps a private recovery draft for an unexpected exit. Recovery has existing owner-review evidence. The beta.2 local candidate passed isolated native smoke and source reconstruction; downloaded-package testing on a second Mac remains open.
+        </p>
+      </section>
+      <section class="roadmap-section section" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="wrap">
+          <div class="roadmap-heading">
+            <div>
+              <p class="eyebrow">
+                One useful step at a time
+              </p>
+              <h2 id="roadmap-title">
+                From first fold
+                <br>
+                to first release.
+              </h2>
+            </div>
+            <p>
+              The editor prototype and macOS shell are complete. Local automated checks and hands-on testing inform each step. Beta feedback comes next; stable acceptance and the final performance review remain open.
+            </p>
+          </div>
+          <ol class="timeline">
+            <li>
+              <span class="step-number">
+                01
+              </span>
+              <div>
+                <p class="step-status">
+                  Review in progress · M0
+                </p>
+                <h3>
+                  Define the experience
+                </h3>
+                <p>
+                  Product scope, visual identity, roadmap, and engineering standards.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">
+                02
+              </span>
+              <div>
+                <p class="step-status">
+                  Complete · M1
+                </p>
+                <h3>
+                  Get the writing right
+                </h3>
+                <p>
+                  Visual editing, cursor interactions, undo, and source preservation checked in the browser prototype.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="step-number">
+                03
+              </span>
+              <div>
+                <p class="step-status">
+                  Packaging open · M2
+                </p>
+                <h3>
+                  Build a safe desktop workflow
+                </h3>
+                <p>
+                  The editor, native file commands, conflict choices, and draft recovery are running locally. About identifies the development version and source build. Significant changes receive an internal version; versioning is separate from alpha packaging and publication.
+                </p>
+              </div>
+            </li>
+            <li class="current" aria-current="step">
+              <span class="step-number">
+                04
+              </span>
+              <div>
+                <p class="step-status">
+                  Implemented scope · M3
+                </p>
+                <h3>
+                  Write from start to finish
+                </h3>
+                <p>
+                  Complete the core writing workflow, including local images and export. Core writing is implemented. M4–M5 cover real-use compatibility, beta publication and stable readiness; accessibility review remains open.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="questions wrap section" id="questions" aria-labelledby="questions-title">
+        <div>
+          <p class="eyebrow">
+            A few things to know
+          </p>
+          <h2 id="questions-title">
+            Before the
+            <br>
+            first page.
+          </h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>
+              Can I download Foldmark?
+            </summary>
+            <p>
+              This is a local preview of the beta.2 publication materials. Downloads are not live yet. The reference platform is Apple Silicon with macOS 26.7.3. The public beta will require recipient-local signing; downloaded second-Mac acceptance remains open.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Will I need to learn Markdown?
+            </summary>
+            <p>
+              No. Familiar formatting controls and a visual document are available now; source mode and Markdown shortcuts are there when you want them.
+            </p>
+          </details>
+          <details>
+            <summary>
+              What is still limited?
+            </summary>
+            <p>
+              The table-cell form formats one-line content with Bold, Italic and Link controls and a preview; alignment changes apply to its column. Use Markdown mode for adding/removing rows or columns; missing source cells and extra cells beyond the header remain outside the form. Keep local images in their folder with the Markdown document when moving it. Formatted paste has been checked in Outlook and Teams. Broader compatibility and downloaded-app testing remain before release.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Who can try Foldmark?
+            </summary>
+            <p>
+              The planned technical beta is for people comfortable verifying a checksum and signing their own local app copy. No Developer ID or Apple notarization is provided. Keep backups and try disposable files first; local signing does not guarantee Gatekeeper opening.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Is the source public?
+            </summary>
+            <p>
+              The code is GPL-3.0-only, with separate Foldmark, logo and Kori identity terms. A clean public source repository and complete source companion are being prepared. They are not published by this preview; no NDA, expiry or noncommercial restriction applies to GPL-covered software.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Why the paper fox?
+            </summary>
+            <p>
+              Kori is Foldmark’s original origami fox mascot. With a fountain pen ready for the next sentence, Kori brings the idea of folding markup out of the way to life.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="wrap section" id="beta-install" aria-labelledby="beta-install-title">
+        <p class="eyebrow">A deliberate first step</p>
+        <h2 id="beta-install-title">Verify. Make your local copy. Sign.</h2>
+        <p>Beta.2 / build 25 is a technical beta for Apple Silicon and macOS 26.7.3. Download links and final checksums are pending publication approval. Keep the original ZIP, manifest, checksum and complete source companion unchanged.</p>
+        <ol>
+          <li>Verify the downloaded ZIP against its matching release checksum before extraction or signing.</li>
+          <li>Save your work, quit every Foldmark copy and back up documents/assets and user state. Copy the verified app into a new empty local folder.</li>
+          <li>Sign only that local copy, replacing the example path below with its actual path. Stop on any error.</li>
+        </ol>
+        <pre><code>codesign --force --sign - --timestamp=none "/path/to/local-copy/Foldmark.app"
+codesign --verify --deep --strict "/path/to/local-copy/Foldmark.app"</code></pre>
+        <p>The ad-hoc <code>-</code> identity needs no paid certificate. It does not identify a trusted publisher, notarize the app or guarantee Gatekeeper acceptance. If macOS offers its per-app Privacy &amp; Security approval, consider it only after checking provenance. Do not disable Gatekeeper globally or strip quarantine. Stop on unexpected security warnings.</p>
+        <p>Re-signing can change app hashes: release checksums refer to the original download. Check About against the final release manifest and try edit/save/reopen with a disposable copy. Keep the old app and backups; arbitrary downgrades are not certified.</p>
+        <p class="small-note">This is a preview, not a live download. The final package will include full installation, source and update/recovery instructions. Signing instructions have a local disposable-copy check; remote-download acceptance remains open.</p>
+      </section>
+      <section class="wrap section" id="github" aria-labelledby="github-title">
+        <p class="eyebrow">Open code. A shared place to improve it.</p>
+        <h2 id="github-title">Code and contact, on GitHub.</h2>
+        <p>The public repository, issue tracker and prerelease links will appear here after publication approval. Questions and bug reports will use GitHub Issues only. Security reports will use GitHub’s private vulnerability-reporting form; never post vulnerability details in a public issue.</p>
+        <p>No personal email, phone, messaging account or external contact form is offered. Include the build, macOS version and a disposable reproduction in reports. Keep personal documents, recovery drafts, paths, credentials and signing keys private.</p>
+        <p>Project credits: <a href="https://github.com/olelbis">olelbis</a> and <a href="https://github.com/duckbreast">duckbreast</a>. Source, release and contact endpoints are not activated in this local preview.</p>
+      </section>
+      <section class="support wrap" id="support" aria-labelledby="support-title">
+        <div class="support-card">
+          <span class="support-symbol" aria-hidden="true">☕</span>
+          <div>
+            <p class="eyebrow">A little care goes a long way</p>
+            <h2 id="support-title">Support the next chapter.</h2>
+            <p>Feedback helps shape the beta. Use GitHub for questions and reproducible bug reports, with disposable examples and no personal documents.</p>
+          </div>
+        </div>
+        <!-- GitHub-only support. No personal contact, donation/payment URL or external form. -->
+      </section>
+      <section class="closing wrap">
+        <span aria-hidden="true">
+          ✦
+        </span>
+        <h2>
+          Keep the thought.
+          <br>
+          Let the format follow.
+        </h2>
+        <a class="text-link" href="#home">
+          Back to the beginning ↑
+        </a>
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <a class="brand" href="#home">
+        Foldmark
+        <span class="brand-dot">
+          .
+        </span>
+      </a>
+      <p class="footer-details" tabindex="0" aria-label="Project credits">
+        Write naturally. Keep Markdown. · Made with <span class="footer-heart" role="img" aria-label="love">❤️</span> · Co-created by <a href="https://github.com/olelbis">olelbis</a> and <a href="https://github.com/duckbreast">duckbreast</a> · Beta publication preview
+      </p>
+      <p class="footer-license"><a href="LICENSE.txt">GPL-3.0-only code</a> · <a href="BRAND-TERMS.txt">Foldmark and Kori brand terms</a> · Third-party licences preserved</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Foldmark",
+  "outputfilename": "Foldmark",
+  "frontend:dir": "frontend",
+  "frontend:install": "pnpm install --frozen-lockfile --ignore-scripts",
+  "frontend:build": "pnpm build",
+  "frontend:dev:build": "pnpm build",
+  "build:tags": "desktop",
+  "wailsjsdir": "./frontend",
+  "author": {"name": "olelbis and duckbreast"},
+  "info": {
+    "companyName": "olelbis",
+    "productName": "Foldmark",
+    "productVersion": "0.1.0",
+    "copyright": "Copyright © 2026 Foldmark contributors",
+    "comments": "Foldmark Markdown editor",
+    "fileAssociations": [
+      {"ext": "md", "name": "Markdown document", "description": "Markdown document", "iconName": "appicon", "role": "Editor"},
+      {"ext": "markdown", "name": "Markdown document", "description": "Markdown document", "iconName": "appicon", "role": "Editor"}
+    ]
+  }
+}

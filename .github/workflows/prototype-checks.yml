@@ -1,0 +1,87 @@
+name: Editor checks
+
+on:
+  pull_request:
+    paths-ignore:
+      - 'AUTHORS.md'
+      - 'README.md'
+      - 'CHANGELOG.md'
+      - 'ROADMAP.md'
+      - 'CONTRIBUTING.md'
+      - 'LICENSING.md'
+      - 'docs/**'
+      - 'site/**'
+      - 'scripts/site_tools.py'
+      - 'tests/test_site_tools.py'
+  workflow_dispatch:
+
+concurrency:
+  group: editor-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  prototype:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5 (Node 24)
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.19.0'
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Install locked frontend dependencies without lifecycle scripts
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm --dir frontend install --frozen-lockfile --ignore-scripts
+      - name: Frontend static check, build and coverage gates
+        run: |
+          pnpm --dir frontend build
+          pnpm --dir frontend coverage
+      - name: Audit runtime and development dependencies
+        run: pnpm --dir frontend audit:dependencies
+      - name: Go formatting, static checks, integrity and coverage
+        run: |
+          test -z "$(gofmt -l cmd internal frontend/assets.go main_desktop_darwin.go assets/brand/brand.go)"
+          go vet ./...
+          go mod verify
+          go test -race -coverprofile=go-coverage.out ./...
+          go tool cover -func=go-coverage.out
+          awk '
+            NR > 1 { total += $2; hit += ($3 > 0 ? $2 : 0) }
+            /\/internal\/(appserver|documents|recovery)\// { critical += $2; criticalHit += ($3 > 0 ? $2 : 0) }
+            END {
+              if (!total || !critical) exit 1;
+              if (hit / total < 0.80 || criticalHit / critical < 0.90) exit 1;
+            }' go-coverage.out
+      - name: Scan Go code and toolchain
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.9.0
+          govulncheck ./...
+      - name: Production browser smoke tests
+        run: |
+          # The hosted Ubuntu runner already provides Chromium's required libraries.
+          # Avoid apt here: its archive mirror can fail DNS before smoke tests start.
+          pnpm --dir frontend exec playwright install chromium
+          pnpm --dir frontend smoke
+      - name: Preserve coverage and failure evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prototype-checks
+          path: |
+            go-coverage.out
+            frontend/coverage/
+            frontend/test-results/
+          if-no-files-found: warn
+          retention-days: 7

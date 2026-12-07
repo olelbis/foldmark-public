@@ -1,0 +1,11 @@
+Exact ZIP/SHA-256 and separately expected publisher Team ID:
+Actual Mac/macOS build and received private channel (no secrets):
+Opening/security prompts and About build/source:
+Disposable edit/Undo/Redo/save/reopen and exact preserved content:
+Conflict/cancellation/recovery results or explicit skipped checks:
+Named prior-to-candidate update and independent backups; no assumed rollback:
+Offline use tested (distinguish reopening from first opening):
+Reproduction steps, expected/actual result and remaining limits:
+
+Do not include personal documents, signed agreements, credentials or unauthorized
+screenshots. This report is evidence for owner review, not release authorization.

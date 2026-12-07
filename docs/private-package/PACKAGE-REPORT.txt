@@ -1,0 +1,14 @@
+- Authorized tester / date:
+- Mac architecture / macOS version and build:
+- ZIP name and independently supplied SHA-256:
+- Downloaded and extracted on a second Mac: yes / no
+- Actual opening/security prompts:
+- Editing, modes, formatting and Undo/Redo:
+- Save, Save As, reopen and exact content:
+- External-change conflict choices:
+- Unexpected-exit draft recovery:
+- Updates/rollback: exact version pair, steps, result or not tested:
+- Defect: reproduction, expected and observed result:
+
+Use disposable content only. No personal/customer documents, credentials or
+unapproved screenshots. Report through the agreed private channel.

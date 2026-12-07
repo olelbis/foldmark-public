@@ -1,0 +1,27 @@
+Foldmark Proprietary Source License
+SPDX identifier: LicenseRef-Foldmark-Proprietary
+
+Copyright (c) 2026 Foldmark contributors. All rights reserved.
+
+The original Foldmark application and website source code, tests, scripts and
+original documentation in this revision are proprietary. Access to the private
+repository does not by itself grant permission to copy, modify, redistribute,
+sublicense, disclose or publish that material. Authorized project work requires
+the project owner's permission. No public-source license is granted here.
+
+Use and distribution of an application binary require the separate terms supplied
+with that exact binary. This source notice does not itself authorize distributing
+a binary or permit the recipient to distribute it further.
+
+Third-party components retain their own licenses and copyright notices. Nothing
+in this notice restricts rights granted independently by those licenses or by
+mandatory applicable law. Foldmark's name, mascot, logos and icons have separate
+brand terms in assets/brand/TERMS.md.
+
+This notice applies only to this revision and later material carrying it. It does
+not revoke permissions already granted to recipients of earlier MIT- or
+GPL-licensed revisions, and it does not relicense third-party material. No
+trademark rights are granted beyond an express separate authorization.
+
+THE MATERIAL IS PROVIDED AS IS, WITHOUT WARRANTY TO THE EXTENT PERMITTED BY LAW.
+Nothing excludes liability or rights that cannot lawfully be excluded.

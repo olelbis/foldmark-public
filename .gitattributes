@@ -1,0 +1,2 @@
+# Preservation fixtures intentionally retain BOM and mixed physical line endings.
+testdata/markdown/*.md -text whitespace=cr-at-eol

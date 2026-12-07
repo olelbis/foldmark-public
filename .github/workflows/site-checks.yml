@@ -1,0 +1,48 @@
+name: Site checks
+
+# Site checks validate the static website independently of application checks.
+on:
+  pull_request:
+    paths: ['site/**', 'scripts/site_tools.py', 'tests/test_site_tools.py', 'assets/brand/**', '.github/workflows/site-*.yml']
+  push:
+    branches: [main]
+    paths: ['site/**', 'scripts/site_tools.py', 'tests/test_site_tools.py', 'assets/brand/**', '.github/workflows/site-*.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5 (Node 24)
+        with:
+          persist-credentials: false
+      - name: Regression tests and site-tool coverage (minimum 90%)
+        run: |
+          python3 --version
+          python3 -m trace --count --missing --summary --coverdir "$RUNNER_TEMP/site-coverage" --ignore-dir "$(python3 -c 'import sysconfig; print(sysconfig.get_path("stdlib"))')" --module unittest discover -s tests -v
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import os
+          import re
+
+          # Include missed executable lines; do not report test-file coverage as product coverage.
+          report = Path(os.environ["RUNNER_TEMP"]) / "site-coverage/site_tools.cover"
+          lines = report.read_text().splitlines()
+          hits = sum(bool(re.match(r"^\s*\d+:", line)) for line in lines)
+          misses = sum(line.startswith(">>>>>>") for line in lines)
+          if hits + misses == 0:
+              raise SystemExit("No executable site-tool coverage was collected")
+          coverage = hits / (hits + misses) * 100
+          print(f"Site-tool executable-line coverage: {coverage:.1f}%")
+          if coverage < 90:
+              raise SystemExit("Site-tool coverage is below 90%")
+          PYCODE
+      - name: Build and smoke-test the public artifact
+        run: python3 scripts/site_tools.py --output "$RUNNER_TEMP/foldmark-site" --smoke

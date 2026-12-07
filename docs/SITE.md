@@ -1,0 +1,76 @@
+# Beta.2 publication preview
+
+**7 December 2026:** the owner selected **GitHub Pages** for the public site. [Plan and explicit Actions deployment boundary](PUBLIC_BETA_PUBLICATION.md): only the reviewed site allowlist may be published after separate authorization; Pages is not enabled; Actions was re-enabled after PR creation under the owner’s instruction, without agent dispatch/rerun or deployment. Preparation merged in [PR #109](https://github.com/olelbis/foldmark/pull/109) as `9e5cb64`; [merge-site CI](https://github.com/olelbis/foldmark/actions/runs/47816369887) passes 42 tool tests, 97.3% site-tool executable-line coverage and HTTP smoke. No new app/native result or publication. The preview now describes technical beta.2, recipient-local signing and GitHub-only feedback/security routes. Downloads and tracker links are not activated or invented. Existing screenshots retain their real historical version labels. No JS, analytics, personal contacts, external forms, domain purchase or deployment. Earlier status notes below describe their dated local snapshots.
+
+# Project website
+
+**GPL migration integrated in [PR #107](https://github.com/olelbis/foldmark/pull/107) on 7 December 2026 (`c5ff207`), beta.2/build25:** [current policy](../LICENSING.md) and [source/package requirements](GPL_DISTRIBUTION.md) supersede proprietary/NDA/stable-use restrictions for new builds. Historical artifact identities and results below remain unchanged. The latest local package is now [GPL beta.2/build25 from clean `f6d1be5`](M5_BETA2_CANDIDATE.md), with corresponding source, successful source reconstruction and isolated extracted smoke. The owner’s .md app was replaced with that verified app while preserving its profile. No public repository, delivery, release or deployment is claimed.
+
+**Previous beta.1/build24; local candidate verified:** [exact clean source, ZIP identity and isolated checks](M5_BETA1_CANDIDATE.md). Prepared from `82df517`; integrated in [PR #106](https://github.com/olelbis/foldmark/pull/106) as `cfc9999` on 5 December 2026. Artifact identity is unchanged. No delivery or downloaded second-Mac acceptance.
+
+[Beta-entry assessment](M5_BETA_ENTRY.md) is decision support integrated in [PR #105](https://github.com/olelbis/foldmark/pull/105). The site remains a private preview of identified alpha behavior; no beta, download or deployment claim is added.
+
+**Integrated alpha.23/build23:** [pointer menu/code-selection correction](M4_POINTER_SELECTION.md), merged in [PR #104](https://github.com/olelbis/foldmark/pull/104) as `044c681` on 3 December 2026 (Europe/Rome). Local/native checks retain their actual build identities; the previous alpha.23 ZIP retains source `a8a1d69`; the latest local candidate is GPL beta.2/build25 from `f6d1be5`.
+
+**Integrated alpha.22/build 22:** [save/conflict and recovery corrections](M2_LIFECYCLE_SAFETY.md), merged in [PR #103](https://github.com/olelbis/foldmark/pull/103) as `c4254b0` on 2 December 2026. The separately prepared [clean alpha.23 ZIP](PRIVATE_PACKAGING.md#clean-alpha23-local-preparation) includes these fixes; no delivery/publication is implied.
+
+## Current state
+
+PR #100 integrates alpha.21 with [table-refusal feedback](M4_TABLE_SELECTION_FEEDBACK.md), with completed isolated agent-native verification and real alpha.21 captures in the linked guide; merge confirmed. Primary alpha.17 native captures remain real historical images. Site feature scope is otherwise unchanged; no source edit/deployment is authorized.
+
+Alpha.20 integrates [beta/stable packaging policies](M5_BETA_STABLE_PACKAGING.md) through [PR #98](https://github.com/olelbis/foldmark/pull/98); it changes no visible editor behavior or site-source claim. Previous package is alpha.20 from `ec876c1`, existing captures keep their build labels, and no deployment is authorized.
+
+Integrated alpha.19/build 19 corrects the wrapped-image Save As guard through [PR #96](https://github.com/olelbis/foldmark/pull/96). The clean alpha.19 ZIP is now prepared locally from `67f9639`; existing alpha.17 captures remain accurate. No visible control or site-source/capture change is needed for this safety correction. [Evidence](M3_DOCUMENT_SAFETY_REVIEW.md#27-november-follow-up-wrapped-image-save-as).
+
+The current source is GPL-3.0-only under ADR-016, integrated in [PR #107](https://github.com/olelbis/foldmark/pull/107); the site remains a local preview. Its footer/FAQ state GPL code and separate Foldmark/Kori brand rights without claiming public source/download availability. The 26.7.3 reference baseline, historical package and pending second-Mac acceptance remain accurate. Earlier screenshot build labels remain accurate. No deployment is authorized.
+
+The website is a **local preview**, with no public deployment/download. The product remains nonpublic. PR #90 merged alpha.17 header/About work; the latest locally prepared package is now clean GPL beta.2/build25 from `f6d1be5`, including PR #96 and the source-aware schema-3 policy from PR #107. [Exact identity and local checks](M5_BETA2_CANDIDATE.md). Authorized handoff and downloaded second-Mac acceptance remain open. The reference baseline is Apple Silicon/macOS 26.7.3. [Compatibility and readiness](COMPATIBILITY.md) records the evidence and limits. Earlier public host/site plans are suspended; any future publication and adaptation of the old Pages setup need a new owner decision.
+
+The site describes the existing M3/M4 app and the merged alpha.17 compact header: Visual and Markdown writing, local files and recovery, Visual tables with an existing-cell/alignment form, Bold/Italic/Link controls and safe preview, images, templates/snippets, formatted copying, and HTML/PDF exports. It states that the cell form formats one-line text with controls and preview, structural table edits still use Markdown mode, formatted paste has been checked in Outlook and Teams, and downloaded-app testing remains open. The detailed [support matrix](MARKDOWN_SUPPORT.md) and [roadmap](../ROADMAP.md) carry the full limits; the site does not claim full CommonMark/GFM or a published release.
+
+The alpha.12 native theme review adds [light/dark minimum-window captures](M3_NATIVE_THEMES.md) to the README and guide. The owner accepted these pre-merge captures on 25 November 2026; the merged alpha.14 table-form captures remain in their guide; the alpha.17 review refreshes the primary allowlisted capture for its compact header.
+
+The primary site screenshot is the same real native alpha.17/build 17 File-menu capture as README: `237d94ed84eb-dirty`, macOS 26.7.3, 26 November 2026, disposable saved document and compact header. The owner confirmed PR #90 merged on 26 November 2026. The other two captures retain their actual 11 November source/build labels. The candidate [Export/About captures](M4_APP_MENUS.md) remain internal guide evidence, not part of the site allowlist; the secret is not advertised on the site. No deployment is authorized.
+
+The site uses the established ivory, ink navy, teal and coral palette, supports light/dark system appearance, and introduces Kori by name. It uses local assets and system fonts, with no runtime JavaScript, tracking, external fonts or forms. The footer credits both co-creators. License and brand notices must be reachable on the chosen public host before publication. No download button appears until a release exists.
+
+PR #93 subsequently integrates alpha.18/build 18 for local reproducible private packaging. It changes no editor presentation or earlier alpha.17 artifact. A separate clean alpha.18 package is now locally prepared; the preview remains private, and the actual alpha.17 screenshot labels stay accurate. No new capture or site deployment is needed.
+
+## Local preview
+
+From the repository root:
+
+```sh
+python3 -m unittest discover -s tests -v
+FOLDMARK_SITE_DIR="$(mktemp -d)"
+python3 scripts/site_tools.py --output "$FOLDMARK_SITE_DIR/public" --smoke
+python3 -m http.server 4173 --bind 127.0.0.1 --directory "$FOLDMARK_SITE_DIR/public"
+```
+
+Open `http://127.0.0.1:4173`. The output directory must be empty. The tool uses only the Python standard library and never copies the repository root.
+
+## Publishing boundary
+
+`site-checks.yml` checks the allowlist, links, the actual HTTP artifact and 90% executable-line coverage for the publishing tool. `site-deploy.yml` is manual-only and currently targets Pages in this private repository; it must be adapted and validated for the future separate public host. No deployment is authorized by a merged PR or a passing check.
+
+The allowlisted public artifact contains only:
+
+- `index.html` and `styles.css`
+- `LICENSE.txt` (canonical GPLv3) and `BRAND-TERMS.txt` (canonical brand policy)
+- `assets/mascot.png` and `assets/app-icon.png`
+- `assets/m4-file-menu-native-2026-11-26.jpg`
+- `assets/m3-current-main-markdown-2026-11-11.jpg`
+- `assets/m3-current-main-images-2026-11-11.jpg`
+
+The three screenshots were captured from locally signed development builds using disposable files. The staged site serves its original HTML/CSS and licence/brand notices. It includes no application source repository, Git history, planning documents, local paths or test fixtures. Feature-specific older screenshots remain in repository guides, not in the staged site.
+
+## Before public launch
+
+- [ ] A runnable alpha meets its roadmap and engineering gates; update copy to its exact shipped scope.
+- [ ] Complete the [publication audit](PUBLICATION_AUDIT.md), including license, contributor rights, brand and release-artifact checks.
+- [ ] Choose a separate public host, adapt and validate deployment, and publish accessible license and brand notices.
+- [ ] Review the exact allowlisted artifact and obtain approval for its commit, push, merge and deployment.
+- [ ] Publish the approved Apple Silicon artifact with checksum and tested installation instructions.
+- [ ] Check the public HTTPS site and download, then set the About homepage field.
+
+Approval for deployment must refer to the reviewed commit. The application repository stays private.

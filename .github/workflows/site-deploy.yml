@@ -1,0 +1,66 @@
+name: Deploy site (manual approval)
+
+# Run manually only after the owner approves publication of the reviewed commit.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out approved source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5 (Node 24)
+        with:
+          persist-credentials: false
+      - name: Regression tests and site-tool coverage (minimum 90%)
+        run: |
+          python3 --version
+          python3 -m trace --count --missing --summary --coverdir "$RUNNER_TEMP/site-coverage" --ignore-dir "$(python3 -c 'import sysconfig; print(sysconfig.get_path("stdlib"))')" --module unittest discover -s tests -v
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import os
+          import re
+
+          # Include missed executable lines; do not report test-file coverage as product coverage.
+          report = Path(os.environ["RUNNER_TEMP"]) / "site-coverage/site_tools.cover"
+          lines = report.read_text().splitlines()
+          hits = sum(bool(re.match(r"^\s*\d+:", line)) for line in lines)
+          misses = sum(line.startswith(">>>>>>") for line in lines)
+          if hits + misses == 0:
+              raise SystemExit("No executable site-tool coverage was collected")
+          coverage = hits / (hits + misses) * 100
+          print(f"Site-tool executable-line coverage: {coverage:.1f}%")
+          if coverage < 90:
+              raise SystemExit("Site-tool coverage is below 90%")
+          PYCODE
+      - name: Stage and smoke-test public files only
+        run: python3 scripts/site_tools.py --output "$RUNNER_TEMP/foldmark-site" --smoke
+      - name: Upload the public site artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: ${{ runner.temp }}/foldmark-site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish approved site artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

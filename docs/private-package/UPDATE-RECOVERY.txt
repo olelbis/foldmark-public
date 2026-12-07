@@ -1,0 +1,118 @@
+FOLDMARK — PRIVATE PACKAGE UPDATE, RECOVERY AND ROLLBACK
+Reviewed 27 November 2026. Apple Silicon / macOS 26.7.3.
+Keep this file with the package manifest and external ZIP checksum.
+
+WHAT IS KEPT WHERE
+Replacing Foldmark.app does not itself replace your documents or user data.
+The standalone app is NOT an isolated USB profile. Copies of the app under
+one macOS account share the same draft, recent list and sidebar preferences.
+Quit one version completely before starting another. A second launch can
+activate the already running version instead of opening the version selected.
+
+- Documents: ordinary .md/.markdown files wherever you saved them. Keep each
+  document with its images/ folder and other relative assets. Recent files
+  are only a list of locations, not copies or backups of the documents.
+- Recovery: ~/Library/Application Support/Foldmark/recovery/draft.json
+- Recent list: ~/Library/Application Support/Foldmark/recent.json
+- Sidebar view/visibility: WebKit local storage, currently under
+  ~/Library/WebKit/io.github.olelbis.foldmark/
+  The nested database path is managed by macOS; do not edit it or copy just
+  one SQLite file. Visual/Markdown mode is not a saved preference. Appearance
+  follows macOS. This is not a promise to retain every native window setting.
+
+BEFORE REPLACING THE APP
+1. Keep the previous authorized ZIP, its checksum and MANIFEST.json. Record
+   About's version/build and the source revision in the manifest. Verify the
+   new ZIP's SHA-256 against the value supplied privately by the owner, e.g.
+   shasum -a 256 /path/to/Foldmark-package.zip
+   A locally computed hash without the owner's reference is not provenance.
+2. If there is unsaved work, SAVE it first. If a recovery dialog appears,
+   choose Recover, inspect the text, then Save to a NEW filename. Canceling
+   the save keeps the draft; Discard Draft permanently removes that draft.
+   Do not deliberately force-quit to carry work into the next version.
+3. Quit Foldmark with Command-Q and complete any Save prompt. If you cancel
+   quitting, stop here: the application is still running.
+4. Back up your document folders, including their assets, to a private backup
+   location. In Finder use Go > Go to Folder to copy these WHOLE folders, if
+   present, into separately named folders in the same dated backup:
+     ~/Library/Application Support/Foldmark/
+     ~/Library/WebKit/io.github.olelbis.foldmark/
+   Label the backup with the app version/build/source. Missing folders on a
+   fresh profile are normal. Copy after quitting, including SQLite sidecars.
+   Keep a separate copy of any unresolved draft before asking for help.
+   These files are not encrypted by Foldmark and can contain document text
+   and private paths. Use a private, access-controlled backup destination;
+   preserve permissions (recovery directory 0700, draft file 0600). Do not
+   attach the backup to a bug report or put it inside an evaluation ZIP.
+5. Extract the new ZIP into a separate folder. Keep the previous app outside
+   the active install location, clearly labeled. Replace ONLY Foldmark.app
+   in your usual location (for example your user's Applications folder).
+   Do not use an app cleaner or delete Library folders as an update step.
+6. Launch the replacement, check About against its manifest, and open a COPY
+   of a disposable document. Check edit/save/reopen and sidebar preferences.
+   Updating the app is not document conversion. Keep backups until satisfied.
+   If there is any unexpected missing text or recovery error, stop and keep
+   both packages and all snapshots for private diagnosis.
+
+The app is ad-hoc signed, without Developer ID or Apple notarization. After
+checking provenance/checksum, follow macOS's per-app Privacy & Security flow
+if offered. Do not disable Gatekeeper or remove quarantine protections.
+
+RECOVER AFTER AN UNEXPECTED EXIT
+1. Reopen the SAME known build first. Choose Recover rather than Discard Draft.
+2. Inspect the recovered text. It is an UNSAVED document; the original path
+   is not selected. Save opens a destination chooser. Choose a new filename
+   and, for relative images, the original document's folder. Otherwise copy
+   its assets beside the rescue file and check links before further editing.
+3. Reopen the rescue file and compare it before replacing any original.
+   A successful save clears the recovery draft; keep your rescue .md backup.
+
+There is one draft, not version history. Only the last completed snapshot is
+recoverable: edits wait about 500 ms, and the latest keystrokes can be lost.
+Wait for Recovery draft saved when checking a disposable recovery scenario.
+Saving, deliberate discard, Reload Disk confirmation or document replacement
+can clear the draft. Never select those actions to preserve pending work.
+An invalid, unsupported or unreadable draft is kept and reported as an error;
+new edits are not crash-protected while that previous draft is unresolved.
+Do not repair its JSON, change its version, delete it or repeatedly try older
+apps. Keep a private copy and contact the owner through the agreed channel.
+If the app cannot launch, preserve the Library folders before reinstalling
+that same identified build or arranging diagnosis. No encrypted-draft unlock
+or generic automatic migration/repair tool is provided.
+
+RETURN TO A PREVIOUS VERSION
+An app version number does NOT establish document/draft compatibility.
+The ONLY native transition verified by this guide is alpha.16/build 16
+(source 237d94ed84eb) -> alpha.17/build 17 (source 8d47f63133f3) -> alpha.16,
+using the original private ZIPs on macOS 26.7.3 / Apple Silicon. Both directions
+recovered disposable drafts; document edits, BOM/CRLF, a relative image,
+recent entries and sidebar settings survived. This does not certify another
+version, changed package bytes, all documents or a different storage format.
+Check the supplied version-specific guidance with the owner for any other pair.
+
+1. With the NEWER app, recover/save ALL pending work to new Markdown files.
+   Quit, then take a fresh backup of documents/assets and user data as above.
+   Keep both the pre-update backup and this newer snapshot separately.
+2. For a verified pair, replace only the app with the retained authorized
+   previous package. Check About, then open a COPY of a saved document and
+   verify its text/assets and save/reopen before using the original.
+3. For an UNVERIFIED pair, keep the current app/data intact. Arrange a check
+   using disposable copies in an isolated profile before starting the older
+   app against your normal user data. Do not assume draft schema version 1
+   or ordinary Markdown is sufficient evidence of complete compatibility.
+4. If the older app fails, quit it and return to the newer app. Preserve the
+   post-failure data separately. Never overwrite a newer draft with an older
+   snapshot or restore document backups over files edited since the backup.
+
+RESTORING A USER-DATA BACKUP
+Restore only when necessary, with Foldmark fully quit. Preserve the CURRENT
+folders in a separately labeled backup first. Use the SAME identified build
+that produced the chosen snapshot, and restore whole corresponding folders
+in their original locations, rather than merging a database or draft file.
+Retain owner-only draft permissions. This restores the snapshot's draft,
+recent list and sidebar state; it does not include later unsaved edits or
+restore documents. Open a copy of your latest saved .md to check the result.
+If the producing build is unavailable or the draft is rejected, stop and ask
+for diagnosis; do not let an unverified older build modify the only copy.
+An app rollback does not roll back document edits. Neither it nor these steps
+replace your regular document backups.

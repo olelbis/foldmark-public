@@ -1,0 +1,54 @@
+# Personal agent instructions; repository workflow lives in CONTRIBUTING.md
+/AGENTS.md
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build outputs and dependencies
+node_modules/
+frontend/dist/
+/build/bin/
+/build/sandbox/
+/dist/
+coverage/
+*.log
+
+# Local scratch files
+/foldmark-local-test.md
+/tmp/
+
+# Static site preview and Python test artifacts
+/_site/
+__pycache__/
+*.pyc
+*.cover
+
+# Prototype check artifacts
+frontend/test-results/
+frontend/playwright-report/
+go-coverage.out
+
+# Local Go command outputs (source remains under cmd/)
+/foldmark
+/foldmark.exe
+
+# Local frontend caches and additional browser-test reports
+.pnpm-store/
+frontend/.vite/
+frontend/blob-report/
+frontend/playwright/.cache/
+
+# Generated Wails JavaScript bridge (no handwritten source)
+frontend/wailsjs/
+frontend/package.json.md5
+go-desktop-coverage.out
