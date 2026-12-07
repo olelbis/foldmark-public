@@ -435,11 +435,17 @@ def generated_files(identity: dict, policy: dict, review: bool) -> dict[str, byt
     if policy.get("codeLicense") == GPL_LICENSE:
         template = "PACKAGE-GPL-README.txt"
     readme = (REPOSITORY / "docs/private-package" / template).read_text()
+    report_template = "PACKAGE-STABLE-REPORT.txt" if purpose == "stable" else "PACKAGE-REPORT.txt"
+    report_title = "Private test report"
     if policy.get("codeLicense") == GPL_LICENSE:
         readme = "Signature policy: " + signature_label(policy) + "\n\n" + readme
+        if purpose == "stable":
+            report_template = "PACKAGE-GPL-STABLE-REPORT.txt"
+            report_title = "Foldmark stable release feedback"
     label = identity["version"] + " / build " + str(identity["build"]) + " / source " + identity["sourceRevision"]
     generated["README-TEST-PRIVATO.txt"] = (("NOT FOR DELIVERY — LOCAL REVIEW ONLY\n" if review else "") + label + "\n\n" + readme).encode()
-    generated["REPORT-TEST.md"] = ("# Private test report\n\nBuild: " + label + "\n\n" + (REPOSITORY / "docs/private-package" / ("PACKAGE-STABLE-REPORT.txt" if purpose == "stable" else "PACKAGE-REPORT.txt")).read_text()).encode()
+    report = (REPOSITORY / "docs/private-package" / report_template).read_text()
+    generated["REPORT-TEST.md"] = (f"# {report_title}\n\nBuild: {label}\n\n" + report).encode()
     generated["UPDATE-RECOVERY.txt"] = guide
     return generated
 

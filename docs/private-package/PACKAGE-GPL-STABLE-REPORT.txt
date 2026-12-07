@@ -1,0 +1,12 @@
+Release URL, exact ZIP/version/build and SHA-256:
+Actual Mac/macOS build and About identity:
+Opening or security prompts, and expected publisher if relevant:
+Disposable edit/Undo/Redo/save/reopen and preserved content:
+Conflict/cancellation/recovery observations, if applicable:
+Previous build and observed result of an app-only update or rollback, if attempted:
+Offline use, distinguishing first opening from reopening:
+Reproduction steps, expected behavior and actual behavior:
+
+Use GitHub Issues for ordinary feedback: https://github.com/olelbis/foldmark-public/issues
+Report security concerns privately: https://github.com/olelbis/foldmark-public/security/advisories/new
+Use disposable examples and omit personal documents, drafts, credentials and signing keys.
