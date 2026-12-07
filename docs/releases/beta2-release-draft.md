@@ -1,6 +1,6 @@
 # Foldmark v0.1.0-beta.2 / build25 — experimental beta
 
-**Ready for publication review — not published.** The owner approved beta.2 as an experimental beta on 7 December 2026, with the checks below explicitly open. Destination: [release](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2). The repository is currently private and the tag/downloads do not exist yet; these are the exact intended launch URLs. Publication still requires separate owner approval. Binary/source identity remains clean `f86ce951f5242c1f84a746357cb49710655e6e50`.
+**Experimental prerelease — 7 December 2026.** [Release](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) · [source](https://github.com/olelbis/foldmark-public) · [website](https://olelbis.github.io/foldmark-public/). The owner explicitly approves the open checks listed below. Built from clean `f86ce951f5242c1f84a746357cb49710655e6e50`; tag `v0.1.0-beta.2` identifies that packaged source, not later documentation commits.
 
 ## Write naturally. Keep Markdown.
 
@@ -23,7 +23,7 @@ This beta brings together Visual editing, local Markdown open/save, external-edi
 | Matching .zip.sha256 | Verified external checksum; run shasum -a256 -c against this exact ZIP |
 | SOURCE-CODE.zip and SOURCE-RECORD.json | Source ZIP 91,585,032 bytes; SHA-256 `41768348a1c79df84ca42dded0d794f82408813c2dffed1b5aa01d9494113964`; receipt source `f86ce951f5242c1f84a746357cb49710655e6e50`; also inside app ZIP;36 source/notice groups |
 | Installation guide | PUBLIC_BETA_INSTALLATION.md from the same selected source |
-| Source commit / tag | `f86ce951f5242c1f84a746357cb49710655e6e50`, single root commit; proposed tag v0.1.0-beta.2, not created |
+| Source commit / tag | `f86ce951f5242c1f84a746357cb49710655e6e50`, single root commit; tag v0.1.0-beta.2 |
 
 The automatically generated GitHub source archives do not replace the complete corresponding-source companion. Preserve the GPL and third-party notices when redistributing. Name/logo/Kori identity follow the separate brand terms; forks must not imply official project origin.
 
@@ -43,7 +43,7 @@ Use Markdown mode for adding/removing table rows/columns; the Visual cell form e
 
 This exact candidate passed record/create/verify, byte-identical repeated records/ZIPs, independent extraction/strict signature, included-source reconstruction and packaged/reconstructed native smoke under temporary HOME/Foundation/TMPDIR and a real-home-denying sandbox. Exact-binary govulncheck: No vulnerabilities found. Recipient-local signing also passed; resulting app bytes matched the already-smoked extracted app. No bit-identical recompilation or all-upstream TS/grammar regeneration is claimed. The open checks listed above are explicitly deferred for this experimental beta; no result is inferred.
 
-Questions and bug reports: [GitHub Issues](https://github.com/olelbis/foldmark-public/issues). Include actual version/build/source, macOS version, precise steps and disposable content. For vulnerabilities use [Security → Report a vulnerability](https://github.com/olelbis/foldmark-public/security/advisories/new), enabled and verified before downloads; no public exploit details. No personal email, phone or messaging/contact form is offered. [Source repository](https://github.com/olelbis/foldmark-public) · [website](https://olelbis.github.io/foldmark-public/). No private development tracker is offered as public support. These destinations become public only in the separately authorized launch.
+Questions and bug reports: [GitHub Issues](https://github.com/olelbis/foldmark-public/issues). Include actual version/build/source, macOS version, precise steps and disposable content. For vulnerabilities use [Security → Report a vulnerability](https://github.com/olelbis/foldmark-public/security/advisories/new), enabled and verified before downloads; no public exploit details. No personal email, phone or messaging/contact form is offered. [Source repository](https://github.com/olelbis/foldmark-public) · [website](https://olelbis.github.io/foldmark-public/). No private development tracker is offered as public support. Public source and release are experimental; see the open checks above.
 
 ## Downloads
 

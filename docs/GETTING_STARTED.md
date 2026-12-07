@@ -1,12 +1,14 @@
 # Your first document in Foldmark
 
+**Current public-beta policy, 7 December 2026:** [beta.2/build25, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
+
 **Public beta.2 preparation,7 December 2026:** [privacy/repository/Pages plan](PUBLIC_BETA_PUBLICATION.md), [recipient-local signing](PUBLIC_BETA_INSTALLATION.md) and [release draft](releases/beta2-release-draft.md). The owner selected local signing for beta users and GitHub-only contacts; no Developer ID purchase or Apple submission. Existing archives are unchanged; a fresh clean public-source identity/package and separate publication approval remain required. Stable signing/acceptance gates remain unchanged.
 
 **GPL migration integrated in [PR #107](https://github.com/olelbis/foldmark/pull/107) on 7 December 2026 (`c5ff207`), beta.2/build25:** [current policy](../LICENSING.md) and [source/package requirements](GPL_DISTRIBUTION.md) supersede proprietary/NDA/stable-use restrictions for new builds. Historical artifact identities and results below remain unchanged. The latest local package is now [GPL beta.2/build25 from clean `f6d1be5`](M5_BETA2_CANDIDATE.md), with corresponding source, successful source reconstruction and isolated extracted smoke. The owner’s .md app was replaced with that verified app while preserving its profile. No public repository, delivery, release or deployment is claimed.
 
 The current reference platform is Apple Silicon with macOS 26.7.3. Private evaluation uses an owner-authorized package; [compatibility and installation status](COMPATIBILITY.md) distinguishes the prepared package from current development builds.
 
-This guide describes the current private evaluation app. The [private stable installation/signing path](M5_PRIVATE_INSTALLATION.md) is a separate proposal, with no current notarized build or automatic update promise.
+This guide describes the experimental beta editing workflow; start with the [public installation/signing guide](PUBLIC_BETA_INSTALLATION.md). The [private stable installation/signing path](M5_PRIVATE_INSTALLATION.md) is a separate proposal, with no current notarized build or automatic update promise.
 
 In alpha.17, the header **File** menu groups New, New from template, Open, Save and Save As; **Export** groups HTML and PDF. **Copy formatted** stays beside them. The native macOS File menu and shortcuts also remain available. [Merged scope and review](M4_APP_MENUS.md).
 

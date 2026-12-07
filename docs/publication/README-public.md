@@ -1,6 +1,6 @@
 # Foldmark
 
-**Experimental beta.2 / build25.** Launch copy awaiting owner publication approval; the repository is currently private and downloads/Pages are not live. [Release and downloads](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) · [website](https://olelbis.github.io/foldmark-public/) · [Issues](https://github.com/olelbis/foldmark-public/issues). These are the selected launch destinations, not a claim that publication has occurred.
+**Experimental beta.2 / build25.** [Release and downloads](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) · [website](https://olelbis.github.io/foldmark-public/) · [Issues](https://github.com/olelbis/foldmark-public/issues) · [documentation](../README.md). Local signing is required; this is not a stable release.
 
 The packaged source is `f86ce951f5242c1f84a746357cb49710655e6e50`. Later documentation commits do not change the beta.2 binary or its corresponding-source archive.
 
@@ -47,8 +47,8 @@ The first command is mandatory immediately after creating each topic branch. Run
 
 ## Contribute and contact
 
-Use [GitHub Issues](https://github.com/olelbis/foldmark-public/issues) for questions, reproducible bugs and feature proposals. The tracker becomes public at launch. Read [CONTRIBUTING.md](../../CONTRIBUTING.md) before sending a PR: topic branches, GPL-compatible contributions, relevant local checks and review are required; upstream main is protected with independent review and resolved conversations required, including administrators; force pushes/deletion are blocked. CI is maintainer-controlled; do not dispatch/rerun workflows without approval, incur paid usage or claim checks passed without results.
+Use [GitHub Issues](https://github.com/olelbis/foldmark-public/issues) for questions, reproducible bugs and feature proposals. Read [CONTRIBUTING.md](../../CONTRIBUTING.md) before sending a PR: topic branches, GPL-compatible contributions, relevant local checks and review are required; main is protected with review required for contributors and a permanent PR-only review bypass for owner olelbis. Force pushes/deletion stay blocked for everyone, including the owner. CI is maintainer-controlled; do not dispatch/rerun workflows without approval, incur paid usage or claim checks passed without results.
 
-For vulnerabilities use [Security → Report a vulnerability](https://github.com/olelbis/foldmark-public/security/advisories/new) after activation; read [SECURITY.md](../../SECURITY.md). No public exploit details, personal documents, drafts or credentials. Project contacts use GitHub only: no personal email, phone, messaging account or external contact form.
+For vulnerabilities use [Security → Report a vulnerability](https://github.com/olelbis/foldmark-public/security/advisories/new); read [SECURITY.md](../../SECURITY.md). No public exploit details, personal documents, drafts or credentials. Project contacts use GitHub only: no personal email, phone, messaging account or external contact form.
 
 Co-created by [olelbis](https://github.com/olelbis) and [duckbreast](https://github.com/duckbreast). Public source uses a clean snapshot; private development history, issues, PRs and logs are not included.

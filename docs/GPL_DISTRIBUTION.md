@@ -1,5 +1,7 @@
 # GPL distribution and corresponding source
 
+**Current public-beta policy, 7 December 2026:** [beta.2/build25, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
+
 **7 December 2026 — local beta.2/build25 preparation.** Original code/documentation is GPL-3.0-only; [identity terms](../assets/brand/TERMS.md) remain separate. The first [GPL beta.2 local archive and source reconstruction](M5_BETA2_CANDIDATE.md) are now verified; delivery and publication remain unauthorized. The archive retains this guide’s exact bytes from its selected source `f6d1be5`, before this later documentation update. This guide is also the canonical SOURCE-INSTRUCTIONS.txt in new GPL packages.
 
 ## Recipient rights

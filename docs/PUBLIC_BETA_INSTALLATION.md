@@ -1,10 +1,10 @@
 # Public beta installation — recipient local signing
 
-**Preparation, 7 December 2026. No public download is live.** The owner selected recipient-local signing for beta.2/build25. No Developer ID, Apple notarization, certificate purchase or submission is authorized. This is a technical beta installation route; the stable installation gate remains separate. These steps do not add restrictions to GPL rights.
+**Experimental beta.2/build25.** Follow the exact release identity below. Recipient-local signing is required; no Developer ID/Apple notarization. Back up your work and try disposable files first. These steps do not restrict GPL rights.
 
 ## Verify the download first
 
-Use the selected [beta.2 release](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) and obtain its app ZIP and matching external .sha256 file together. These are final intended launch links; the repository is still private and downloads are unavailable until owner-approved publication. Select clean source `f86ce951f5242c1f84a746357cb49710655e6e50`, build25. App ZIP: 99,177,592 bytes, SHA-256 `65e17d71914a96979d5fc1283613a48630cf87f48ed2d74d36665d476f55f774`. Corresponding SOURCE-CODE.zip: 91,585,032 bytes, SHA-256 `41768348a1c79df84ca42dded0d794f82408813c2dffed1b5aa01d9494113964`. The older f6d1be5 archives are historical and are not this deliverable.
+Use the selected [beta.2 release](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) and obtain its app ZIP and matching external .sha256 file together. Select clean source `f86ce951f5242c1f84a746357cb49710655e6e50`, build25. App ZIP: 99,177,592 bytes, SHA-256 `65e17d71914a96979d5fc1283613a48630cf87f48ed2d74d36665d476f55f774`. Corresponding SOURCE-CODE.zip: 91,585,032 bytes, SHA-256 `41768348a1c79df84ca42dded0d794f82408813c2dffed1b5aa01d9494113964`. The older f6d1be5 archives are historical and are not this deliverable.
 
 This is an **experimental beta**: downloaded second-Mac opening/signing/edit/save/conflict/recovery, owner normal use of this exact candidate and co-creator marker/syntax review remain open. Local isolated smoke passed; it does not certify these open checks. This status was explicitly approved for beta.2, not for stable readiness.
 

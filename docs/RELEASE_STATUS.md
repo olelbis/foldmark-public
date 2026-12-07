@@ -1,0 +1,35 @@
+# Current release and repository policy
+
+**7 December 2026 — experimental beta.2 / build25.** Publication of source, this prerelease and GitHub Pages is owner-authorized. [Release and exact assets](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) · [website](https://olelbis.github.io/foldmark-public/) · [Issues](https://github.com/olelbis/foldmark-public/issues). The release page is the authority for actual publication/asset availability during launch.
+
+## Candidate and installation
+
+- Packaged source/tag target: `f86ce951f5242c1f84a746357cb49710655e6e50`; tag `v0.1.0-beta.2`. Later documentation/test commits do not change the packaged source or ZIPs.
+- App ZIP: 99,177,592 bytes; SHA-256 `65e17d71914a96979d5fc1283613a48630cf87f48ed2d74d36665d476f55f774`.
+- Complete SOURCE-CODE.zip: 91,585,032 bytes; SHA-256 `41768348a1c79df84ca42dded0d794f82408813c2dffed1b5aa01d9494113964`; matching source receipt/checksum required, not just automatic GitHub source archives.
+- Reference: Apple Silicon/macOS26.7.3. [Sign your own local copy](PUBLIC_BETA_INSTALLATION.md); no Developer ID/Apple notarization. [Back up/update/recover](private-package/UPDATE-RECOVERY.txt); arbitrary downgrade compatibility is not certified.
+- Downloaded second-Mac opening/signing/edit/save/conflict/recovery, owner normal use of this exact candidate and co-creator marker/syntax review remain **open**, by explicit experimental-beta decision. Stable readiness and the final stable performance benchmark remain separate.
+
+## Code, identity and contacts
+
+Original code/documentation is GPL-3.0-only with [separate brand terms](../assets/brand/TERMS.md) for Foldmark/logo/Kori and retained third-party notices. No NDA, expiry or noncommercial limitation applies to GPL-covered software. Historical proprietary package records describe their original identified bytes/terms, not this beta.
+
+Use [GitHub Issues](https://github.com/olelbis/foldmark-public/issues) for ordinary feedback and [private vulnerability reporting](https://github.com/olelbis/foldmark-public/security/advisories/new) for sensitive reports. Never disclose exploit details, personal files or credentials in public Issues. GitHub-only contact; no personal email, phone or external form. See [SECURITY.md](../SECURITY.md).
+
+## Main protection and owner bypass
+
+Main requires a PR. Active review ruleset28949545 requires one independent approval, dismissal of stale approvals, latest-push approval and resolved threads for others. Only User46755658, olelbis, has a **permanent pull-request-only bypass** of that review rule. It is not self-approval and does not permit direct main pushes.
+
+Classic branch protection continues to apply to administrators: no force pushes/deletion and conversations resolved. Keep these controls separate from the owner review bypass. Apply/read back the [review ruleset](../.github/public-main-review-ruleset.json) before the [classic protection payload](../.github/public-main-protection.json); the classic payload deliberately has no duplicated review rule. Do not restore an older all-admin-review policy after a merge. No required CI status is invented before actual owner-selected checks are validated.
+
+## Actions, Pages and costs
+
+Actions is reactivated only in the public repository, using reviewed standard hosted runners, SHA-pinned official actions, read-default token, no PR approval permission and approval for all external-fork workflows. Pages publication uses the reviewed main-only manual workflow and github-pages environment with owner review, protected-main deployment and no admin bypass. The owner explicitly approves the launch deployment; future deployments still require approval.
+
+No larger runners, paid plan, Developer ID purchase, registry or private CI run is part of this launch. GitHub's standard public-runner compute is free; short-lived artifacts/cache still require monitoring. No verified account-wide spending cap is inferred. No Packages registry is used: app/source ZIPs are release assets. [GitHub billing](https://docs.github.com/en/actions/concepts/billing-and-usage).
+
+## Development and history
+
+After launch, develop/report/contribute in foldmark-public. The old foldmark repository is retained privately as historical archive; do not mirror its commits, Issues, PRs or operational logs. Earlier build/CI/PR links can point to that restricted archive; their measurements remain dated evidence and are not public-destination CI results.
+
+The [documentation index](README.md) distinguishes current user/policy guides from historical per-build validation and fixtures. Earlier “not published/private preparation” statements in dated records describe that time; this page, current installation guide, licence/security/contribution policy and actual release take precedence for present use. Never relabel an old capture, scan, package or deferred check as a new passing result.
