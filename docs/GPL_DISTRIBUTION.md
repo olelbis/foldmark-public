@@ -1,6 +1,6 @@
 # GPL distribution and corresponding source
 
-**Current public-beta policy, 7 December 2026:** [beta.2/build25, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
+**Current public-beta policy, 7 December 2026:** [Current release, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
 
 **7 December 2026 — local beta.2/build25 preparation.** Original code/documentation is GPL-3.0-only; [identity terms](../assets/brand/TERMS.md) remain separate. The first [GPL beta.2 local archive and source reconstruction](M5_BETA2_CANDIDATE.md) are now verified; delivery and publication remain unauthorized. The archive retains this guide’s exact bytes from its selected source `f6d1be5`, before this later documentation update. This guide is also the canonical SOURCE-INSTRUCTIONS.txt in new GPL packages.
 
@@ -8,7 +8,7 @@
 
 You may run, study, modify and redistribute GPL-covered software, including commercially, under the included GPLv3. No 90-day expiry, evaluation-only use, noncommercial restriction, signed NDA, deletion requirement or forwarding ban applies to that code or its corresponding source. There is no warranty except as required by law or separately offered without restricting GPL rights. See LICENSE-FOLDMARK.txt, BRAND-TERMS.txt and THIRD-PARTY-NOTICES.txt.
 
-The project has not authorized its maintainers/agents to publish or deliver anything in this preparation. That workflow limit is **not a condition on a recipient's GPL rights**. Do not include credentials, personal/customer files, real drafts, private backups, signing secrets or a repository's .git history in a package.
+Maintainers seek separate owner approval before publishing new releases. Do not include credentials, personal/customer files, real drafts, private backups, signing secrets or a repository's .git history in a package.
 
 ## New package contract
 
@@ -24,7 +24,9 @@ SOURCE-CODE.zip must accompany the executable package; a private GitHub URL or b
 
 The verifier bounds ZIP size, checks paths/modes/case duplicates/encryption, exact committed project bytes, source checksum, required build instructions and nonoverlapping component source/notice groups. It does not prove upstream preferred-form completeness, ownership or successful recompilation. A maintainer must review those actual inputs before handoff. No new source ZIP is generated automatically from an arbitrary home/cache directory.
 
-## Public beta preparation
+## Public beta publication
+
+For the released beta.3/build 26 package, use the [current release and matching source ZIP and checksums](RELEASE_STATUS.md). The preparation notes below describe the original beta.2 launch.
 
 The owner selected [recipient-local signing](PUBLIC_BETA_INSTALLATION.md) and GitHub-only contacts for the proposed public beta. [Publication preparation](PUBLIC_BETA_PUBLICATION.md) requires a clean privacy-reviewed public source identity and fresh matching package/source receipts; the existing f6d1be5 local archive is historical and must not be uploaded as that public candidate. Local signing is an installation choice, not a restriction on GPL rights or proof of Apple trust.
 
@@ -33,6 +35,8 @@ The owner selected [recipient-local signing](PUBLIC_BETA_INSTALLATION.md) and Gi
 The source tree's README, Makefile, wails.json, frontend/.node-version, frontend/package.json and lockfiles identify the build. Current toolchain pins: Go 1.27.4, Node 24.19.0, pnpm 11.25.0; Apple Silicon/macOS 26.7.3 reference, technical deployment flags 26.7.1. Install unmodified general-purpose tools separately; they are not shipped as Foldmark executables.
 
 From project/, install the pinned frontend toolchain and locked dependencies with `pnpm --dir frontend install --frozen-lockfile --ignore-scripts`. Build frontend assets before the Go embed step. `make desktop-private` reproduces the existing private trimpath configuration and writes build/bin/Foldmark.app; **use a separate source staging tree**, never the path of a working user app. The existing Go native tags, deployment/framework flags and actual revision injection are in Makefile/wails.json. Supply the included dependency source trees at their exact module/package versions when reconstructing dependencies, preserving module integrity metadata; document any source-layout preparation in the reviewed receipt/build record. No bit-identical recompilation or Apple signature is promised by matching source.
+
+For beta.3, the complete SOURCE-CODE.zip includes the maintained `project/scripts/rebuild-from-source.py`. Use the source ZIP and source record from the same release. The native rebuild from a fresh extraction passed for beta.3/build 26.
 
 For beta.2, SOURCE-CODE.zip also includes the tested `third-party/23-frontend/rebuild-from-source.py` and REBUILD.md: use a fresh extraction. They record local Go source replacements, legacy module descriptor preparation and exact included frontend JS/types plus preferred upstream TS/grammar sources. No all-upstream regeneration or bit-identical recompilation is claimed.
 

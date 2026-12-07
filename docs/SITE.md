@@ -1,6 +1,10 @@
-# Beta.2 publication preview
+# GitHub Pages
 
-**Current public-beta policy, 7 December 2026:** [beta.2/build25, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
+The [Pages source](../site/index.html) links to [beta.3 / build 26](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.3), including the release link, installation guide and both published archive checksums. Existing screenshots retain their capture labels. The [live site](https://olelbis.github.io/foldmark-public/) changes after a separately approved deployment.
+
+## Historical beta.2 publication preview
+
+**Current public-beta policy, 7 December 2026:** [Current release, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
 
 **PR #111 integrated, 7 December 2026:** [final experimental-beta launch decision and measured CI](M5_EXPERIMENTAL_BETA2_LAUNCH.md#ci-evidence-for-pr-111), merge `15fad92` / reviewed head `bca501b`. All179 hosted browser smoke checks and native checks pass; merge-site run47860746989 passes42 tool tests,97.3% site-tool executable lines and HTTP smoke. Frozen f86ce951f524 archives retain their exact prior identity and local verification; no downloaded acceptance is inferred. foldmark-public remains private with protected main, Actions disabled and site-deploy separately disabled. Final materials/test correction await a separately authorized destination PR; no source upload, visibility change, release or site deployment occurs here. Earlier dated state below retains its historical scope.
 
@@ -21,7 +25,7 @@
 
 **Integrated alpha.22/build 22:** [save/conflict and recovery corrections](M2_LIFECYCLE_SAFETY.md), merged in PR #103 (private archive) as `c4254b0` on 2 December 2026. The separately prepared [clean alpha.23 ZIP](PRIVATE_PACKAGING.md#clean-alpha23-local-preparation) includes these fixes; no delivery/publication is implied.
 
-## Current state
+## State during the pre-launch preview
 
 PR #100 integrates alpha.21 with [table-refusal feedback](M4_TABLE_SELECTION_FEEDBACK.md), with completed isolated agent-native verification and real alpha.21 captures in the linked guide; merge confirmed. Primary alpha.17 native captures remain real historical images. Site feature scope is otherwise unchanged; no source edit/deployment is authorized.
 
@@ -58,7 +62,7 @@ Open `http://127.0.0.1:4173`. The output directory must be empty. The tool uses 
 
 ## Publishing boundary
 
-`site-checks.yml` checks the allowlist, links, the actual HTTP artifact and 90% executable-line coverage for the publishing tool. `site-deploy.yml` is manual-only and currently targets Pages in this private repository; it must be adapted and validated for the future separate public host. No deployment is authorized by a merged PR or a passing check.
+`site-checks.yml` checks the allowlist, links, the actual HTTP artifact and 90% executable-line coverage for the publishing tool. `site-deploy.yml` runs manually from protected main in the public repository and requires owner approval in the `github-pages` environment. No deployment is authorized by a merged PR or a passing check.
 
 The allowlisted public artifact contains only:
 
@@ -71,7 +75,7 @@ The allowlisted public artifact contains only:
 
 The three screenshots were captured from locally signed development builds using disposable files. The staged site serves its original HTML/CSS and licence/brand notices. It includes no application source repository, Git history, planning documents, local paths or test fixtures. Feature-specific older screenshots remain in repository guides, not in the staged site.
 
-## Before public launch
+## Historical pre-launch checklist
 
 - [ ] A runnable alpha meets its roadmap and engineering gates; update copy to its exact shipped scope.
 - [ ] Complete the [publication audit](PUBLICATION_AUDIT.md), including license, contributor rights, brand and release-artifact checks.

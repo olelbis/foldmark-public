@@ -1,8 +1,14 @@
 # GitHub setup
 
-**Current public-beta policy, 7 December 2026:** [beta.2/build25, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
+**Current public-beta policy, 7 December 2026:** [Current release, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
+
+## Public repository
+
+Use [foldmark-public](https://github.com/olelbis/foldmark-public) for current development and reporting, [GitHub Releases](RELEASE_STATUS.md) for the current prerelease, and [GitHub Pages](SITE.md) for the site workflow.
 
 ## Initial repository
+
+The following setup and planning notes describe the historical private archive and the period before the public launch.
 
 - Working repository name: `foldmark`.
 - Visibility: **private permanently under the current owner decision**; the first public alpha needs a separate distribution location.
