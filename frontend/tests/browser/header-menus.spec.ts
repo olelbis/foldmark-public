@@ -60,9 +60,10 @@ for (const colorScheme of ["light", "dark"] as const) {
     await page.getByLabel("Open Markdown file", { exact: true }).setInputFiles({ name: "Selection.md", mimeType: "text/markdown", buffer: Buffer.from(source) });
     const line = page.locator(".cm-line.fm-code-line").filter({ hasText: 'const greeting =' });
     await line.click();
-    await page.keyboard.press("ControlOrMeta+ArrowLeft");
+    // Home/End select the line on both Linux and macOS; Mod+Arrow selects words on Linux.
+    await page.keyboard.press("Home");
     const before = await line.screenshot();
-    await page.keyboard.press("ControlOrMeta+Shift+ArrowRight");
+    await page.keyboard.press("Shift+End");
     await expect.poll(() => page.evaluate(() => window.getSelection()?.toString())).toBe('const greeting = "visible selection"');
     const selected = await line.screenshot();
     // Compare actual painted pixels, including CodeMirror's sibling selection layer.
