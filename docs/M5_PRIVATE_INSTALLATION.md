@@ -1,4 +1,24 @@
-# M5 — Private stable installation and signing path
+# M5 — Stable installation and signing path
+
+## Public GPL stable path
+
+The first stable public package is a standalone Apple Silicon ZIP from an approved clean source revision. The intended download is a GitHub Release on [foldmark-public](https://github.com/olelbis/foldmark-public/releases). Keep the app ZIP and checksum, complete matching GPL source ZIP, source checksum and source record together. Include the canonical GPL, brand and upstream notices, build instructions and the [update and recovery guide](private-package/UPDATE-RECOVERY.txt). The proprietary private-use agreement belongs to the historical package described below.
+
+For the approved stable candidate, install all final resources before Developer ID Application signing, notarization and ticket stapling. The owner selects the expected publisher Team ID independently of the ZIP and explicitly authorizes key use, the Apple submission and eventual publication. Keep the bundle identifier and app-only update path. Public feedback uses [GitHub Issues](https://github.com/olelbis/foldmark-public/issues); report security issues through [private vulnerability reporting](https://github.com/olelbis/foldmark-public/security/advisories/new).
+
+1. From the clean selected source, run the existing `record` then `create` commands in [the packaging instructions](GPL_DISTRIBUTION.md#packaging-commands-and-boundaries) with `--signing-policy developer-id --package-purpose stable --expected-team-id` and the independently supplied Team ID. Record the final signed and stapled app and the matching source materials. Use separate input and output directories.
+2. Run `verify` with the ZIP SHA-256 from the independent release record and the same expected Team ID. The packager revalidates the material and source hashes and checks the signature and ticket on the reconstructed app bytes without network access.
+3. On the downloaded final candidate, record normal opening on a clean supported Apple Silicon Mac with macOS 26.7.3, the actual trust result and About identity. Use disposable files to verify editing, saving, reopening, recovery and an app-only update with independent backups. Run the final stable performance check only on the chosen packaged candidate.
+
+For an existing installation, save and quit Foldmark, back up documents/assets and user state, then replace only the app. Keep the previous identified app and use the included recovery guide before attempting rollback. A downgrade needs evidence for the affected pair and its user state.
+
+### Local dry run
+
+Reused the packager's disposable GPL source fixture and existing Developer ID checks. The combined schema 3 stable fixture ran through `record`, `create --review` and `verify` with synthetic signature/ticket inputs. Two REVIEW ZIPs were byte-identical. The external SHA-256, GPL source companion/receipt and recovery guide matched, and the archive excluded proprietary agreement materials. The actual packager rejected a stable request with the ad-hoc policy, a missing ticket at recording and a conflicting Team ID at create/verify. The existing native-policy tests simulate inspection responses, including an unexpected Team ID and a rejected ticket.
+
+This rehearsal reproduced a stable GPL report that asked users for a private delivery channel. The GPL stable package now emits a public-release report with GitHub feedback and private security-reporting links. Actual Developer ID identity, notarization/ticket validation, Gatekeeper opening and the signer/state transition still require the final signed candidate. No signing, Apple submission, distribution or deployment was performed during the rehearsal.
+
+## Historical private installation proposal
 
 **Public beta.2 preparation,7 December 2026:** [privacy/repository/Pages plan](PUBLIC_BETA_PUBLICATION.md), [recipient-local signing](PUBLIC_BETA_INSTALLATION.md) and [release draft](releases/beta2-release-draft.md). The owner selected local signing for beta users and GitHub-only contacts; no Developer ID purchase or Apple submission. Existing archives are unchanged; a fresh clean public-source identity/package and separate publication approval remain required. Stable signing/acceptance gates remain unchanged.
 

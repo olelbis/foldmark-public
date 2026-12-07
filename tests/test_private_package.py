@@ -514,10 +514,12 @@ class PackageTests(unittest.TestCase):
             p.verify_archive(self.rewrite(archive, replace_instructions), expected_team_id=policy["teamID"])
 
 
-    def gpl_fixture(self):
+    def gpl_fixture(self, version="v0.1.0-beta.2", **options):
         """Prepare committed-tree/source-companion fixtures without real binary/source claims."""
-        self.version = "v0.1.0-beta.2"
-        policy = dict(p.LEGACY_POLICY, codeLicense=p.GPL_LICENSE)
+        self.version = version
+        policy = dict(p.LEGACY_POLICY, codeLicense=p.GPL_LICENSE, **options)
+        if policy["signing"] == "developer-id":
+            (self.app / p.TICKET).write_bytes(b"synthetic ticket, not notarization evidence")
         self.canonical["internal/desktop/version.go"] = ('const Version = "' + self.version + '"\nconst BuildNumber = "18"').encode()
         gpl = (Path(__file__).resolve().parents[1] / "LICENSE").read_bytes()
         self.canonical.update({"LICENSE": gpl, "LICENSES/GPL-3.0-only.txt": gpl, "docs/GPL_DISTRIBUTION.md": b"Build from project source with exact dependency versions"})
@@ -539,8 +541,12 @@ class PackageTests(unittest.TestCase):
         files = p.input_files(self.app, self.materials, policy)
         self.identity.update(version=self.version, distribution=policy, executableSHA256=p.digest(files[p.EXECUTABLE]), files={name: p.digest(data) for name, data in files.items()})
         self.record.write_bytes(p.json_bytes(self.identity))
-        template = Path(__file__).resolve().parents[1] / "docs/private-package/PACKAGE-GPL-README.txt"
-        (self.repo / "docs/private-package/PACKAGE-GPL-README.txt").write_bytes(template.read_bytes())
+        templates = Path(__file__).resolve().parents[1] / "docs/private-package"
+        names = ["PACKAGE-GPL-README.txt"]
+        if policy["purpose"] == "stable":
+            names.append("PACKAGE-GPL-STABLE-REPORT.txt")
+        for name in names:
+            (self.repo / "docs/private-package" / name).write_bytes((templates / name).read_bytes())
         return policy, sources
 
     def source_bytes(self, files, unsafe=None):
@@ -578,6 +584,49 @@ class PackageTests(unittest.TestCase):
         for name in ["NDA-TEST-PRIVATO-editabile.txt", "TERMINI-TEST-PRIVATO.txt"]:
             with self.subTest(extra=name), self.assertRaisesRegex(ValueError, "Files do not match"):
                 p.validate_identity(self.identity, dict(files, **{name: b"no redistribution"}))
+
+    def test_public_gpl_stable_package_and_report(self):
+        """Run record/create/verify over disposable GPL stable inputs and reviewed notices."""
+        team = "ABCDE12345"
+        policy, _ = self.gpl_fixture("v0.1.0", signing="developer-id", purpose="stable", teamID=team)
+        options = {"signing": "developer-id", "purpose": "stable", "team_id": team}
+        recorded = self.root / "disposable-stable-record.json"
+        with self.assertRaisesRegex(ValueError, "Stable use requires Developer ID"):
+            p.record_build(self.app, self.materials, recorded, purpose="stable")
+        self.assertFalse(recorded.exists())
+        ticket = self.app / p.TICKET
+        ticket_bytes = ticket.read_bytes()
+        ticket.unlink()
+        with self.assertRaisesRegex(ValueError, "Incomplete app"):
+            p.record_build(self.app, self.materials, recorded, **options)
+        self.assertFalse(recorded.exists())
+        ticket.write_bytes(ticket_bytes)
+        p.record_build(self.app, self.materials, recorded, **options)
+        self.record = recorded
+        with self.assertRaisesRegex(ValueError, "policy differs"):
+            self.create(review=True, **dict(options, team_id="ZZZZZ12345"))
+        archive = self.create(review=True, **options)
+        repeated = self.create(review=True, output=self.root / "second-stable-output", **options)
+        self.assertEqual(archive.read_bytes(), repeated.read_bytes())
+        self.assertTrue(archive.name.startswith("REVIEW-"))
+        digest = p.digest(archive.read_bytes())
+        checksum = (archive.parent / (archive.name + ".sha256")).read_text()
+        self.assertEqual(checksum, digest + "  " + archive.name + "\n")
+        with self.assertRaisesRegex(ValueError, "independently expected Team ID"):
+            p.verify_archive(archive, digest, expected_team_id="ZZZZZ12345")
+        manifest = p.verify_archive(archive, digest, expected_team_id=team)
+        self.assertEqual(manifest["distribution"], policy)
+        self.assertEqual(manifest["schemaVersion"], 3)
+        self.assertEqual(manifest["purpose"], "local-review-not-for-delivery")
+        _, files, _ = p.archive_bytes(archive)
+        self.assertIn("SOURCE-CODE.zip", files)
+        self.assertIn("SOURCE-RECORD.json", files)
+        self.assertIn("UPDATE-RECOVERY.txt", files)
+        self.assertEqual(files["Foldmark.app/" + p.TICKET], ticket_bytes)
+        self.assertFalse(set(files) & {p.STABLE_TERMS, p.STABLE_TEXT, p.STABLE_PDF})
+        report = files["REPORT-TEST.md"]
+        self.assertNotIn(b"received private channel", report)
+        self.assertIn(b"GitHub Issues", report)
 
     def test_gpl_source_receipt_identity_and_tree_refusals(self):
         """Source hashes alone cannot bless a stale commit, altered GPL or incomplete tree."""
