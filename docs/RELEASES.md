@@ -1,5 +1,7 @@
 # Release policy
 
+**Current public-beta policy, 7 December 2026:** [beta.2/build25, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
+
 **Experimental beta.2 decision, 7 December 2026:** the owner explicitly approved beta.2/build25 as experimental, with downloaded second-Mac checks, owner normal use of the exact candidate and co-creator marker/syntax review still open. [Final launch copy, exact targets and activation gates](M5_EXPERIMENTAL_BETA2_LAUNCH.md) supersede earlier preparation-stage prerequisites only for this beta. They do not authorize commit/push/PR, public visibility, release or site publication, waive stable gates, or change the frozen package. The destination foldmark-public now exists privately with protected main; Actions and site deploy remain disabled. The original foldmark repository becomes a private historical archive only after launch/cutover. Earlier dated plans below remain historical.
 
 

@@ -1,28 +1,22 @@
 # Security policy
 
-Foldmark is preparing experimental beta.2 in the currently private [foldmark-public repository](https://github.com/olelbis/foldmark-public). No application download has been published yet. Public visibility and security-form activation require explicit approval.
+Foldmark beta.2/build25 is an **experimental prerelease**. Source and ordinary feedback are public on [foldmark-public](https://github.com/olelbis/foldmark-public); experimental status does not waive security-reporting or data-loss requirements.
 
-## Public-beta reporting preparation
+## Report privately
 
-The owner selected **GitHub-only** product contacts. The [public-beta proposal](docs/PUBLIC_BETA_PUBLICATION.md) requires enabling and verifying GitHub private vulnerability reporting on the approved public repository before its first download. That repository/form is not live in this preparation. Once enabled, use **Security → Report a vulnerability**; if unavailable, open only a neutral issue asking maintainers to enable private reporting, without exploit details. No personal email, phone, messaging account or external contact form is a project security channel. The existing private-repository instructions below apply until activation. After activation use [the private security form](https://github.com/olelbis/foldmark-public/security/advisories/new); if unavailable, open only a neutral issue asking for private reporting, without vulnerability details. Never apply the private-repository issue instructions below to public Issues. Experimental status does not waive this security-reporting gate.
+Use [Security → Report a vulnerability](https://github.com/olelbis/foldmark-public/security/advisories/new). If the private form is unavailable, open only a neutral issue asking maintainers to enable private reporting, without vulnerability or exploit details. Never put secrets, private documents, crash drafts or security exploit details into public Issues/PRs. The former private-repository `Security:` issue workflow is historical and must not be used on this public tracker. All contact is through GitHub; no personal email, phone or external form.
 
-## Supported versions
+Include the actual version/build/source, macOS version, impact and a minimal disposable reproduction. Maintainers triage and coordinate fixes/disclosure; no response-time SLA is promised.
 
-| Version | Security support |
+## Supported versions and limits
+
+| Scope | Status |
 | --- | --- |
-| Current `main` development build | Security fixes are prepared and reviewed here. |
-| Earlier internal alpha builds | Not distributed or maintained as separate releases. |
-| Public releases | None yet. |
+| beta.2/build25 and current main | Experimental feedback/security fixes; no stable support promise |
+| Earlier internal alpha/beta packages | Historical records; not maintained as separate public releases |
+| Stable release | None yet |
 
-## Reporting a vulnerability
-
-If you have access to this private repository, open a **private repository issue** with a title beginning `Security:` and label it as a security report if the label is available. Describe the affected build, impact, and minimal reproduction using disposable files. Do not include credentials, personal documents, real customer data, or sensitive screenshots. Repository issues are visible to its collaborators; use an existing private GitHub route with the maintainers if the report itself needs narrower access.
-
-Do not post vulnerability details in a public issue, discussion, pull request, or website comment. GitHub's external private vulnerability reporting is not available for this private repository. There is no public reporting channel while Foldmark has no public distribution. Before the first public download, maintainers will publish an appropriate private contact route and update this policy.
-
-The maintainers will triage reports, reproduce them with safe fixtures, coordinate a fix and disclosure, and update the affected-version guidance when a release exists. No response-time or disclosure deadline is promised during private development.
-
-This policy is reviewed for every pull request and updated when supported versions, reporting access or security behavior change. Known limitations are reviewed in the same PR.
+Downloaded second-Mac acceptance, owner normal use of this exact candidate and co-creator marker/syntax review remain openly deferred under the experimental decision. No Apple Developer ID/notarization. Verify checksums and [sign your own local copy](docs/PUBLIC_BETA_INSTALLATION.md); local signing does not authenticate a publisher. Core editing works locally; draft recovery is unencrypted and not version history. See [current status](docs/RELEASE_STATUS.md).
 
 ## Dependency checks
 

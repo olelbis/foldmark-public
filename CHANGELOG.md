@@ -1,8 +1,18 @@
 # Changelog
 
-Completed, user-relevant changes are recorded here. Planned work belongs in [ROADMAP.md](ROADMAP.md). No application release has been published.
+Completed, user-relevant changes are recorded here. Planned work belongs in [ROADMAP.md](ROADMAP.md). The first experimental prerelease is [beta.2/build25](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2); no stable release exists.
 
 ## [Unreleased]
+
+No additional product changes recorded.
+
+## [0.1.0-beta.2] - 2026-12-07
+
+Experimental beta for Apple Silicon/macOS26.7.3, source `f86ce951f524`, build25. GPL-3.0-only code, separate Foldmark/logo/Kori brand terms, complete corresponding source and checksums. Recipient-local signing required; no Developer ID/notarization. Downloaded second-Mac, exact-candidate normal use and co-creator marker/syntax checks remain explicitly open. [Release notes](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) · [current status](docs/RELEASE_STATUS.md).
+
+The package includes Visual/Markdown editing, local files/conflicts/recovery, images/existing-cell tables, Find/Replace, templates/snippets, formatted copy and HTML/PDF export, including the accepted File/Export mouse and code-selection fixes. Later launch documentation and portable test navigation do not change the packaged bytes.
+
+## Earlier implementation and preparation history
 
 ### Changed
 

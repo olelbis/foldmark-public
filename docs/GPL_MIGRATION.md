@@ -1,5 +1,7 @@
 # GPL-3.0-only migration review
 
+**Current public-beta policy, 7 December 2026:** [beta.2/build25, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
+
 **Later candidate preparation, 7 December 2026:** [GPL beta.2/build25](M5_BETA2_CANDIDATE.md) now records a clean local executable/ZIP, complete source companion, source reconstruction and isolated native smoke, plus the owner-authorized app replacement. The migration-only validation and no-build statements below retain their original scope; they are not the current artifact inventory. No delivery/publication.
 
 **Prepared 6 December 2026; integrated in [PR #107](https://github.com/olelbis/foldmark/pull/107) as `c5ff207d25db7a8ad27fefb7cb116e554369279e` on 7 December 2026.** Base main `674ebfd` includes PR #106. The owner reports the joint decision to open the code under GPL-3.0-only while retaining separate Foldmark/logo/Kori identity protection. This supersedes the current-source proprietary policy, not historical artifact identities. [Licensing](../LICENSING.md) · [Brand terms](../assets/brand/TERMS.md) · [ADR-016](DECISIONS.md#adr-016--gpl-30-only-code-and-separate-brand-identity).

@@ -1,5 +1,7 @@
 # Experimental beta.2 launch decision and handoff
 
+**Current public-beta policy, 7 December 2026:** [beta.2/build25, download/signing, open checks and owner-only review bypass](RELEASE_STATUS.md). Publication is owner-authorized; the canonical development/feedback repository is foldmark-public and the previous foldmark repository is a private historical archive. Earlier dated plans, build identities, restricted CI links and “private/not published” statements below describe their original evidence, not current availability. No historical test/package result is relabeled.
+
 **7 December 2026 — materials only; no publication authorization.** The owner explicitly approves beta.2/build25 as an experimental beta with the checks below still open. Commit, push, PR, public visibility, release/tag/assets and Pages each retain their required owner authorization. No workflow is dispatched by this preparation.
 
 **Integrated:** [PR #111](https://github.com/olelbis/foldmark/pull/111) merged on 7 December 2026 as `15fad9243b9e1acaee0009a5ae990af2c7f2bc0d`, containing head `bca501b` with identical file tree. Final launch texts and the Linux/macOS test-navigation correction are integrated in the private development repository; the independent destination still has the original frozen root and awaits a separately authorized documentation/test PR. No public visibility, release or site publication.
