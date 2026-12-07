@@ -1,14 +1,17 @@
 # Current release and repository policy
 
-**7 December 2026 — experimental beta.2 / build25.** Publication of source, this prerelease and GitHub Pages is owner-authorized. [Release and exact assets](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) · [website](https://olelbis.github.io/foldmark-public/) · [Issues](https://github.com/olelbis/foldmark-public/issues). The release page is the authority for actual publication/asset availability during launch.
+**7 December 2026 — experimental beta.3 / build 26.** [Release and exact assets](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.3) · [website](https://olelbis.github.io/foldmark-public/) · [Issues](https://github.com/olelbis/foldmark-public/issues). The beta.3 prerelease is public. Pages updates require separate owner approval for deployment.
 
 ## Candidate and installation
 
-- Packaged source/tag target: `f86ce951f5242c1f84a746357cb49710655e6e50`; tag `v0.1.0-beta.2`. Later documentation/test commits do not change the packaged source or ZIPs.
-- App ZIP: 99,177,592 bytes; SHA-256 `65e17d71914a96979d5fc1283613a48630cf87f48ed2d74d36665d476f55f774`.
-- Complete SOURCE-CODE.zip: 91,585,032 bytes; SHA-256 `41768348a1c79df84ca42dded0d794f82408813c2dffed1b5aa01d9494113964`; matching source receipt/checksum required, not just automatic GitHub source archives.
-- Reference: Apple Silicon/macOS26.7.3. [Sign your own local copy](PUBLIC_BETA_INSTALLATION.md); no Developer ID/Apple notarization. [Back up/update/recover](private-package/UPDATE-RECOVERY.txt); arbitrary downgrade compatibility is not certified.
+- Packaged source/tag target: `6e15424eb1b42d0f7dc0633455e6ad0da337196a`; tag `v0.1.0-beta.3`. Later documentation commits do not change the packaged source or ZIPs.
+- App ZIP: 104,352,962 bytes; SHA-256 `bbe9960b79e83f5381d3fac643d281b95ef2129bb922f657b3c7f411b7ec4ce3`. [Download checksum](https://github.com/olelbis/foldmark-public/releases/download/v0.1.0-beta.3/Foldmark-0.1.0-beta.3-build26-arm64.zip.sha256).
+- Complete SOURCE-CODE.zip: 96,619,712 bytes; SHA-256 `f415d84cce36b801bd223583fa452d3cd37b29158ab48ff60e1ea3631f8300fb`. [Download checksum](https://github.com/olelbis/foldmark-public/releases/download/v0.1.0-beta.3/SOURCE-CODE.zip.sha256). Keep the matching source record and checksum with the archive.
+- Reference: Apple Silicon/macOS26.7.3. [Sign your own local copy](https://github.com/olelbis/foldmark-public/releases/download/v0.1.0-beta.3/PUBLIC_BETA_INSTALLATION.md); no Developer ID/Apple notarization. [Back up/update/recover](private-package/UPDATE-RECOVERY.txt); arbitrary downgrade compatibility is not certified.
+- Package verification, isolated native smoke and source reconstruction passed. The owner confirmed **Help → Report a Problem** opens the correct issue form.
 - Downloaded second-Mac opening/signing/edit/save/conflict/recovery, owner normal use of this exact candidate and co-creator marker/syntax review remain **open**, by explicit experimental-beta decision. Stable readiness and the final stable performance benchmark remain separate.
+
+The [beta.2/build 25 release](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) and its [installation guide](PUBLIC_BETA_INSTALLATION.md) remain available for historical reference and rollback.
 
 ## Code, identity and contacts
 

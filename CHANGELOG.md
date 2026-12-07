@@ -2,9 +2,11 @@
 
 References to PRs, issues and commits dated before 7 December 2026 point to the private development archive and are not publicly accessible. The public history starts at f86ce95.
 
-Completed, user-relevant changes are recorded here. Planned work belongs in [ROADMAP.md](ROADMAP.md). The first experimental prerelease is [beta.2/build25](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2); no stable release exists.
+Completed, user-relevant changes are recorded here. Planned work belongs in [ROADMAP.md](ROADMAP.md). The first experimental prerelease is [beta.2/build25](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2). The current prerelease is [beta.3 / build 26](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.3); no stable release exists.
 
-## [Unreleased]
+## [0.1.0-beta.3] - 2026-12-07
+
+Experimental Apple Silicon prerelease from `6e15424eb1b4`. Package verification, isolated native smoke and corresponding-source reconstruction passed. See the [release and checksums](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.3) and [open acceptance checks](docs/RELEASE_STATUS.md).
 
 ### Added
 

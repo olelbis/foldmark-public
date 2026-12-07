@@ -1,6 +1,6 @@
 # Security policy
 
-Foldmark beta.2/build25 is an **experimental prerelease**. Source and ordinary feedback are public on [foldmark-public](https://github.com/olelbis/foldmark-public); experimental status does not waive security-reporting or data-loss requirements.
+Foldmark beta.3/build 26 is an **experimental prerelease**. Source and ordinary feedback are public on [foldmark-public](https://github.com/olelbis/foldmark-public); experimental status does not waive security-reporting or data-loss requirements.
 
 ## Report privately
 
@@ -12,11 +12,12 @@ Include the actual version/build/source, macOS version, impact and a minimal dis
 
 | Scope | Status |
 | --- | --- |
-| beta.2/build25 and current main | Experimental feedback/security fixes; no stable support promise |
+| beta.3/build 26 and current main | Experimental feedback/security fixes; no stable support promise |
+| [beta.2/build 25](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) | Previous experimental prerelease retained for reference and rollback |
 | Earlier internal alpha/beta packages | Historical records; not maintained as separate public releases |
 | Stable release | None yet |
 
-Downloaded second-Mac acceptance, owner normal use of this exact candidate and co-creator marker/syntax review remain openly deferred under the experimental decision. No Apple Developer ID/notarization. Verify checksums and [sign your own local copy](docs/PUBLIC_BETA_INSTALLATION.md); local signing does not authenticate a publisher. Core editing works locally; draft recovery is unencrypted and not version history. See [current status](docs/RELEASE_STATUS.md).
+Downloaded second-Mac acceptance, owner normal use of this exact candidate and co-creator marker/syntax review remain openly deferred under the experimental decision. No Apple Developer ID/notarization. Verify checksums and [sign your own local copy](https://github.com/olelbis/foldmark-public/releases/download/v0.1.0-beta.3/PUBLIC_BETA_INSTALLATION.md); local signing does not authenticate a publisher. Core editing works locally; draft recovery is unencrypted and not version history. See [current status](docs/RELEASE_STATUS.md).
 
 ## Dependency checks
 

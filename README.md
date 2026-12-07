@@ -1,8 +1,8 @@
 # Foldmark
 
-**Experimental beta.2 / build25.** [Release and downloads](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) · [website](https://olelbis.github.io/foldmark-public/) · [Issues](https://github.com/olelbis/foldmark-public/issues) · [documentation](docs/README.md). Local signing is required; this is not a stable release.
+**Experimental beta.3 / build 26.** [Release and downloads](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.3) · [website](https://olelbis.github.io/foldmark-public/) · [Issues](https://github.com/olelbis/foldmark-public/issues) · [documentation](docs/README.md). Local signing is required; this is not a stable release.
 
-The packaged source is `f86ce951f5242c1f84a746357cb49710655e6e50`. Later documentation commits do not change the beta.2 binary or its corresponding-source archive.
+The packaged source is `6e15424eb1b42d0f7dc0633455e6ad0da337196a`. Later documentation commits do not change the beta.3 binary or its corresponding-source archive.
 
 Write naturally. Keep Markdown.
 
@@ -17,7 +17,7 @@ Reference platform: **Apple Silicon / macOS 26.7.3**. This is an experimental be
 
 ## Install and sign your local copy
 
-Read [the installation guide](docs/PUBLIC_BETA_INSTALLATION.md). Verify the release ZIP checksum, keep the original archive/source companion, and sign a separate local app copy. No Developer ID publisher identity or Apple notarization is provided. Local ad-hoc signing needs no paid certificate, but does not authenticate the publisher or guarantee Gatekeeper opening. Do not disable system security or strip quarantine.
+Read [the installation guide](https://github.com/olelbis/foldmark-public/releases/download/v0.1.0-beta.3/PUBLIC_BETA_INSTALLATION.md). Verify the release ZIP checksum, keep the original archive/source companion, and sign a separate local app copy. No Developer ID publisher identity or Apple notarization is provided. Local ad-hoc signing needs no paid certificate, but does not authenticate the publisher or guarantee Gatekeeper opening. Do not disable system security or strip quarantine.
 
 Save/quit, back up documents/assets and user state, retain the previous app and try disposable files first. The included [update/recovery guide](docs/private-package/UPDATE-RECOVERY.txt) explains the single-draft limit and version-specific rollback evidence; arbitrary downgrades are not certified.
 

@@ -2,7 +2,7 @@
 
 References to PRs, issues and commits dated before 7 December 2026 point to the private development archive and are not publicly accessible. The public history starts at f86ce95.
 
-**Current experimental beta.2/build25:** [release status and repository policy](RELEASE_STATUS.md). Start with installation, backups/recovery and the syntax support matrix. Historical evidence retains its original build/date and is not a promise that an old package or check describes today’s download. Private-archive provenance links may require prior access.
+**Current experimental beta.3/build 26:** [release status and repository policy](RELEASE_STATUS.md). Start with installation, backups/recovery and the syntax support matrix. Historical evidence retains its original build/date and is not a promise that an old package or check describes today’s download. Private-archive provenance links may require prior access.
 
 ## Current guides and policies
 
@@ -19,7 +19,7 @@ References to PRs, issues and commits dated before 7 December 2026 point to the 
 - [docs/GITHUB.md](GITHUB.md)
 - [docs/GPL_DISTRIBUTION.md](GPL_DISTRIBUTION.md)
 - [docs/MARKDOWN_SUPPORT.md](MARKDOWN_SUPPORT.md)
-- [docs/PUBLIC_BETA_INSTALLATION.md](PUBLIC_BETA_INSTALLATION.md)
+- [Public installation guide for beta.3](https://github.com/olelbis/foldmark-public/releases/download/v0.1.0-beta.3/PUBLIC_BETA_INSTALLATION.md)
 - [docs/RELEASES.md](RELEASES.md)
 - [docs/RELEASE_STATUS.md](RELEASE_STATUS.md)
 - [docs/SITE.md](SITE.md)
@@ -28,7 +28,7 @@ References to PRs, issues and commits dated before 7 December 2026 point to the 
 
 Each entry was included in the launch Markdown link/status/privacy review. Per-build records and retired proprietary materials are historical; current GPL/brand/security policy takes precedence. Test fixtures remain unchanged.
 
-- [.github/ISSUE_TEMPLATE/bug_report.md](../.github/ISSUE_TEMPLATE/bug_report.md)
+- [GitHub bug report form source](../.github/ISSUE_TEMPLATE/bug_report.yml)
 - [.github/ISSUE_TEMPLATE/feature_request.md](../.github/ISSUE_TEMPLATE/feature_request.md)
 - [.github/pull_request_template.md](../.github/pull_request_template.md)
 - [AUTHORS.md](../AUTHORS.md)
@@ -36,6 +36,7 @@ Each entry was included in the launch Markdown link/status/privacy review. Per-b
 - [assets/brand/PROMPTS.md](../assets/brand/PROMPTS.md)
 - [assets/brand/TERMS.md](../assets/brand/TERMS.md)
 - [docs/ACTIONS_REVIEW.md](ACTIONS_REVIEW.md)
+- [Historical beta.2 installation guide](PUBLIC_BETA_INSTALLATION.md)
 - [docs/ALPHA_BINARY_TERMS_DRAFT.md](ALPHA_BINARY_TERMS_DRAFT.md)
 - [docs/BRAND.md](BRAND.md)
 - [docs/DECISIONS.md](DECISIONS.md)
