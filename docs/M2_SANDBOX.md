@@ -1,6 +1,6 @@
 # App Sandbox feasibility spike
 
-**Status:** initial feasibility spike merged in [PR #36](https://github.com/olelbis/foldmark/pull/36) on 2026-11-05. Store-specific access, recovery and image checks remain open. This is not an App Store build or an alpha release.
+**Status:** initial feasibility spike merged in PR #36 (private archive) on 2026-11-05. Store-specific access, recovery and image checks remain open. This is not an App Store build or an alpha release.
 
 ## Build and entitlements
 
@@ -23,7 +23,7 @@ The merged fix recognizes only a permission denial at sibling creation. The nati
 
 In the rebuilt sandboxed `.app`, Open loaded an external disposable Markdown file. The first Save displayed the folder chooser; selecting its containing folder saved the edit. A second Save in the same process needed no chooser. Reading the file afterward confirmed both edits, and no `.foldmark-*` sibling remained. Save As created a separate copy without changing the original. After a full app restart, Open restored that copy and the next Save requested its containing folder again; selecting it saved successfully. An external edit raised the conflict dialog; Cancel retained the in-memory edit, and an explicit Replace Disk saved it. The file on disk matched the chosen result, with no temporary sibling left. The UI reported a private recovery draft while the conflicted edit was pending; the full crash-recovery flow was not repeated in this build.
 
-The packaged sandbox smoke passed with container-local temporary files. Focused Go regressions cover grant, cancel, wrong-folder rejection and denied-write recovery. Full Go race tests and `go vet` passed. [PR #36 CI](https://github.com/olelbis/foldmark/actions/runs/41940699304) passed macOS and Linux checks: desktop Go coverage 86.6% of statements, Linux prototype Go coverage 92.5%, frontend coverage 97.86% of lines, 79 browser smoke tests, native smoke and vulnerability checks. The normal direct-download app still uses the original atomic write path without a new folder dialog. The website copy is unchanged because this experimental Sandbox path is not a released feature.
+The packaged sandbox smoke passed with container-local temporary files. Focused Go regressions cover grant, cancel, wrong-folder rejection and denied-write recovery. Full Go race tests and `go vet` passed. PR #36 CI (private archive) passed macOS and Linux checks: desktop Go coverage 86.6% of statements, Linux prototype Go coverage 92.5%, frontend coverage 97.86% of lines, 79 browser smoke tests, native smoke and vulnerability checks. The normal direct-download app still uses the original atomic write path without a new folder dialog. The website copy is unchanged because this experimental Sandbox path is not a released feature.
 
 ## Next design and validation
 

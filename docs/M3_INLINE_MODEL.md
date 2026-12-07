@@ -28,7 +28,7 @@ The same module now owns fence and thematic-break boundaries, quote-line Delete,
 
 Backspace or Delete across a plain line break now coalesces two matching parsed inline runs into one complete run. This fixes the generated `a **bold**\n**b**` → `a **boldb**` sequence and its forward-Delete counterpart without adding regex-based inline parsing. Unit regressions were red before the fix and green after it; two production Chromium checks exercise the actual keys. The fixed property cases `3141592729` and `3141593546` pass. All five bases (`0x51a7cafe`, `12345`, `987654321`, `3141592653`, `2718281828`) pass 2,000 sequences in each model with zero reported invariant failures. This finite sample is regression evidence, not proof that every edit sequence is safe.
 
-Final local validation: 333 frontend tests pass; lines 98.08%, branches 88.88%, statements 94.71%, including `input.ts` statements 91.66% above its 90% gate. TypeScript check, production build and all 81 Chromium smoke checks pass after the final wiring move. The separate native bundle smoke passed on macOS 26.7.1; the owner confirmed Backspace and Delete joining matching bold runs, source, Undo and adjacent quoted formatting in the native app on 2026-11-05. [PR #39](https://github.com/olelbis/foldmark/pull/39) merged on 2026-11-05; CI review and badge refresh remain with the owner.
+Final local validation: 333 frontend tests pass; lines 98.08%, branches 88.88%, statements 94.71%, including `input.ts` statements 91.66% above its 90% gate. TypeScript check, production build and all 81 Chromium smoke checks pass after the final wiring move. The separate native bundle smoke passed on macOS 26.7.1; the owner confirmed Backspace and Delete joining matching bold runs, source, Undo and adjacent quoted formatting in the native app on 2026-11-05. PR #39 (private archive) merged on 2026-11-05; CI review and badge refresh remain with the owner.
 
 ## Final wiring extraction
 
@@ -43,4 +43,4 @@ The remaining Visual DOM input handler is in `inline-edit.ts`, and paste handlin
 
 ## Next slices and limit
 
-The mechanical extractions and native join check are complete. The native Japanese Romaji check was subsequently recorded in [PR #82](https://github.com/olelbis/foldmark/pull/82). The suite retains BOM/CRLF and exact-byte Undo regressions. A broader one-rule rewrite of every inline edit is deferred unless a failing acceptance case justifies it; replacing all handlers at once would exceed the behavior-preservation scope of PR #39.
+The mechanical extractions and native join check are complete. The native Japanese Romaji check was subsequently recorded in PR #82 (private archive). The suite retains BOM/CRLF and exact-byte Undo regressions. A broader one-rule rewrite of every inline edit is deferred unless a failing acceptance case justifies it; replacing all handlers at once would exceed the behavior-preservation scope of PR #39.

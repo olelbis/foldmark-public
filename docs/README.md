@@ -1,5 +1,7 @@
 # Documentation index
 
+References to PRs, issues and commits dated before 7 December 2026 point to the private development archive and are not publicly accessible. The public history starts at f86ce95.
+
 **Current experimental beta.2/build25:** [release status and repository policy](RELEASE_STATUS.md). Start with installation, backups/recovery and the syntax support matrix. Historical evidence retains its original build/date and is not a promise that an old package or check describes today’s download. Private-archive provenance links may require prior access.
 
 ## Current guides and policies
@@ -141,3 +143,5 @@ Each entry was included in the launch Markdown link/status/privacy review. Per-b
 - [testdata/visual/table-visual.md](../testdata/visual/table-visual.md)
 - [testdata/visual/task-drag.md](../testdata/visual/task-drag.md)
 - [testdata/visual/template-review.md](../testdata/visual/template-review.md)
+
+- [Public repository hygiene review](PUBLIC_REPO_HYGIENE.md) — archive-link counts, module rename and next-release source boundary.

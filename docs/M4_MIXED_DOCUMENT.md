@@ -1,6 +1,6 @@
 # M4 mixed long-document session
 
-**1 December 2026 — agent-native evidence, integrated in [PR #102](https://github.com/olelbis/foldmark/pull/102) as `3752c1b`.** This scoped session combines the existing 1,000-section runbook workload with images and tables. No content-preservation defect was reproduced in the two edits below. It does not close real-use, downloaded second-Mac or formal performance acceptance.
+**1 December 2026 — agent-native evidence, integrated in PR #102 (private archive) as `3752c1b`.** This scoped session combines the existing 1,000-section runbook workload with images and tables. No content-preservation defect was reproduced in the two edits below. It does not close real-use, downloaded second-Mac or formal performance acceptance.
 
 ## Build and isolation
 

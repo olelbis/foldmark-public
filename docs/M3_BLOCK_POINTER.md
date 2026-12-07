@@ -2,7 +2,7 @@
 
 ## Scope
 
-[PR #61](https://github.com/olelbis/foldmark/pull/61) merged the correction for two related Visual editing problems confirmed during the M3 block audit: pointer coordinates after tables/neighboring code blocks and transfer destinations immediately beside those blocks. The geometry cases were confirmed in WebKit and the native app. Owner review then found text copied into the first post-table blank line becoming a table row, and transfers between code panels or near JS/Code labels damaging hidden code metadata. These are separate from PR #59's horizontal-rule separator fix and PR #60's complete-task selection expansion.
+PR #61 (private archive) merged the correction for two related Visual editing problems confirmed during the M3 block audit: pointer coordinates after tables/neighboring code blocks and transfer destinations immediately beside those blocks. The geometry cases were confirmed in WebKit and the native app. Owner review then found text copied into the first post-table blank line becoming a table row, and transfers between code panels or near JS/Code labels damaging hidden code metadata. These are separate from PR #59's horizontal-rule separator fix and PR #60's complete-task selection expansion.
 
 ## Behavior and implementation
 
@@ -32,7 +32,7 @@ Native appearance inspection found the same table/code frames, spacing and round
 
 ## Final CI and merge
 
-Both final-head [editor](https://github.com/olelbis/foldmark/actions/runs/43886162044) and [desktop](https://github.com/olelbis/foldmark/actions/runs/43886161785) checks passed on `e5bc3b4`. CI confirms 420 frontend tests with one existing diagnostic skipped, 148 Chromium smoke tests, 97.77% frontend lines, 94.09% frontend statements and 88.07% frontend branches. The new transfer module measures 100% lines, 97.77% statements and 97.36% branches. The desktop artifact measures 90.2% critical Go statements (996/1,104). Locked frontend dependency and application/build-tool vulnerability checks passed with no reachable findings. The 41 focused WebKit checks and the described interactive native checks are local evidence, distinct from CI. The owner merged PR #61 as `5fedf6d` on 2026-11-16. No application release includes this change yet.
+Both final-head editor (private archive) and desktop (private archive) checks passed on `e5bc3b4`. CI confirms 420 frontend tests with one existing diagnostic skipped, 148 Chromium smoke tests, 97.77% frontend lines, 94.09% frontend statements and 88.07% frontend branches. The new transfer module measures 100% lines, 97.77% statements and 97.36% branches. The desktop artifact measures 90.2% critical Go statements (996/1,104). Locked frontend dependency and application/build-tool vulnerability checks passed with no reachable findings. The 41 focused WebKit checks and the described interactive native checks are local evidence, distinct from CI. The owner merged PR #61 as `5fedf6d` on 2026-11-16. No application release includes this change yet.
 
 ## Owner native check
 

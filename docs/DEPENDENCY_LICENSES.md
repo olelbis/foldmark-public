@@ -1,6 +1,6 @@
 # Installed dependency license inventory
 
-**6 December 2026 licensing review:** original project code is GPL-3.0-only, integrated in [PR #107](https://github.com/olelbis/foldmark/pull/107). This inventory retains its historical observation dates and is not relabeled as a new graph measurement. Dependency locks are unchanged; the latest retained 36-group binary/runtime notices were reviewed during [the migration](GPL_MIGRATION.md). Recheck exact component sources/notices for the next GPL package.
+**6 December 2026 licensing review:** original project code is GPL-3.0-only, integrated in PR #107 (private archive). This inventory retains its historical observation dates and is not relabeled as a new graph measurement. Dependency locks are unchanged; the latest retained 36-group binary/runtime notices were reviewed during [the migration](GPL_MIGRATION.md). Recheck exact component sources/notices for the next GPL package.
 
 Generated from `pnpm --dir frontend licenses list --json`, 2026-10-24. This lists the installed host graph; platform-optional packages for other systems remain pinned in the lockfile. Package metadata is evidence for review, not a replacement for preserving upstream notices when distributing.
 

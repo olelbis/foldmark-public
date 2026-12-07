@@ -18,7 +18,7 @@ desktop-frontend:
 	pnpm --dir frontend build
 
 desktop: desktop-tools desktop-frontend
-	CGO_CFLAGS="-mmacosx-version-min=26.7.1" CGO_LDFLAGS="-mmacosx-version-min=26.7.1 -framework UniformTypeIdentifiers" "$(WAILS)" build -s -m -nosyncgomod -nocolour $(PRIVATE_BUILD_FLAGS) -ldflags "-macos=26.7.1 -X github.com/olelbis/foldmark/internal/desktop.buildRevision=$(BUILD_REVISION)$(BUILD_DIRTY)"
+	CGO_CFLAGS="-mmacosx-version-min=26.7.1" CGO_LDFLAGS="-mmacosx-version-min=26.7.1 -framework UniformTypeIdentifiers" "$(WAILS)" build -s -m -nosyncgomod -nocolour $(PRIVATE_BUILD_FLAGS) -ldflags "-macos=26.7.1 -X github.com/olelbis/foldmark-public/internal/desktop.buildRevision=$(BUILD_REVISION)$(BUILD_DIRTY)"
 
 desktop-private:
 	FOLDMARK_PRIVATE_PACKAGE=1 $(MAKE) desktop

@@ -1,6 +1,6 @@
 # File/Export pointer activation and Visual code selection
 
-**Alpha.23/build 23 — merged in [PR #104](https://github.com/olelbis/foldmark/pull/104) as `044c681`, 3 December 2026 (Europe/Rome).** The owner reported both defects in `v0.1.0-alpha.22 (build 22; cd6bf397f0d3-dirty)`. No real document/profile or running owner app was used for the tests.
+**Alpha.23/build 23 — merged in PR #104 (private archive) as `044c681`, 3 December 2026 (Europe/Rome).** The owner reported both defects in `v0.1.0-alpha.22 (build 22; cd6bf397f0d3-dirty)`. No real document/profile or running owner app was used for the tests.
 
 ## Reproduction and correction
 

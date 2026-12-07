@@ -12,19 +12,19 @@ Local native review on macOS 26.7.1: a disposable 8.2 KB Markdown document expor
 
 The owner accepted the 10 px PDF size. The remaining page cuts were checked by exact text extraction across all pages; additional page-by-page visual review on a real runbook remains useful before release. Sandbox Store access and release packaging are separate gates.
 
-[PR #56](https://github.com/olelbis/foldmark/pull/56) merged after all three final CI checks passed. The first macOS run failed the 90% critical Go coverage gate; PDF cancellation, invalid input, unsafe destination and replacement tests restored coverage without changing the threshold.
+PR #56 (private archive) merged after all three final CI checks passed. The first macOS run failed the 90% critical Go coverage gate; PDF cancellation, invalid input, unsafe destination and replacement tests restored coverage without changing the threshold.
 
 
 ## Template/snippet metadata alignment (PR #62)
 
-Merged [PR #62](https://github.com/olelbis/foldmark/pull/62), documented in the [template/snippet guide](M3_TEMPLATES.md), applies the existing metadata profile consistently to HTML and formatted copying as well as PDF, and recognizes BOM-prefixed LF/CRLF/CR source. Native review verifies a saved template copy plus snippet in one PDF page with its five metadata fields and source/version footer. Source bytes remain authoritative; the owner confirmed native template/snippet creation, Undo/Redo and Save on 2026-11-16; all three final PR #62 CI checks passed before merge.
+Merged PR #62 (private archive), documented in the [template/snippet guide](M3_TEMPLATES.md), applies the existing metadata profile consistently to HTML and formatted copying as well as PDF, and recognizes BOM-prefixed LF/CRLF/CR source. Native review verifies a saved template copy plus snippet in one PDF page with its five metadata fields and source/version footer. Source bytes remain authoritative; the owner confirmed native template/snippet creation, Undo/Redo and Save on 2026-11-16; all three final PR #62 CI checks passed before merge.
 
 
 ## Shared syntax limitations
 
 The [current support matrix](MARKDOWN_SUPPORT.md) separates rich rendering from Visual editing and exact-source preservation. The baseline 2026-11-16 audit found an angle-email destination defect and extra blank lines in multiline indented code. The [email correction](M3_EMAIL_AUTOLINKS.md) merged in PR #64 and adds `mailto:` in the shared renderer; bare email remains plain text. The merged [BOM correction](M3_BOM_EXPORT.md), alpha.3/build 3, normalizes the rendering projection, and merged [indented-code correction](M3_INDENTED_CODE_EXPORT.md), alpha.4/build 4, preserves code-line spacing. Footnote-like definitions can resolve as ordinary reference links rather than semantic footnotes. These limits apply to the shared content before PDF pagination or destination-app clipboard styling.
 
-The earlier native email review sample had no link annotations despite correct HTML. Merged [PR #68](https://github.com/olelbis/foldmark/pull/68) restores safe external web/mail URI annotations in the composed document; document-relative links remain non-clickable in a separately saved PDF. [Evidence](M3_PDF_LINKS.md).
+The earlier native email review sample had no link annotations despite correct HTML. Merged PR #68 (private archive) restores safe external web/mail URI annotations in the composed document; document-relative links remain non-clickable in a separately saved PDF. [Evidence](M3_PDF_LINKS.md).
 
 
 Merged alpha.17 exposes this existing action as **Export → PDF…**; the native File menu and ⇧⌘P remain. Rendering and file-safety rules are unchanged. [UI scope and checks](M4_APP_MENUS.md).

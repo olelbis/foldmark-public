@@ -11,8 +11,8 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/olelbis/foldmark/internal/documents"
-	"github.com/olelbis/foldmark/internal/recovery"
+	"github.com/olelbis/foldmark-public/internal/documents"
+	"github.com/olelbis/foldmark-public/internal/recovery"
 	"github.com/wailsapp/wails/v2/pkg/options"
 )
 

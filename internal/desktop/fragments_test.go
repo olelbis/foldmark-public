@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/olelbis/foldmark/internal/documents"
+	"github.com/olelbis/foldmark-public/internal/documents"
 )
 
 // TestSnippetRetainsCurrentIdentity verifies that reading a fragment can never retarget Save.

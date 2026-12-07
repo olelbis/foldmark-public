@@ -1,4 +1,4 @@
-module github.com/olelbis/foldmark/tools/wails
+module github.com/olelbis/foldmark-public/tools/wails
 
 go 1.27.4
 

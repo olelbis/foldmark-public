@@ -34,7 +34,7 @@ The M2 shell adds Wails 2.17.0 (MIT). Its runtime and isolated build CLI graphs,
 
 **CI additions:** official `actions/setup-node` (`949feb2413d6458794dcd2491c4babbbce0c15c1`, v7.1.0), `actions/setup-go` (`b7ad1dad31e06c5925ef5d2fc7ad053ef454303e`, v7.0.0), and `actions/upload-artifact` (`cf430e030ddbb5b0abf93d22962f4752f3646cd9`, v7.0.2) are immutable-pinned, build-only dependencies. Credentials are not persisted; workflow permissions are read-only. Pins do not replace upstream/security review. Coverage artifacts are retained seven days in the private repository.
 
-Follow [engineering standards](ENGINEERING.md), [ADR-004](DECISIONS.md#adr-004--source-first-m1-editor) and [M1 evidence](M1.md). Original project code is GPL-3.0-only, integrated in [PR #107](https://github.com/olelbis/foldmark/pull/107); the reviewed MIT/BSD/Apache-2.0 runtime licences are compatible when their notices and applicable source obligations are preserved; upstream packages retain the licenses recorded in the inventories. Recheck the shipped graph and preserve notices for each release.
+Follow [engineering standards](ENGINEERING.md), [ADR-004](DECISIONS.md#adr-004--source-first-m1-editor) and [M1 evidence](M1.md). Original project code is GPL-3.0-only, integrated in PR #107 (private archive); the reviewed MIT/BSD/Apache-2.0 runtime licences are compatible when their notices and applicable source obligations are preserved; upstream packages retain the licenses recorded in the inventories. Recheck the shipped graph and preserve notices for each release.
 
 ## Static website tooling
 

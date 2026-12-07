@@ -1,6 +1,6 @@
 # Keyboard shortcuts
 
-**Status:** formatting shortcuts merged in [PR #30](https://github.com/olelbis/foldmark/pull/30); the Visual hard line break shortcut merged in [PR #35](https://github.com/olelbis/foldmark/pull/35). Both had owner native acceptance and three green CI checks. No application release has been published. These combinations target the macOS app; scope restrictions are noted below.
+**Status:** formatting shortcuts merged in PR #30 (private archive); the Visual hard line break shortcut merged in PR #35 (private archive). Both had owner native acceptance and three green CI checks. No application release has been published. These combinations target the macOS app; scope restrictions are noted below.
 
 | Action | Shortcut | Scope |
 | --- | --- | --- |
@@ -19,7 +19,7 @@
 | Export HTML… | ⌘⇧E | Native app only; opens a destination chooser without saving the `.md` (merged in PR #52) |
 | Copy formatted | ⌘⇧C | Native app only; copies rich HTML and plain text without saving the `.md` (M3 branch under native review) |
 
-[PR #32](https://github.com/olelbis/foldmark/pull/32) adds ⌘F (Find), ⌘⌥F (Find and replace), ⌘G / ⌘⇧G (next / previous match), Enter / ⇧Enter inside the Find field, and Escape to close the panel. These search shortcuts passed CI and are not part of PR #30's formatting scope. [Search behavior](M3_FIND_REPLACE.md).
+PR #32 (private archive) adds ⌘F (Find), ⌘⌥F (Find and replace), ⌘G / ⌘⇧G (next / previous match), Enter / ⇧Enter inside the Find field, and Escape to close the panel. These search shortcuts passed CI and are not part of PR #30's formatting scope. [Search behavior](M3_FIND_REPLACE.md).
 
 Formatting shortcuts call the same commands as the toolbar. Repeating Quote, Bullet, Numbered or Task toggles that format according to the existing toolbar behavior; converting a task to a bullet or numbered item removes its checkbox. Paragraph and heading shortcuts set a level rather than toggling it. The commands leave fenced code unchanged, and file operations temporarily lock formatting.
 

@@ -51,3 +51,12 @@ Before replacing any app, save pending work, quit it, back up documents/assets a
 Old alpha through beta.1 packages retain their exact prior licence/material/source/checksum records. Do not claim a new GPL migration changes those bytes or constitutes new delivery/acceptance. Co-creator syntax review, downloaded supported-Mac acceptance, real-use feedback and final stable performance remain open. Repo visibility, source/binary publication, deployment, tags and releases still need the owner's explicit instruction to project maintainers. Actions remains disabled through 7 December 2026 inclusive with no automatic resumption afterward.
 
 [GPLv3 sections 1,4–7,10](https://www.gnu.org/licenses/gpl-3.0.html) · [GNU corresponding-source FAQ](https://www.gnu.org/licenses/gpl-faq.html#UnchangedJustBinary) · [GNU NDA FAQ](https://www.gnu.org/licenses/gpl-faq.html#DoesTheGPLAllowNDA).
+
+
+## Next-release source identity after the public module rename
+
+The maintained application and tooling modules now use `github.com/olelbis/foldmark-public` and its `tools/wails` submodule. The Makefile injects the source marker into `github.com/olelbis/foldmark-public/internal/desktop.buildRevision`. This is build/import maintenance only; bundle identifier, application name, settings and recovery locations are unchanged.
+
+For the next release, build from its own reviewed clean commit and regenerate its corresponding-source material and source receipt for that commit. Any carried-forward project reconstruction helper inside the next source companion must derive the linker package from the companion's `project/go.mod` (for example `go list -m`) or use the new module, while retaining the receipt-selected revision. Do not copy a hardcoded linker package from the beta.2 reconstruction helper. Refresh canonical SOURCE-INSTRUCTIONS.txt from this guide and bind the new archive hash/revision in SOURCE-RECORD.json; the existing packager's commit/tree/archive checks remain required.
+
+The published beta.2 tag, binaries, assets and complete corresponding-source archive remain frozen at their original source identity. Their old module declaration and matching reconstruction recipe describe that immutable build, not a module rename to apply inside the existing archive. No beta.2 package is regenerated or replaced by this maintenance.

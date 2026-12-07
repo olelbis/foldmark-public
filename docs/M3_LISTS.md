@@ -2,7 +2,7 @@
 
 ## Problem and behavior
 
-[Issue #23](https://github.com/olelbis/foldmark/issues/23) records two reproduced regressions in the merged M3 task-list controls. On an empty continuation item, CodeMirror's default Markdown Enter command made a loose list by inserting a blank line; the user needed another Enter to remove the marker. The toolbar also treated a task as an ordinary bullet, so selecting **Bullet list** removed the entire list prefix instead of keeping a bullet.
+Issue #23 (private archive) records two reproduced regressions in the merged M3 task-list controls. On an empty continuation item, CodeMirror's default Markdown Enter command made a loose list by inserting a blank line; the user needed another Enter to remove the marker. The toolbar also treated a task as an ordinary bullet, so selecting **Bullet list** removed the entire list prefix instead of keeping a bullet.
 
 The merged `fix/m3-list-continuation` change configures the existing Markdown continuation command to exit an empty bullet or task on one Enter in Visual and Markdown modes. Enter after a nonempty item still starts the next item immediately; a new task is unchecked. The **Bullet list** and **Numbered list** buttons now convert a task into the requested plain list type. The **Task list** button converts an ordinary bullet or numbered item into a task. A second click on an already plain bullet/numbered item still removes that list format. These edits act on the targeted item and remain undoable.
 
@@ -29,4 +29,4 @@ The [Visual](screenshots/m3-list-flow-visual-2026-10-29.jpg) and [Markdown](scre
 
 ## CI and merge
 
-[PR #24](https://github.com/olelbis/foldmark/pull/24) merged as `ed465b9` on 2026-10-29 and closed issue #23. Its Editor checks, Desktop shell checks and Site checks all passed. The Editor checks log reports 97.85% frontend line coverage, 87.32% frontend branch coverage and 92.4% Go statement coverage. Duckbreast was requested as a reviewer, but no formal review was recorded before the owner merged the PR.
+PR #24 (private archive) merged as `ed465b9` on 2026-10-29 and closed issue #23. Its Editor checks, Desktop shell checks and Site checks all passed. The Editor checks log reports 97.85% frontend line coverage, 87.32% frontend branch coverage and 92.4% Go statement coverage. Duckbreast was requested as a reviewer, but no formal review was recorded before the owner merged the PR.

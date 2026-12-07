@@ -36,4 +36,4 @@ The [Visual](screenshots/m3-list-indent-visual-2026-10-29.jpg) and [Markdown](sc
 
 ## CI and merge
 
-[PR #25](https://github.com/olelbis/foldmark/pull/25) merged on 2026-10-29 after the editor, macOS shell and site checks passed. Its editor CI reported 148 frontend tests, 43 Chromium smoke tests, 97.53% frontend line coverage, 86.25% branch coverage and 92.4% Go statement coverage. The dependency audit found no known vulnerabilities. Duckbreast was requested as reviewer; no formal review was recorded before merge.
+PR #25 (private archive) merged on 2026-10-29 after the editor, macOS shell and site checks passed. Its editor CI reported 148 frontend tests, 43 Chromium smoke tests, 97.53% frontend line coverage, 86.25% branch coverage and 92.4% Go statement coverage. The dependency audit found no known vulnerabilities. Duckbreast was requested as reviewer; no formal review was recorded before merge.

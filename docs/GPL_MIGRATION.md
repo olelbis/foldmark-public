@@ -4,7 +4,7 @@
 
 **Later candidate preparation, 7 December 2026:** [GPL beta.2/build25](M5_BETA2_CANDIDATE.md) now records a clean local executable/ZIP, complete source companion, source reconstruction and isolated native smoke, plus the owner-authorized app replacement. The migration-only validation and no-build statements below retain their original scope; they are not the current artifact inventory. No delivery/publication.
 
-**Prepared 6 December 2026; integrated in [PR #107](https://github.com/olelbis/foldmark/pull/107) as `c5ff207d25db7a8ad27fefb7cb116e554369279e` on 7 December 2026.** Base main `674ebfd` includes PR #106. The owner reports the joint decision to open the code under GPL-3.0-only while retaining separate Foldmark/logo/Kori identity protection. This supersedes the current-source proprietary policy, not historical artifact identities. [Licensing](../LICENSING.md) · [Brand terms](../assets/brand/TERMS.md) · [ADR-016](DECISIONS.md#adr-016--gpl-30-only-code-and-separate-brand-identity).
+**Prepared 6 December 2026; integrated in PR #107 (private archive) as `c5ff207d25db7a8ad27fefb7cb116e554369279e` on 7 December 2026.** Base main `674ebfd` includes PR #106. The owner reports the joint decision to open the code under GPL-3.0-only while retaining separate Foldmark/logo/Kori identity protection. This supersedes the current-source proprietary policy, not historical artifact identities. [Licensing](../LICENSING.md) · [Brand terms](../assets/brand/TERMS.md) · [ADR-016](DECISIONS.md#adr-016--gpl-30-only-code-and-separate-brand-identity).
 
 ## Prepared change
 

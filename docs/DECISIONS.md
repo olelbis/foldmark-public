@@ -136,7 +136,7 @@ Use short numbered entries for significant technical choices. Record context, al
 
 ## ADR-014 — One inert HTML renderer before export controls
 
-**Status:** renderer foundation merged through PR #20; native image access through [PR #48](https://github.com/olelbis/foldmark/pull/48); standalone HTML export through [PR #52](https://github.com/olelbis/foldmark/pull/52); formatted copy through [PR #53](https://github.com/olelbis/foldmark/pull/53); PDF export through [PR #56](https://github.com/olelbis/foldmark/pull/56). Each merged export passed its final CI checks.
+**Status:** renderer foundation merged through PR #20; native image access through PR #48 (private archive); standalone HTML export through PR #52 (private archive); formatted copy through PR #53 (private archive); PDF export through PR #56 (private archive). Each merged export passed its final CI checks.
 
 **Context:** formatted copy and HTML/PDF export need a common read-only representation while the editor still preserves exact Markdown source. Store App Sandbox behavior remains a separate release check.
 
@@ -158,7 +158,7 @@ Use short numbered entries for significant technical choices. Record context, al
 
 **Alternatives:** retain always-hidden markers with additional boundary-specific repairs; use a separate rich-text document model. The first preserves the owner-reported usability problem. The second would require a new source round-trip design and is outside this focused review.
 
-**Consequences and limits:** active text can expand and change wrapping, especially for long link URLs. Selection, copy/paste, drag, adjacent styles, quote joins and code boundaries need native regression checks. The owner verified Japanese Romaji candidate conversion in the native app on 25 November 2026 ([PR #82](https://github.com/olelbis/foldmark/pull/82)). Document edits still rebuild whole-document decorations; formal performance sign-off is deferred to the final stable-release gate, while alpha builds still require usable responsiveness and content safety. No runtime dependency or Markdown serialization change is proposed.
+**Consequences and limits:** active text can expand and change wrapping, especially for long link URLs. Selection, copy/paste, drag, adjacent styles, quote joins and code boundaries need native regression checks. The owner verified Japanese Romaji candidate conversion in the native app on 25 November 2026 (PR #82 (private archive)). Document edits still rebuild whole-document decorations; formal performance sign-off is deferred to the final stable-release gate, while alpha builds still require usable responsiveness and content safety. No runtime dependency or Markdown serialization change is proposed.
 
 **Evidence:** [local review and measurements](SPIKE_VISUAL_REVEAL.md), 243 passing frontend tests, 69/69 local production Chromium smoke checks, 97.74% local frontend line coverage, native disposable-file checks and the owner's native formatted-drag confirmation. PR #29 then passed the Linux editor, macOS shell and site checks. This entry supersedes the active-marker visibility part of ADR-004; ADR-004 remains the historical M1 choice.
 

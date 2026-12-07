@@ -1,6 +1,6 @@
 # M4 keyboard workflow review
 
-**Status:** [PR #88](https://github.com/olelbis/foldmark/pull/88) merged as `e1e5817`, implementation `43954f0`, alpha.16/build 16. Local verification is complete; the owner accepted the scoped result and confirmed merge on 26 November 2026. The review starts from clean integrated alpha.15 `6af13968089d`. No public release or deployment. GitHub Actions remains disabled through 7 December 2026 inclusive under the owner's spending instruction; no new CI result is claimed. README badges retain measured PR #87 evidence.
+**Status:** PR #88 (private archive) merged as `e1e5817`, implementation `43954f0`, alpha.16/build 16. Local verification is complete; the owner accepted the scoped result and confirmed merge on 26 November 2026. The review starts from clean integrated alpha.15 `6af13968089d`. No public release or deployment. GitHub Actions remains disabled through 7 December 2026 inclusive under the owner's spending instruction; no new CI result is claimed. README badges retain measured PR #87 evidence.
 
 ## Scope and reproduced defect
 

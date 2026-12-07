@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"unicode/utf8"
 
-	"github.com/olelbis/foldmark/internal/documents"
+	"github.com/olelbis/foldmark-public/internal/documents"
 )
 
 const draftFile = "draft.json"

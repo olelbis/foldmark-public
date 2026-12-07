@@ -1,4 +1,4 @@
-module github.com/olelbis/foldmark
+module github.com/olelbis/foldmark-public
 
 go 1.27.4
 

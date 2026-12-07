@@ -1,6 +1,6 @@
 # Go dependency inventory
 
-**6 December 2026 licensing review:** original project code is GPL-3.0-only, integrated in [PR #107](https://github.com/olelbis/foldmark/pull/107). This inventory retains its historical observation dates and is not relabeled as a new graph measurement. Dependency locks are unchanged; the latest retained 36-group binary/runtime notices were reviewed during [the migration](GPL_MIGRATION.md). Recheck exact component sources/notices for the next GPL package.
+**6 December 2026 licensing review:** original project code is GPL-3.0-only, integrated in PR #107 (private archive). This inventory retains its historical observation dates and is not relabeled as a new graph measurement. Dependency locks are unchanged; the latest retained 36-group binary/runtime notices were reviewed during [the migration](GPL_MIGRATION.md). Recheck exact component sources/notices for the next GPL package.
 
 November 2026 advisory follow-up: the root and Wails CLI module graphs now select `github.com/labstack/echo/v4` v4.16.5 and `github.com/mattn/go-colorable` v0.1.15. Echo is imported by Wails's development-server source, but not by the packaged production app or the built CLI import closure. The CLI graph also records Echo's two required template modules. See [the Echo advisory review](GO_SECURITY_2026-11.md). The historical inventory below otherwise describes the October snapshot; `go.mod` and `tools/wails/go.mod` remain authoritative for exact selected versions.
 

@@ -43,6 +43,8 @@ python3 -m unittest discover -s tests
 make desktop-private
 ```
 
+Build from a checkout using the commands above: Go installation does not run the frontend asset build, and the published beta.2 tag/source archive intentionally keeps its original module identity. The public-module rename applies to new source commits; it does not make the unchanged beta.2 tag (or a version query selecting it) a new-module Go-install target.
+
 The first command is mandatory immediately after creating each topic branch. Run only pertinent existing checks for your change; add a regression for a reproduced defect. Read the source guide and Makefile for native tags, deployment flags and the complete reconstruction recipe. Local results do not imply a CI pass or supported-Mac acceptance of a downloaded release.
 
 ## Contribute and contact

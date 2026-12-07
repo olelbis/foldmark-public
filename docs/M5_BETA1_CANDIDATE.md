@@ -2,7 +2,7 @@
 
 **Historical build evidence:** the [6 December GPL migration](../LICENSING.md) changes new source/packages only. Proprietary/NDA statements below describe their exact old artifacts; they are not current GPL conditions. No package/result or screenshot build identity is relabeled.
 
-**4 December 2026 — clean local candidate prepared and verified; integrated in [PR #106](https://github.com/olelbis/foldmark/pull/106) as `cfc9999` on 5 December 2026.** The owner selected `v0.1.0-beta.1`, build `24`, from integrated main `90b31eb`, following the [beta-entry assessment](M5_BETA_ENTRY.md). Source freeze: `82df51771fa88e753f2f8d8ee805df01473739ea` on `release/private-beta1-candidate`. Necessary commits, package checks, push and one PR with duckbreast review are owner-authorized; CI and merge remain owner-controlled. No delivery or publication.
+**4 December 2026 — clean local candidate prepared and verified; integrated in PR #106 (private archive) as `cfc9999` on 5 December 2026.** The owner selected `v0.1.0-beta.1`, build `24`, from integrated main `90b31eb`, following the [beta-entry assessment](M5_BETA_ENTRY.md). Source freeze: `82df51771fa88e753f2f8d8ee805df01473739ea` on `release/private-beta1-candidate`. Necessary commits, package checks, push and one PR with duckbreast review are owner-authorized; CI and merge remain owner-controlled. No delivery or publication.
 
 ## Exact artifact
 
