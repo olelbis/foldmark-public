@@ -46,10 +46,21 @@ jobs:
           PYCODE
       - name: Stage and smoke-test public files only
         run: python3 scripts/site_tools.py --output "$RUNNER_TEMP/foldmark-site" --smoke
+      # upload-pages-artifact v3 calls upload-artifact@v4 internally, which the
+      # full-SHA policy rejects. Keep its Pages tar format with a pinned upload.
+      - name: Archive the allowlisted site for Pages
+        run: |
+          tar --dereference --hard-dereference \
+            --directory "$RUNNER_TEMP/foldmark-site" \
+            -cf "$RUNNER_TEMP/artifact.tar" \
+            --exclude=.git --exclude=.github .
       - name: Upload the public site artifact
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: ${{ runner.temp }}/foldmark-site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
   deploy:
     needs: build
     runs-on: ubuntu-24.04
