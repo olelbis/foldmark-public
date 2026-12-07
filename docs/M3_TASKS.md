@@ -2,11 +2,11 @@
 
 ## Scope
 
-[PR #22](https://github.com/olelbis/foldmark/pull/22) added a **Task list** toolbar button in Visual and Markdown modes. On a plain line it inserts `- [ ]`; on an existing bullet or numbered item it keeps that item's marker and adds `[ ]`. A selected range formats its nonblank lines in one undo step without taking the following unselected line. Clicking the button again removes task markers from an all-task selection while retaining the original list markers. In Visual, a checkbox replaces each GFM task marker and can be checked or unchecked without rewriting its label or neighboring Markdown. Markdown mode shows the exact `- [ ]` and `- [x]` source. If Backspace or Delete removes only the `x` from a recognized `[x]` task, Foldmark inserts the required space, retaining a valid unchecked `[ ]` marker in one undo step. Other bracketed text and whole-marker removal remain unchanged.
+PR #22 (private archive) added a **Task list** toolbar button in Visual and Markdown modes. On a plain line it inserts `- [ ]`; on an existing bullet or numbered item it keeps that item's marker and adds `[ ]`. A selected range formats its nonblank lines in one undo step without taking the following unselected line. Clicking the button again removes task markers from an all-task selection while retaining the original list markers. In Visual, a checkbox replaces each GFM task marker and can be checked or unchecked without rewriting its label or neighboring Markdown. Markdown mode shows the exact `- [ ]` and `- [x]` source. If Backspace or Delete removes only the `x` from a recognized `[x]` task, Foldmark inserts the required space, retaining a valid unchecked `[ ]` marker in one undo step. Other bracketed text and whole-marker removal remain unchanged.
 
-This is task-list editing, not complete GFM list compatibility. This original branch did not add a task shortcut, reorder items, or provide a separate nested-list editor. [PR #30](https://github.com/olelbis/foldmark/pull/30) later added ⌘⇧T; general reordering and broader nested-list editing remain open; the focused complete-task drag correction merged in PR #60 is recorded below. The existing paragraph/list controls and source mode remain available.
+This is task-list editing, not complete GFM list compatibility. This original branch did not add a task shortcut, reorder items, or provide a separate nested-list editor. PR #30 (private archive) later added ⌘⇧T; general reordering and broader nested-list editing remain open; the focused complete-task drag correction merged in PR #60 is recorded below. The existing paragraph/list controls and source mode remain available.
 
-[Issue #23](https://github.com/olelbis/foldmark/issues/23) tracked a later list continuation and toolbar conversion regression; its merged fix and owner test evidence are in [M3_LISTS.md](M3_LISTS.md).
+Issue #23 (private archive) tracked a later list continuation and toolbar conversion regression; its merged fix and owner test evidence are in [M3_LISTS.md](M3_LISTS.md).
 
 ## Owner test
 
@@ -27,7 +27,7 @@ The [Visual](screenshots/m3-task-list-visual-2026-10-29.jpg) and [Markdown](scre
 - TypeScript and Vite build pass. The existing 500 kB bundle warning remains; this work adds no dependency.
 - `pnpm --dir frontend audit:dependencies` reports no known high-severity findings for the locked frontend graph.
 - `make desktop-smoke` passes for the local Apple Silicon development bundle. It does not simulate every physical click or a downloaded package.
-- Native Visual and Markdown screenshots were inspected. The owner confirmed the reported source-mode `[x]` deletion case fixed. All three [PR #22 CI jobs](https://github.com/olelbis/foldmark/pull/22) passed before merge as `217b53c`; no downloaded-alpha test is claimed. Duckbreast's review request was recorded, but no review decision is claimed here.
+- Native Visual and Markdown screenshots were inspected. The owner confirmed the reported source-mode `[x]` deletion case fixed. All three PR #22 CI jobs (private archive) passed before merge as `217b53c`; no downloaded-alpha test is claimed. Duckbreast's review request was recorded, but no review decision is claimed here.
 
 
 ## Complete-task drag follow-up (merged in PR #60)
@@ -49,7 +49,7 @@ The [Visual](screenshots/m3-task-list-visual-2026-10-29.jpg) and [Markdown](scre
 
 ### Final CI and merge
 
-Both final-head [editor](https://github.com/olelbis/foldmark/actions/runs/43875915155) and [desktop](https://github.com/olelbis/foldmark/actions/runs/43875915230) checks passed on `c01e81b`. CI confirms 403 frontend tests with one existing diagnostic skipped, 107 Chromium smoke tests, 97.74% frontend lines, 94.02% frontend statements and 87.96% frontend branches. The desktop artifact measures 90.2% critical Go statements (996/1,104). Locked frontend dependency and application/build-tool vulnerability checks passed with no reachable findings; WebKit's eight focused task checks are local evidence. The owner merged [PR #60](https://github.com/olelbis/foldmark/pull/60) as `74a11d6` on 2026-11-16. No application release includes this change yet.
+Both final-head editor (private archive) and desktop (private archive) checks passed on `c01e81b`. CI confirms 403 frontend tests with one existing diagnostic skipped, 107 Chromium smoke tests, 97.74% frontend lines, 94.02% frontend statements and 87.96% frontend branches. The desktop artifact measures 90.2% critical Go statements (996/1,104). Locked frontend dependency and application/build-tool vulnerability checks passed with no reachable findings; WebKit's eight focused task checks are local evidence. The owner merged PR #60 (private archive) as `74a11d6` on 2026-11-16. No application release includes this change yet.
 
 ### Native owner check
 

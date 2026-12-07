@@ -21,4 +21,4 @@ Local Apple Silicon macOS 26.7.1 development branch, 2026-10-28, before commit:
 - `make desktop`, native `-smoke`, and `codesign --verify --deep --strict`: pass for local build `bac6eb20e7ca-dirty`.
 - Site publishing-boundary suite: 9 tests pass, and the staged HTTP artifact passes its smoke check.
 
-The owner confirmed the native Backspace/one-click quote fix and merged [PR #21](https://github.com/olelbis/foldmark/pull/21) as `c576e74`. This report does not record a CI result or a downloaded-alpha test. The [Visual](screenshots/m3-controls-visual-2026-10-28.jpg) and [Markdown](screenshots/m3-controls-markdown-2026-10-28.jpg) screenshots in the README and website show the real disposable-document native build, not a downloadable alpha.
+The owner confirmed the native Backspace/one-click quote fix and merged PR #21 (private archive) as `c576e74`. This report does not record a CI result or a downloaded-alpha test. The [Visual](screenshots/m3-controls-visual-2026-10-28.jpg) and [Markdown](screenshots/m3-controls-markdown-2026-10-28.jpg) screenshots in the README and website show the real disposable-document native build, not a downloadable alpha.

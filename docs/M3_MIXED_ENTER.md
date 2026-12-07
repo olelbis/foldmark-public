@@ -1,6 +1,6 @@
 # M3 mixed-style Enter review
 
-**Status:** [PR #42](https://github.com/olelbis/foldmark/pull/42) merged on 2026-11-06 after the owner native check; no release is claimed.
+**Status:** PR #42 (private archive) merged on 2026-11-06 after the owner native check; no release is claimed.
 
 ## Behavior
 

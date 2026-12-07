@@ -6,8 +6,8 @@
 by the caret or selection and hides it again on departure. The local integrity
 follow-up below passes all 17 reviewer assertions, 2,000 generated reveal
 sequences, and the complete updated Chromium smoke suite. On 25 November 2026 the owner confirmed Japanese Romaji conversion in Visual.
-[PR #82](https://github.com/olelbis/foldmark/pull/82) records the Markdown and Undo/Redo checks. The co-creator's review remains open. The owner merged
-[PR #29](https://github.com/olelbis/foldmark/pull/29) after all three CI checks passed; no release was published.
+PR #82 (private archive) records the Markdown and Undo/Redo checks. The co-creator's review remains open. The owner merged
+PR #29 (private archive) after all three CI checks passed; no release was published.
 
 After trying the isolated native build on 2026-10-30, the owner explicitly
 preferred the reveal interaction to the previous Visual editor. The merged
@@ -170,7 +170,7 @@ The root scratch `visual-review.test.ts` was a result recorder, not an
 acceptance suite. Eight additional assertions now cover exact source when
 typing Markdown-like characters, Backspace at heading text, italic inside
 bold, repeated Backspace beside bold, and a quoted join with an escaped star.
-The focused review file passes 25/25 tests. [PR #37](https://github.com/olelbis/foldmark/pull/37) merged them after CI passed 308 frontend tests, 79 browser smoke tests and the macOS shell checks. Existing projection tests already
+The focused review file passes 25/25 tests. PR #37 (private archive) merged them after CI passed 308 frontend tests, 79 browser smoke tests and the macOS shell checks. Existing projection tests already
 cover Setext headings, and the review file already covers the encoded link,
 busy checkbox, BOM, hidden-delimiter edits, block-marker navigation and bold
 toggles. Its findings are retained here; the raw recorder is not part of the

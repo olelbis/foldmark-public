@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Exercise the public publishing boundary and the actual staged HTTP artifact."""
 
 from pathlib import Path

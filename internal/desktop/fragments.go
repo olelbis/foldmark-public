@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/olelbis/foldmark/internal/documents"
+	"github.com/olelbis/foldmark-public/internal/documents"
 )
 
 // MarkdownFragment is chooser-selected source without a live document identity or native path.

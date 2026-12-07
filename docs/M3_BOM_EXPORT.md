@@ -2,7 +2,7 @@
 
 ## Merged correction
 
-Merged [PR #66](https://github.com/olelbis/foldmark/pull/66), based on main `928e8b0`, is **`v0.1.0-alpha.3`, build `3`**. It fixes an initial heading exported as paragraph text containing `#` when the Markdown file starts with a UTF-8 BOM and has no recognized front matter.
+Merged PR #66 (private archive), based on main `928e8b0`, is **`v0.1.0-alpha.3`, build `3`**. It fixes an initial heading exported as paragraph text containing `#` when the Markdown file starts with a UTF-8 BOM and has no recognized front matter.
 
 The shared renderer now calls the existing `normalizeSource` once before parsing: remove only the leading encoding BOM and project CRLF/CR to LF. Every parse offset and text slice uses that same local projection. The original document string, file identity, bytes, dirty state and history remain separate. Interior BOM characters remain content. This matches the existing editor parsing convention and the metadata parser's normalized input.
 
@@ -36,6 +36,6 @@ Documentation/site validation: all 10 site-tool tests, allowlisted staging/refer
 
 ## Status and limits
 
-The owner explicitly authorized implementation commit/push, PR creation and duckbreast review request on 16 November 2026. Both final CI checks passed; the owner merged head `bc4b173` as `4ec200b`. Historical PR #66 CI: [Editor](https://github.com/olelbis/foldmark/actions/runs/43939082259) confirms 490 tests, 151 browser checks, 97.83% lines and 88.45% branches; [desktop](https://github.com/olelbis/foldmark/actions/runs/43939082242) confirms 90.3% critical Go statements (1,033/1,144). The current README badges link PR #72 CI. Site source and dated editor screenshots remain representative; the About capture was refreshed for the version bump. No tag, release or public deployment.
+The owner explicitly authorized implementation commit/push, PR creation and duckbreast review request on 16 November 2026. Both final CI checks passed; the owner merged head `bc4b173` as `4ec200b`. Historical PR #66 CI: Editor (private archive) confirms 490 tests, 151 browser checks, 97.83% lines and 88.45% branches; desktop (private archive) confirms 90.3% critical Go statements (1,033/1,144). The current README badges link PR #72 CI. Site source and dated editor screenshots remain representative; the About capture was refreshed for the version bump. No tag, release or public deployment.
 
 At the time of PR #66, final native PDFs still omitted link annotations and multiline indented-code output gained blank lines. Those separate defects were later fixed in [PR #68](M3_PDF_LINKS.md) and [PR #67](M3_INDENTED_CODE_EXPORT.md). This BOM normalization alone does not claim general CommonMark/GFM conformance. [Support matrix](MARKDOWN_SUPPORT.md) · [Version policy](RELEASES.md#internal-development-versions).

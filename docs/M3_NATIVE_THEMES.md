@@ -1,6 +1,6 @@
 # Native light and dark appearance review
 
-**Status:** [PR #83](https://github.com/olelbis/foldmark/pull/83) merged as `2f01be1`, with implementation `87f0b86`, alpha.12/build 12. The owner accepted the appearance captures on 25 November 2026. Native captures retain their actual pre-commit identity, `585ccd27b242-dirty`. Both final-head CI jobs passed. No release or deployment.
+**Status:** PR #83 (private archive) merged as `2f01be1`, with implementation `87f0b86`, alpha.12/build 12. The owner accepted the appearance captures on 25 November 2026. Native captures retain their actual pre-commit identity, `585ccd27b242-dirty`. Both final-head CI jobs passed. No release or deployment.
 
 ## Reproduced defects and correction
 
@@ -31,7 +31,7 @@ The disposable document contained a heading, emphasis, a link, two list items an
 - Ten site-tool tests, allowlisted staging/localhost HTTP smoke, 228 local Markdown targets across the affected documents, `gofmt` and `git diff --check` pass. The screenshot-format check caught JPEG captures initially saved with a PNG suffix; their extensions now match the original bytes. Sandboxed HTTP checks required a network-enabled rerun.
 - Pinned `govulncheck` v1.9.0 reports no reachable app/CLI vulnerabilities; the CLI retains one required-module-only finding without a reachable call.
 
-Completed [PR #83 Editor CI](https://github.com/olelbis/foldmark/actions/runs/45591839863) confirms 527 frontend tests (one existing diagnostic skipped), 161 Chromium checks, 97.76% frontend lines (2,578/2,637) and 88.47% branches (2,571/2,906), with a clean plain audit. [Desktop CI](https://github.com/olelbis/foldmark/actions/runs/45591839709) passed native smoke and vulnerability scans; its coverage artifact measures 84.78% overall Go statements (1,053/1,242) and 90.23% critical statements (1,034/1,146). README badges now cite these completed runs. No CI run was dispatched or managed during merge maintenance.
+Completed PR #83 Editor CI (private archive) confirms 527 frontend tests (one existing diagnostic skipped), 161 Chromium checks, 97.76% frontend lines (2,578/2,637) and 88.47% branches (2,571/2,906), with a clean plain audit. Desktop CI (private archive) passed native smoke and vulnerability scans; its coverage artifact measures 84.78% overall Go statements (1,053/1,242) and 90.23% critical statements (1,034/1,146). README badges now cite these completed runs. No CI run was dispatched or managed during merge maintenance.
 
 ## Scope and owner review
 

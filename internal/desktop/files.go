@@ -12,7 +12,7 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/olelbis/foldmark/internal/documents"
+	"github.com/olelbis/foldmark-public/internal/documents"
 	"github.com/wailsapp/wails/v2/pkg/menu"
 	"github.com/wailsapp/wails/v2/pkg/menu/keys"
 )

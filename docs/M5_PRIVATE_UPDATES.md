@@ -1,6 +1,6 @@
 # M5 — Private package updates, recovery and rollback
 
-Merged in [PR #91](https://github.com/olelbis/foldmark/pull/91) as `47a3e0c` on 27 November 2026. The owner confirmed integration. Local evidence below remains tied to the original alpha.16/17 packages; Actions was disabled and no PR CI ran.
+Merged in PR #91 (private archive) as `47a3e0c` on 27 November 2026. The owner confirmed integration. Local evidence below remains tied to the original alpha.16/17 packages; Actions was disabled and no PR CI ran.
 
 This bounded M5 slice prepares manual maintenance of private macOS packages while real alpha use continues. It does not close the stable installation/signing gate, second-Mac acceptance, real-writing feedback or co-creator syntax review. Performance benchmarking remains the final stable-candidate task. No app code, dependency, document format or product version changes.
 

@@ -15,8 +15,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/olelbis/foldmark/frontend"
-	"github.com/olelbis/foldmark/internal/appserver"
+	"github.com/olelbis/foldmark-public/frontend"
+	"github.com/olelbis/foldmark-public/internal/appserver"
 )
 
 // run validates the address, serves embedded assets, and shuts down on cancellation.

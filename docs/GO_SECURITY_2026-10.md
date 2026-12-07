@@ -6,7 +6,7 @@ The M3 parser PR #18 hit two reachable `govulncheck` findings in the existing ma
 
 This focused branch, `fix/go-net-2026-advisories`, upgrades `x/net` in the application and isolated Wails CLI modules. Go's minimal version selection also upgrades related `x/crypto`, `x/sys`, `x/text`, `x/sync`, `x/term` and `x/tools` versions as recorded in the [inventory](GO_DEPENDENCIES.md). `go.mod` and `go.sum` remain separate for the two modules. No application source, frontend package, license, site copy or asset changes.
 
-The M2 alpha candidate in [issue #12](https://github.com/olelbis/foldmark/issues/12) must be built from a revision containing this fix. If duckbreast has already started a candidate branch, its dependency graph and package need revalidation after integration. The M3 parser PR is independent of the code change here, but its macOS CI needs a new run against the fixed dependency graph after this update is integrated.
+The M2 alpha candidate in issue #12 (private archive) must be built from a revision containing this fix. If duckbreast has already started a candidate branch, its dependency graph and package need revalidation after integration. The M3 parser PR is independent of the code change here, but its macOS CI needs a new run against the fixed dependency graph after this update is integrated.
 
 ## Validation
 
@@ -18,4 +18,4 @@ Local macOS 26.7.1 Apple Silicon, 2026-10-28, before commit:
 - `go vet -tags 'desktop production' ./...` passed with one upstream Wails deprecation warning from the macOS SDK.
 - `go mod verify` and `go -C tools/wails mod verify` both passed. `go mod tidy` removed stale checksums for superseded versions.
 
-Both [PR #19 CI checks](https://github.com/olelbis/foldmark/pull/19) passed on 2026-10-28. The [macOS job](https://github.com/olelbis/foldmark/actions/runs/40685978408) rebuilt and smoke-tested the packaged app, reported no vulnerabilities for the application or Wails CLI, and measured 86.4% Go statement coverage. PR #19 merged into `main` as `518851b`; integration into duckbreast's alpha candidate remains open. The local app bundle was not overwritten while the owner was trying the M3 parser build. This is not a release or publication approval.
+Both PR #19 CI checks (private archive) passed on 2026-10-28. The macOS job (private archive) rebuilt and smoke-tested the packaged app, reported no vulnerabilities for the application or Wails CLI, and measured 86.4% Go statement coverage. PR #19 merged into `main` as `518851b`; integration into duckbreast's alpha candidate remains open. The local app bundle was not overwritten while the owner was trying the M3 parser build. This is not a release or publication approval.

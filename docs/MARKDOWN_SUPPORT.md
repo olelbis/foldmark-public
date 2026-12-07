@@ -1,6 +1,6 @@
 # Markdown support matrix
 
-**Current scope review: 27 November 2026, integrated alpha.17/build 17 at `f061481`.** The original inventory audited `7fa0e8f` after PR #62 and merged through [PR #63](https://github.com/olelbis/foldmark/pull/63) as `f9760bb` on 16 November. The rows below incorporate the later merged corrections and M4 table workflow; the [M3 scope reconciliation](#m3-syntax-scope-toward-beta) identifies the evidence used to close the bounded syntax item. This is a feature inventory, not a CommonMark/GFM conformance certificate. Parser recognition, Visual editing, exact Markdown preservation and generated output are separate capabilities. An original private alpha.17 package exists; no beta, public application release or new package is declared by this review.
+**Current scope review: 27 November 2026, integrated alpha.17/build 17 at `f061481`.** The original inventory audited `7fa0e8f` after PR #62 and merged through PR #63 (private archive) as `f9760bb` on 16 November. The rows below incorporate the later merged corrections and M4 table workflow; the [M3 scope reconciliation](#m3-syntax-scope-toward-beta) identifies the evidence used to close the bounded syntax item. This is a feature inventory, not a CommonMark/GFM conformance certificate. Parser recognition, Visual editing, exact Markdown preservation and generated output are separate capabilities. An original private alpha.17 package exists; no beta, public application release or new package is declared by this review.
 
 Foldmark uses `markdownLanguage` from the pinned `@codemirror/lang-markdown` package. It recognizes more syntax than Foldmark presents or edits visually. Markdown mode exposes the source; Visual projects selected constructs over that same source. Untouched valid UTF-8 source retains its BOM and LF/CRLF/CR bytes within the existing 2 MiB file limit. Editing a range can deliberately replace its syntax; preservation does not mean every construct has an editing control or identical export rendering.
 
@@ -64,7 +64,7 @@ Generated copies share source/build/date provenance and the limited metadata pro
 
 ## M3 syntax scope toward beta
 
-The owner confirmed [PR #92](https://github.com/olelbis/foldmark/pull/92) merged on 27 November 2026 as `32cccda`. The source review and 148 selected test results below retain their actual `f061481` baseline. No new beta/package or CI result is implied.
+The owner confirmed PR #92 (private archive) merged on 27 November 2026 as `32cccda`. The source review and 148 selected test results below retain their actual `f061481` baseline. No new beta/package or CI result is implied.
 
 The bounded M3 syntax-completeness item is reconciled against the merged features and their existing source/history, browser and native acceptance records. Each named construct has a supported editing or source-only route, explicit output behavior and an evidence link. This closes that delivery inventory; it does not turn all parser-recognized syntax into a promised feature, certify arbitrary combinations or close the separate co-creator review. The baseline remains alpha.17/build 17; no behavior, dependency, fixture or version changes are needed for this reconciliation.
 

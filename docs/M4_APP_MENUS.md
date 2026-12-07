@@ -1,8 +1,8 @@
 # Compact application menus and Kori About
 
-Alpha.23/build23 corrects the [reported pointer activation and code-selection visibility defects](M4_POINTER_SELECTION.md), merged in [PR #104](https://github.com/olelbis/foldmark/pull/104). Earlier packaged builds retain their original scope.
+Alpha.23/build23 corrects the [reported pointer activation and code-selection visibility defects](M4_POINTER_SELECTION.md), merged in PR #104 (private archive). Earlier packaged builds retain their original scope.
 
-**Status:** [PR #90](https://github.com/olelbis/foldmark/pull/90) merged as `8d47f63`, implementation `232620c`, alpha.17/build 17; owner confirmed merge on 26 November 2026. Branch started from clean main `237d94e`; real native captures identify `237d94ed84eb-dirty`, macOS 26.7.3 (25G342), Apple Silicon. A private alpha.17 ZIP was rebuilt from clean merge commit `8d47f63133f3a46e1beaa70e89996edba200575d`, independently extracted and verified. [Issue #12](https://github.com/olelbis/foldmark/issues/12) identifies its checksum and outstanding second-Mac check. No public release; the prior alpha.16 ZIP remains unchanged.
+**Status:** PR #90 (private archive) merged as `8d47f63`, implementation `232620c`, alpha.17/build 17; owner confirmed merge on 26 November 2026. Branch started from clean main `237d94e`; real native captures identify `237d94ed84eb-dirty`, macOS 26.7.3 (25G342), Apple Silicon. A private alpha.17 ZIP was rebuilt from clean merge commit `8d47f63133f3a46e1beaa70e89996edba200575d`, independently extracted and verified. Issue #12 (private archive) identifies its checksum and outstanding second-Mac check. No public release; the prior alpha.16 ZIP remains unchanged.
 
 ## Header commands
 

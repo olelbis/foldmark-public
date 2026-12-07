@@ -10,8 +10,8 @@ import (
 	"io/fs"
 	"log"
 
-	"github.com/olelbis/foldmark/frontend"
-	"github.com/olelbis/foldmark/internal/desktop"
+	"github.com/olelbis/foldmark-public/frontend"
+	"github.com/olelbis/foldmark-public/internal/desktop"
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )

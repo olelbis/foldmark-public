@@ -4,7 +4,7 @@
 
 **7 December 2026 — materials only; no publication authorization.** The owner explicitly approves beta.2/build25 as an experimental beta with the checks below still open. Commit, push, PR, public visibility, release/tag/assets and Pages each retain their required owner authorization. No workflow is dispatched by this preparation.
 
-**Integrated:** [PR #111](https://github.com/olelbis/foldmark/pull/111) merged on 7 December 2026 as `15fad9243b9e1acaee0009a5ae990af2c7f2bc0d`, containing head `bca501b` with identical file tree. Final launch texts and the Linux/macOS test-navigation correction are integrated in the private development repository; the independent destination still has the original frozen root and awaits a separately authorized documentation/test PR. No public visibility, release or site publication.
+**Integrated:** PR #111 (private archive) merged on 7 December 2026 as `15fad9243b9e1acaee0009a5ae990af2c7f2bc0d`, containing head `bca501b` with identical file tree. Final launch texts and the Linux/macOS test-navigation correction are integrated in the private development repository; the independent destination still has the original frozen root and awaits a separately authorized documentation/test PR. No public visibility, release or site publication.
 
 ## Narrow experimental exception
 
@@ -49,10 +49,10 @@ These runs validate reviewed head bca501b, whose file tree matches merge15fad92;
 
 | Scope | Measured result | Evidence |
 | --- | --- | --- |
-| Editor browser smoke on hosted Linux | All179 pass, including both code-selection theme cases; frontend build/static/audit, Go/race/static/integrity and govulncheck pass | [Editor run](https://github.com/olelbis/foldmark/actions/runs/47858825449) |
+| Editor browser smoke on hosted Linux | All179 pass, including both code-selection theme cases; frontend build/static/audit, Go/race/static/integrity and govulncheck pass | Editor run (private archive) |
 | Frontend V8 coverage | Lines3054/3119=97.91%; statements3729/3957=94.23%; functions472/499=94.58%; branches2965/3351=88.48% | Same editor run, prototype-checks coverage-summary.json |
-| Hosted native Go coverage | All owned statements1086/1279=84.91%; critical appserver/desktop/documents/recovery1067/1179=90.50% | [Native run](https://github.com/olelbis/foldmark/actions/runs/47858825528), desktop-shell-evidence coverage profile |
+| Hosted native Go coverage | All owned statements1086/1279=84.91%; critical appserver/desktop/documents/recovery1067/1179=90.50% | Native run (private archive), desktop-shell-evidence coverage profile |
 | Hosted native build/smoke | Production bundle build, native webview/disposable file smoke and application/tool vulnerability scans pass | Same native run; hosted macos-26 is not a second-Mac download test |
-| Site/tool checks on merge | All42 tests; site-tool executable lines97.3%; allowlisted build/HTTP smoke pass | [Merge-site run](https://github.com/olelbis/foldmark/actions/runs/47860746989) |
+| Site/tool checks on merge | All42 tests; site-tool executable lines97.3%; allowlisted build/HTTP smoke pass | Merge-site run (private archive) |
 
 Editor Go coverage has a different scope:1086/1197=90.73% overall and279/296=94.26% for its appserver/documents/recovery critical subset; it does not include native desktop in that subset. README uses the native critical90.50% and frontend line97.91% measures with explicit CI/build scope. No test exclusion or coverage threshold was changed. Raw downloaded profiles/logs remain local evidence, not release assets. No workflow was dispatched/rerun by post-merge maintenance.

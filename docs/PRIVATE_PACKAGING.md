@@ -4,9 +4,9 @@
 
 **Public beta.2 preparation,7 December 2026:** [privacy/repository/Pages plan](PUBLIC_BETA_PUBLICATION.md), [recipient-local signing](PUBLIC_BETA_INSTALLATION.md) and [release draft](releases/beta2-release-draft.md). The owner selected local signing for beta users and GitHub-only contacts; no Developer ID purchase or Apple submission. Existing archives are unchanged; a fresh clean public-source identity/package and separate publication approval remain required. Stable signing/acceptance gates remain unchanged.
 
-**GPL migration integrated in [PR #107](https://github.com/olelbis/foldmark/pull/107) on 7 December 2026 (`c5ff207`), beta.2/build25:** [current policy](../LICENSING.md) and [source/package requirements](GPL_DISTRIBUTION.md) supersede proprietary/NDA/stable-use restrictions for new builds. Historical artifact identities and results below remain unchanged. The latest local package is now [GPL beta.2/build25 from clean `f6d1be5`](M5_BETA2_CANDIDATE.md), with corresponding source, successful source reconstruction and isolated extracted smoke. The owner’s .md app was replaced with that verified app while preserving its profile. No public repository, delivery, release or deployment is claimed.
+**GPL migration integrated in PR #107 (private archive) on 7 December 2026 (`c5ff207`), beta.2/build25:** [current policy](../LICENSING.md) and [source/package requirements](GPL_DISTRIBUTION.md) supersede proprietary/NDA/stable-use restrictions for new builds. Historical artifact identities and results below remain unchanged. The latest local package is now [GPL beta.2/build25 from clean `f6d1be5`](M5_BETA2_CANDIDATE.md), with corresponding source, successful source reconstruction and isolated extracted smoke. The owner’s .md app was replaced with that verified app while preserving its profile. No public repository, delivery, release or deployment is claimed.
 
-**Previous beta.1/build24; local candidate verified:** [exact clean source, ZIP identity and isolated checks](M5_BETA1_CANDIDATE.md). Prepared from `82df517`; integrated in [PR #106](https://github.com/olelbis/foldmark/pull/106) as `cfc9999` on 5 December 2026. Artifact identity is unchanged. No delivery or downloaded second-Mac acceptance.
+**Previous beta.1/build24; local candidate verified:** [exact clean source, ZIP identity and isolated checks](M5_BETA1_CANDIDATE.md). Prepared from `82df517`; integrated in PR #106 (private archive) as `cfc9999` on 5 December 2026. Artifact identity is unchanged. No delivery or downloaded second-Mac acceptance.
 
 ## Historical schema 1/2 instructions and artifact records
 
@@ -14,15 +14,15 @@ The remaining procedure/material tables describe the historical proprietary prod
 
 The owner authorized proprietary evaluation and confirmed co-creator consent on 25 November 2026. This does not authorize public publication or delivery before completing the NDA fields/signatures. Earlier MIT/GPL builds cannot simply be relabeled. The supported reference baseline remains Apple Silicon/macOS 26.7.3; a lower binary deployment target does not expand that support.
 
-The alpha.19/build-19 wrapped-image Save As correction merged in [PR #96](https://github.com/olelbis/foldmark/pull/96); a clean alpha.19 ZIP from `67f9639` is now locally prepared and verified, as [recorded below](#clean-alpha19-local-preparation). The preserved alpha.18 artifact does not include that fix. No delivery or publication has occurred. [Safety evidence](M3_DOCUMENT_SAFETY_REVIEW.md#27-november-follow-up-wrapped-image-save-as).
+The alpha.19/build-19 wrapped-image Save As correction merged in PR #96 (private archive); a clean alpha.19 ZIP from `67f9639` is now locally prepared and verified, as [recorded below](#clean-alpha19-local-preparation). The preserved alpha.18 artifact does not include that fix. No delivery or publication has occurred. [Safety evidence](M3_DOCUMENT_SAFETY_REVIEW.md#27-november-follow-up-wrapped-image-save-as).
 
 ## Local beta/stable adaptation — alpha.20 / build 20
 
-The [new local producer contract](M5_BETA_STABLE_PACKAGING.md) supports explicit beta evaluation and future stable-use packaging, integrated through [PR #98](https://github.com/olelbis/foldmark/pull/98) on 30 November 2026. New receipts use explicit distribution policy/schema 2; legacy alpha records/archives retain schema 1. The latest real clean ZIP is now GPL beta.2/build25 from `f6d1be5`, using schema 3 and explicit ad-hoc evaluation policy. [Exact identity and checks](M5_BETA2_CANDIDATE.md). No Developer ID candidate, stable grant or Apple submission has been produced.
+The [new local producer contract](M5_BETA_STABLE_PACKAGING.md) supports explicit beta evaluation and future stable-use packaging, integrated through PR #98 (private archive) on 30 November 2026. New receipts use explicit distribution policy/schema 2; legacy alpha records/archives retain schema 1. The latest real clean ZIP is now GPL beta.2/build25 from `f6d1be5`, using schema 3 and explicit ad-hoc evaluation policy. [Exact identity and checks](M5_BETA2_CANDIDATE.md). No Developer ID candidate, stable grant or Apple submission has been produced.
 
 ## Local packaging command — alpha.18 / build 18
 
-Merged in [PR #93](https://github.com/olelbis/foldmark/pull/93) as `75c00c5` on 27 November 2026; the owner confirmed integration. The recorded local REVIEW validation remains tied to its actual pre-merge source snapshot. No PR CI ran while Actions was disabled.
+Merged in PR #93 (private archive) as `75c00c5` on 27 November 2026; the owner confirmed integration. The recorded local REVIEW validation remains tied to its actual pre-merge source snapshot. No PR CI ran while Actions was disabled.
 
 `scripts/private_package.py` uses Python's standard library, local Git, Go and macOS codesign inspection. It has three actions: record reviewed build inputs, create a new allowlisted ZIP, and verify archived bytes against an independently supplied checksum. It never uploads, invokes GitHub, runs Actions, launches the app, signs a bundle or authorizes private delivery. Alpha.18/build 18 numbers this significant workflow change; the current locally prepared package is GPL beta.2/build25 from clean `f6d1be5`, with [identity and results](M5_BETA2_CANDIDATE.md). The earlier alpha.18 identity remains historical. Earlier identified ZIPs remain preserved.
 
@@ -110,7 +110,7 @@ Local validation on 27 November 2026: **29 Python tests pass** (19 packaging-bou
 
 ## Clean alpha.23 local preparation
 
-On 2 December 2026 the owner authorized freezing the fixes, preparing all private materials/checks and recording their identity in the same PR. This package is built from clean topic commit `a8a1d6963a0a362d98d9b07d2d1e5152727b623c`, now contained in main through [PR #104](https://github.com/olelbis/foldmark/pull/104), merge `044c681`. The merge does not rebuild or relabel the archive. It includes PR #103's alias/conflict and expanded-JSON recovery fixes plus the [mouse menu/code-selection correction](M4_POINTER_SELECTION.md). No alpha.22 ZIP was made.
+On 2 December 2026 the owner authorized freezing the fixes, preparing all private materials/checks and recording their identity in the same PR. This package is built from clean topic commit `a8a1d6963a0a362d98d9b07d2d1e5152727b623c`, now contained in main through PR #104 (private archive), merge `044c681`. The merge does not rebuild or relabel the archive. It includes PR #103's alias/conflict and expanded-JSON recovery fixes plus the [mouse menu/code-selection correction](M4_POINTER_SELECTION.md). No alpha.22 ZIP was made.
 
 | Field | Exact local artifact |
 | --- | --- |
@@ -131,7 +131,7 @@ The owner's working app remains the separately accepted dirty alpha.23 `1fe0d384
 
 ## Clean alpha.21 local preparation
 
-Evidence integrated in [PR #101](https://github.com/olelbis/foldmark/pull/101). Prepared locally from clean `342424f89a0240c29a487de985db0e85ebd0cca8`, including PR #100's actionable table-edit refusal. No handoff/publication or new downgrade compatibility is implied.
+Evidence integrated in PR #101 (private archive). Prepared locally from clean `342424f89a0240c29a487de985db0e85ebd0cca8`, including PR #100's actionable table-edit refusal. No handoff/publication or new downgrade compatibility is implied.
 
 - ZIP SHA-256: `f9c97745b60329f6f720a44f33940e508a99297148d25d1a63bc9b99e4945051`; 8,567,866 bytes.
 - Executable SHA-256: `a4937148124b79059d103d84aa56cfcd43169030c9853b17b4411e5f678ad0a5`.
@@ -143,7 +143,7 @@ Evidence integrated in [PR #101](https://github.com/olelbis/foldmark/pull/101). 
 
 ## Clean alpha.20 local preparation
 
-On 30 November 2026, the owner authorized a local alpha.20 ZIP from clean main `ec876c1fa421b46a35489b25bc0d2e81dfa30cbc`, after PR #98 integration. This includes the alpha.19 wrapped-image Save As correction as well as the alpha.20 producer. Preparation required no source changes or branch and left main clean. [PR #99](https://github.com/olelbis/foldmark/pull/99) records this artifact and the issue #12 update; the owner confirmed its merge as `17c17a3` on 30 November 2026. This documentation integration does not rebuild or relabel the artifact, authorize handoff or certify downloaded second-Mac acceptance.
+On 30 November 2026, the owner authorized a local alpha.20 ZIP from clean main `ec876c1fa421b46a35489b25bc0d2e81dfa30cbc`, after PR #98 integration. This includes the alpha.19 wrapped-image Save As correction as well as the alpha.20 producer. Preparation required no source changes or branch and left main clean. PR #99 (private archive) records this artifact and the issue #12 update; the owner confirmed its merge as `17c17a3` on 30 November 2026. This documentation integration does not rebuild or relabel the artifact, authorize handoff or certify downloaded second-Mac acceptance.
 
 | Field | Exact local artifact |
 | --- | --- |
@@ -164,11 +164,11 @@ The exact included executable vulnerability scan reports **No vulnerabilities fo
 
 The new NDA PDF/editable reference identifies alpha.20/build 20, full source SHA, exact ZIP name and current date. All three pages were rendered and visually reviewed; legal clauses are unchanged and names/signatures remain blank. The package includes canonical recovery guidance, labeled README/report, sample, inventory/notices, manifest/checksum and matching legal resources inside/outside the app. Unsigned reference material is not acceptance or delivery permission; no private PDF/binary attachment is posted to issue #12.
 
-Original alpha.16/17/18/19 ZIP hashes remain unchanged. The alpha.19 source-test Go measurements and alpha.17 frontend coverage/native captures keep their actual labels; alpha.20 tool tests/trace remain distinct from this package smoke. **No alpha.20 upgrade/downgrade pair is verified**; the recovery guide retains only the original alpha.16 ↔ alpha.17 evidence. Actual authorized handoff, downloaded second-Mac, real-use/co-creator, stable legal/Developer ID/candidate acceptance and final performance gates remain open. [Issue #12](https://github.com/olelbis/foldmark/issues/12) identifies this future candidate without authorizing its delivery.
+Original alpha.16/17/18/19 ZIP hashes remain unchanged. The alpha.19 source-test Go measurements and alpha.17 frontend coverage/native captures keep their actual labels; alpha.20 tool tests/trace remain distinct from this package smoke. **No alpha.20 upgrade/downgrade pair is verified**; the recovery guide retains only the original alpha.16 ↔ alpha.17 evidence. Actual authorized handoff, downloaded second-Mac, real-use/co-creator, stable legal/Developer ID/candidate acceptance and final performance gates remain open. Issue #12 (private archive) identifies this future candidate without authorizing its delivery.
 
 ## Clean alpha.19 local preparation
 
-On 27 November 2026, the owner authorized local preparation from clean main `67f9639f1075eac4166715508be69c17bc119af6`, after PR #96 integrated the wrapped-image Save As correction. Build and packaging left the source clean; no branch or source edit was needed for preparation. [PR #97](https://github.com/olelbis/foldmark/pull/97) records this artifact and the issue #12 update; the owner confirmed its merge as `b87d679` on 27 November 2026. This documentation integration does not rebuild or relabel artifact bytes, authorize delivery or certify second-Mac acceptance. The alpha.18 section below remains historical and its ZIP is unchanged.
+On 27 November 2026, the owner authorized local preparation from clean main `67f9639f1075eac4166715508be69c17bc119af6`, after PR #96 integrated the wrapped-image Save As correction. Build and packaging left the source clean; no branch or source edit was needed for preparation. PR #97 (private archive) records this artifact and the issue #12 update; the owner confirmed its merge as `b87d679` on 27 November 2026. This documentation integration does not rebuild or relabel artifact bytes, authorize delivery or certify second-Mac acceptance. The alpha.18 section below remains historical and its ZIP is unchanged.
 
 | Field | Exact local artifact |
 | --- | --- |
@@ -190,11 +190,11 @@ The exact included executable's `govulncheck` scan reports **No vulnerabilities 
 
 The package includes canonical update/recovery guidance, build-labeled README/report, sample, manifest/external checksum, proprietary/evaluation/brand terms and notices inside/outside the app. NDA PDF/editable text identify alpha.19/build 19, full source SHA and exact ZIP name. Only these identity fields changed; legal clauses are unchanged and names/signatures remain blank. All three PDF pages were rendered and visually checked; the renderer emitted a Fontconfig warning but completed successfully. An unsigned reference model is not acceptance or recipient authorization; no legal document or binary is uploaded with this metadata update.
 
-The [alpha.19 save-safety results](M3_DOCUMENT_SAFETY_REVIEW.md#27-november-follow-up-wrapped-image-save-as) retain their actual pre-merge source/build and Go measurements (84.78% overall, 90.41% critical); frontend coverage/native captures retain alpha.17 identity. This clean package smoke is distinct from those source tests. Original alpha.16/17/18 ZIP hashes remain unchanged. **No alpha.19 upgrade/downgrade pair has been verified**: the canonical guide retains only original alpha.16 ↔ alpha.17 evidence. Actual handoff, signed agreements, downloaded second-Mac check, co-creator/real-use and final stable signing/performance gates remain open. [Issue #12](https://github.com/olelbis/foldmark/issues/12) tracks the future authorized test; recording this artifact grants no delivery or publication permission.
+The [alpha.19 save-safety results](M3_DOCUMENT_SAFETY_REVIEW.md#27-november-follow-up-wrapped-image-save-as) retain their actual pre-merge source/build and Go measurements (84.78% overall, 90.41% critical); frontend coverage/native captures retain alpha.17 identity. This clean package smoke is distinct from those source tests. Original alpha.16/17/18 ZIP hashes remain unchanged. **No alpha.19 upgrade/downgrade pair has been verified**: the canonical guide retains only original alpha.16 ↔ alpha.17 evidence. Actual handoff, signed agreements, downloaded second-Mac check, co-creator/real-use and final stable signing/performance gates remain open. Issue #12 (private archive) tracks the future authorized test; recording this artifact grants no delivery or publication permission.
 
 ## Clean alpha.18 local preparation
 
-On 27 November 2026, the owner authorized local preparation from clean main `756a3372a273f5c4506e2855c8146afb8d86256c`, including updated reference legal materials and native smoke. No source file, branch, commit, push, PR, handoff, public asset or Actions run was needed for that preparation. [PR #94](https://github.com/olelbis/foldmark/pull/94) records these results and the issue #12 update; the owner confirmed its merge as `26717cf` on 27 November 2026. This documentation integration does not rebuild or relabel the artifact bytes. [Issue #12](https://github.com/olelbis/foldmark/issues/12) remains open for the authorized downloaded second-Mac check.
+On 27 November 2026, the owner authorized local preparation from clean main `756a3372a273f5c4506e2855c8146afb8d86256c`, including updated reference legal materials and native smoke. No source file, branch, commit, push, PR, handoff, public asset or Actions run was needed for that preparation. PR #94 (private archive) records these results and the issue #12 update; the owner confirmed its merge as `26717cf` on 27 November 2026. This documentation integration does not rebuild or relabel the artifact bytes. Issue #12 (private archive) remains open for the authorized downloaded second-Mac check.
 
 | Field | Exact local artifact |
 | --- | --- |

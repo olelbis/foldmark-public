@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/olelbis/foldmark/internal/documents"
+	"github.com/olelbis/foldmark-public/internal/documents"
 )
 
 // TestExpandedJSONDraftRoundTrip keeps accepted Markdown recoverable after JSON escaping expands it.

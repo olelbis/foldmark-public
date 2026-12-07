@@ -2,7 +2,7 @@
 
 ## Scope
 
-Merged [PR #54](https://github.com/olelbis/foldmark/pull/54) places a **Copy code** button beside the language label of each nonempty fenced block in Visual. It copies the parser-recognized code text as `text/plain` through the native macOS pasteboard. The fence, info string and surrounding Markdown are excluded. Empty blocks disable the button. Markdown mode retains ordinary text selection and copy; the browser preview does not expose the native button.
+Merged PR #54 (private archive) places a **Copy code** button beside the language label of each nonempty fenced block in Visual. It copies the parser-recognized code text as `text/plain` through the native macOS pasteboard. The fence, info string and surrounding Markdown are excluded. Empty blocks disable the button. Markdown mode retains ordinary text selection and copy; the browser preview does not expose the native button.
 
 Copying neither saves nor edits the document, moves the caret, or adds an Undo step. Success and native pasteboard errors appear in the existing dismissible notice area. No new runtime dependency is introduced.
 

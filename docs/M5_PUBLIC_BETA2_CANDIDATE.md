@@ -4,7 +4,7 @@
 
 **7 December 2026 — verified locally, not published.** The owner authorized **only the initial local snapshot commit** with GitHub/noreply identity, then completion of the app ZIP, GPL sources, checksums and isolated smoke. That one commit was created. No private-branch commit, push, PR, tag, remote, repository/Pages/protection change or publication was performed. The working app and real data remain outside the test area.
 
-**Documentation integrated:** [PR #110](https://github.com/olelbis/foldmark/pull/110) merged on 7 December 2026 as `61c1cc98bcb20d043934739c4c6a97060438ba90`, containing head `62436c0` with the same file tree. No PR checks or merge workflow runs are recorded; the local evidence below retains its original scope. This private documentation merge does not publish the separate snapshot or any artifact.
+**Documentation integrated:** PR #110 (private archive) merged on 7 December 2026 as `61c1cc98bcb20d043934739c4c6a97060438ba90`, containing head `62436c0` with the same file tree. No PR checks or merge workflow runs are recorded; the local evidence below retains its original scope. This private documentation merge does not publish the separate snapshot or any artifact.
 
 ## Exact identity
 
