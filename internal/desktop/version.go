@@ -2,10 +2,10 @@
 package desktop
 
 // Version identifies the current internal development iteration; it does not imply publication.
-const Version = "v0.1.0-beta.2"
+const Version = "v0.1.0-beta.3"
 
 // BuildNumber increases with each approved numbered build and matches CFBundleVersion.
-const BuildNumber = "25"
+const BuildNumber = "26"
 
 // buildRevision is replaced by Makefile's Wails build with a Git identifier.
 var buildRevision = "local"

@@ -6,7 +6,9 @@ Completed, user-relevant changes are recorded here. Planned work belongs in [ROA
 
 ## [Unreleased]
 
-No additional product changes recorded.
+### Added
+
+- In beta.3/build 26, **Help → Report a Problem** opens the Foldmark bug report form in the default browser. The form asks for the Foldmark build, macOS version, reproduction steps, and actual and expected behavior.
 
 ## [0.1.0-beta.2] - 2026-12-07
 

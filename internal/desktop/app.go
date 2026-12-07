@@ -142,6 +142,7 @@ func Run(assets fs.FS, smoke bool, runner func(*options.App) error, quit func(co
 	menus.Append(shell.fileMenu())
 	menus.Append(menu.EditMenu())
 	menus.Append(menu.WindowMenu())
+	menus.Append(shell.helpMenu())
 	config := &options.App{
 		Title: "Foldmark", Width: 1200, Height: 840, MinWidth: 760, MinHeight: 600,
 		BackgroundColour: options.NewRGB(245, 244, 237),
