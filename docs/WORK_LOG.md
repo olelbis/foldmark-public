@@ -1383,3 +1383,9 @@ No commit, push, merge, release or public site deployment is authorized by this 
 - Created `docs/pages-beta3` from aligned main `6e15424` and immediately ran `pnpm --dir frontend audit:dependencies`. The unfiltered audit found no known vulnerabilities. The existing Node launcher engine warning remains.
 - Updated the Pages source to beta.3 / build 26 and packaged revision `6e15424eb1b4`. The release, installation guide and app/source checksum links point to the published beta.3 assets. The historical screenshot retains its original build label. Second-Mac installation and normal-use acceptance remain open.
 - All 10 site tests, the allowlisted artifact's local reference checks and HTTP smoke, and `git diff --check` passed. Verified four release links, the downloaded installation guide and both published checksum files. Both displayed SHA-256 values match GitHub's archive digests. Reviewed security and known limitations; the reporting route and supported release conditions are unchanged.
+
+## 2026-12-07 - Pages deployment action on Node.js 24
+
+- Created `build/pages-deploy-node24` from aligned main `7a466ff` and immediately ran `pnpm --dir frontend audit:dependencies`. The unfiltered audit found no known vulnerabilities. The existing Node launcher engine warning remains.
+- Pinned the official [deploy-pages v5.0.1](https://github.com/actions/deploy-pages/releases/tag/v5.0.1) to verified commit `368f82528645a54fb793d4d04e342629a3f51346`. The pinned action declares `node24`. The workflow keeps the existing artifact, manual trigger, job permissions and protected Pages environment.
+- Compared both action manifests and parsed the old and new workflow YAML to confirm the action interface and single-pin change. All 10 site tests, the allowlisted artifact's local references and HTTP smoke, and `git diff --check` passed. No remote workflow or deployment ran for this change.
