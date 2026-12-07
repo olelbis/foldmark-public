@@ -4,7 +4,9 @@
 
 ## Verify the download first
 
-Use only the release linked by the project’s approved public GitHub repository. The proposed repository is `olelbis/foldmark-public`; it is not created or reserved by this preparation. Obtain the app ZIP and its matching external .sha256 file from the **same identified release**. Read its final source revision and signing notice. No public-beta checksum is assigned yet: the older local f6d1be5 archive is historical and is not the public deliverable.
+Use the selected [beta.2 release](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) and obtain its app ZIP and matching external .sha256 file together. These are final intended launch links; the repository is still private and downloads are unavailable until owner-approved publication. Select clean source `f86ce951f5242c1f84a746357cb49710655e6e50`, build25. App ZIP: 99,177,592 bytes, SHA-256 `65e17d71914a96979d5fc1283613a48630cf87f48ed2d74d36665d476f55f774`. Corresponding SOURCE-CODE.zip: 91,585,032 bytes, SHA-256 `41768348a1c79df84ca42dded0d794f82408813c2dffed1b5aa01d9494113964`. The older f6d1be5 archives are historical and are not this deliverable.
+
+This is an **experimental beta**: downloaded second-Mac opening/signing/edit/save/conflict/recovery, owner normal use of this exact candidate and co-creator marker/syntax review remain open. Local isolated smoke passed; it does not certify these open checks. This status was explicitly approved for beta.2, not for stable readiness.
 
 In Terminal, change to the directory containing the ZIP and checksum, then run:
 
@@ -38,8 +40,8 @@ Check About against the **final public release manifest**: v0.1.0-beta.2/build25
 
 ## Feedback and security — GitHub only
 
-After publication, use the public project’s Issues for bugs/questions, with version/build/source, macOS version, exact prompt and a disposable reproduction. Do not post personal files, paths, drafts, credentials or signing keys. No personal email, phone, messaging account or external contact form is a project support channel.
+After publication, use [GitHub Issues](https://github.com/olelbis/foldmark-public/issues) for bugs/questions, with version/build/source, macOS version, exact prompt and a disposable reproduction. Do not post personal files, paths, drafts, credentials or signing keys. No personal email, phone, messaging account or external contact form is a project support channel.
 
-For vulnerabilities use **Security → Report a vulnerability** on that GitHub repository after private vulnerability reporting is enabled. Never disclose exploit details in public Issues. If the private form is unavailable, open only a neutral issue asking maintainers to enable private reporting, without vulnerability details.
+For vulnerabilities use **Security → Report a vulnerability** on [the source repository](https://github.com/olelbis/foldmark-public/security/advisories/new) after private vulnerability reporting is enabled. Never disclose exploit details in public Issues. If the private form is unavailable, open only a neutral issue asking maintainers to enable private reporting, without vulnerability details.
 
 References: [Apple per-app opening guidance](https://support.apple.com/en-us/102445), [codesign signing/verification](https://developer.apple.com/library/archive/technotes/tn2206/), [GitHub private reports](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately).

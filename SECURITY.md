@@ -1,10 +1,10 @@
 # Security policy
 
-Foldmark is in private development. No application version or download has been published yet.
+Foldmark is preparing experimental beta.2 in the currently private [foldmark-public repository](https://github.com/olelbis/foldmark-public). No application download has been published yet. Public visibility and security-form activation require explicit approval.
 
 ## Public-beta reporting preparation
 
-The owner selected **GitHub-only** product contacts. The [public-beta proposal](docs/PUBLIC_BETA_PUBLICATION.md) requires enabling and verifying GitHub private vulnerability reporting on the approved public repository before its first download. That repository/form is not live in this preparation. Once enabled, use **Security → Report a vulnerability**; if unavailable, open only a neutral issue asking maintainers to enable private reporting, without exploit details. No personal email, phone, messaging account or external contact form is a project security channel. The existing private-repository instructions below apply until activation.
+The owner selected **GitHub-only** product contacts. The [public-beta proposal](docs/PUBLIC_BETA_PUBLICATION.md) requires enabling and verifying GitHub private vulnerability reporting on the approved public repository before its first download. That repository/form is not live in this preparation. Once enabled, use **Security → Report a vulnerability**; if unavailable, open only a neutral issue asking maintainers to enable private reporting, without exploit details. No personal email, phone, messaging account or external contact form is a project security channel. The existing private-repository instructions below apply until activation. After activation use [the private security form](https://github.com/olelbis/foldmark-public/security/advisories/new); if unavailable, open only a neutral issue asking for private reporting, without vulnerability details. Never apply the private-repository issue instructions below to public Issues. Experimental status does not waive this security-reporting gate.
 
 ## Supported versions
 

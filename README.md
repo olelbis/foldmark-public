@@ -1,6 +1,8 @@
 # Foldmark
 
-**Beta.2 / build25 — publication candidate.** This copy is a local preparation; public downloads and the issue tracker are not activated yet. Final release URLs, source revision and checksums must be selected before launch.
+**Experimental beta.2 / build25.** Launch copy awaiting owner publication approval; the repository is currently private and downloads/Pages are not live. [Release and downloads](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2) · [website](https://olelbis.github.io/foldmark-public/) · [Issues](https://github.com/olelbis/foldmark-public/issues). These are the selected launch destinations, not a claim that publication has occurred.
+
+The packaged source is `f86ce951f5242c1f84a746357cb49710655e6e50`. Later documentation commits do not change the beta.2 binary or its corresponding-source archive.
 
 Write naturally. Keep Markdown.
 
@@ -11,7 +13,7 @@ Foldmark is a local visual Markdown editor for Apple Silicon Macs. Write in Visu
 - Local images, existing-cell table editing, templates and snippets.
 - Formatted copy and HTML/A4 PDF export.
 
-Reference platform: **Apple Silicon / macOS 26.7.3**. This is a technical beta; stable readiness, broader compatibility and accessibility review remain open.
+Reference platform: **Apple Silicon / macOS 26.7.3**. This is an experimental beta. Downloaded second-Mac opening/signing/edit/save/conflict/recovery, owner normal use of this exact candidate and co-creator Markdown-marker/syntax review remain open by explicit owner decision. Stable readiness, broader compatibility, accessibility review and the final stable performance benchmark remain separate. Use disposable files first and keep backups.
 
 ## Install and sign your local copy
 
@@ -45,8 +47,8 @@ The first command is mandatory immediately after creating each topic branch. Run
 
 ## Contribute and contact
 
-Use the approved public repository’s **GitHub Issues** for questions, reproducible bugs and feature proposals. The tracker will be linked when activated. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a PR: topic branches, GPL-compatible contributions, relevant local checks and review are required; upstream main must be protected before contributions open. CI is maintainer-controlled; do not dispatch/rerun workflows without approval, incur paid usage or claim checks passed without results.
+Use [GitHub Issues](https://github.com/olelbis/foldmark-public/issues) for questions, reproducible bugs and feature proposals. The tracker becomes public at launch. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a PR: topic branches, GPL-compatible contributions, relevant local checks and review are required; upstream main is protected with independent review and resolved conversations required, including administrators; force pushes/deletion are blocked. CI is maintainer-controlled; do not dispatch/rerun workflows without approval, incur paid usage or claim checks passed without results.
 
-For vulnerabilities use **Security → Report a vulnerability** with private reporting enabled; read [SECURITY.md](SECURITY.md). No public exploit details, personal documents, drafts or credentials. Project contacts use GitHub only: no personal email, phone, messaging account or external contact form.
+For vulnerabilities use [Security → Report a vulnerability](https://github.com/olelbis/foldmark-public/security/advisories/new) after activation; read [SECURITY.md](SECURITY.md). No public exploit details, personal documents, drafts or credentials. Project contacts use GitHub only: no personal email, phone, messaging account or external contact form.
 
 Co-created by [olelbis](https://github.com/olelbis) and [duckbreast](https://github.com/duckbreast). Public source uses a clean snapshot; private development history, issues, PRs and logs are not included.

@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="description" content="Foldmark beta.2: a local visual Markdown editor for Apple Silicon Macs. GPL-3.0-only code. Technical beta with recipient-local signing; publication preview.">
+    <meta name="description" content="Foldmark beta.2: a local visual Markdown editor for Apple Silicon Macs. GPL-3.0-only code. Experimental beta with recipient-local signing; launch materials, not published.">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="theme-color" content="#0d1117">
@@ -47,7 +47,7 @@
             </span>
             Beta.2 · Visual Markdown for macOS
           </p>
-          <p class="alpha-ribbon">Publication preview · Downloads not live</p>
+          <p class="alpha-ribbon">Experimental beta.2 · Launch pending · Downloads not live</p>
           <h1 id="hero-title">
             Your words.
             <br>
@@ -76,7 +76,7 @@
             </a>
           </div>
           <p class="availability">
-            Technical beta · Apple Silicon · Reference macOS 26.7.3 · Local signing required
+            Experimental beta · Apple Silicon · Reference macOS 26.7.3 · Local signing required
           </p>
         </div>
         <div class="mascot-stage">
@@ -309,7 +309,7 @@
               Can I download Foldmark?
             </summary>
             <p>
-              This is a local preview of the beta.2 publication materials. Downloads are not live yet. The reference platform is Apple Silicon with macOS 26.7.3. The public beta will require recipient-local signing; downloaded second-Mac acceptance remains open.
+              Beta.2 / build25 is an experimental beta for Apple Silicon with macOS 26.7.3, requiring recipient-local signing. The <a href="https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2">selected release page</a> becomes available at the owner-approved launch; downloads are not live yet. Downloaded second-Mac opening/signing/edit/save/conflict/recovery, owner normal use of this exact candidate and co-creator marker/syntax review remain open.
             </p>
           </details>
           <details>
@@ -325,7 +325,7 @@
               What is still limited?
             </summary>
             <p>
-              The table-cell form formats one-line content with Bold, Italic and Link controls and a preview; alignment changes apply to its column. Use Markdown mode for adding/removing rows or columns; missing source cells and extra cells beyond the header remain outside the form. Keep local images in their folder with the Markdown document when moving it. Formatted paste has been checked in Outlook and Teams. Broader compatibility and downloaded-app testing remain before release.
+              The table-cell form formats one-line content with Bold, Italic and Link controls and a preview; alignment changes apply to its column. Use Markdown mode for adding/removing rows or columns; missing source cells and extra cells beyond the header remain outside the form. Keep local images in their folder with the Markdown document when moving it. Formatted paste has been checked in Outlook and Teams. Broader compatibility and downloaded-app testing remain open; the owner approved beta.2 as experimental with these limits, not as stable.
             </p>
           </details>
           <details>
@@ -333,7 +333,7 @@
               Who can try Foldmark?
             </summary>
             <p>
-              The planned technical beta is for people comfortable verifying a checksum and signing their own local app copy. No Developer ID or Apple notarization is provided. Keep backups and try disposable files first; local signing does not guarantee Gatekeeper opening.
+              The experimental beta is for people comfortable verifying a checksum and signing their own local app copy. No Developer ID or Apple notarization is provided. Keep backups and try disposable files first; local signing does not guarantee Gatekeeper opening.
             </p>
           </details>
           <details>
@@ -341,7 +341,7 @@
               Is the source public?
             </summary>
             <p>
-              The code is GPL-3.0-only, with separate Foldmark, logo and Kori identity terms. A clean public source repository and complete source companion are being prepared. They are not published by this preview; no NDA, expiry or noncommercial restriction applies to GPL-covered software.
+              The code is GPL-3.0-only, with separate Foldmark, logo and Kori identity terms. The clean source is staged in <a href="https://github.com/olelbis/foldmark-public">foldmark-public</a>, currently private, and the complete source companion is verified. Public access awaits launch approval; no NDA, expiry or noncommercial restriction applies to GPL-covered software.
             </p>
           </details>
           <details>
@@ -357,7 +357,7 @@
       <section class="wrap section" id="beta-install" aria-labelledby="beta-install-title">
         <p class="eyebrow">A deliberate first step</p>
         <h2 id="beta-install-title">Verify. Make your local copy. Sign.</h2>
-        <p>Beta.2 / build 25 is a technical beta for Apple Silicon and macOS 26.7.3. Download links and final checksums are pending publication approval. Keep the original ZIP, manifest, checksum and complete source companion unchanged.</p>
+        <p>Beta.2 / build 25 is an experimental beta for Apple Silicon and macOS 26.7.3. Packaged source: <code>f86ce951f524</code>. <a href="https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2">Release, exact hashes and downloads</a> and the <a href="https://github.com/olelbis/foldmark-public/releases/download/v0.1.0-beta.2/PUBLIC_BETA_INSTALLATION.md">full installation guide</a> become available only at the approved launch. Keep the original ZIP, manifest, checksum and complete source companion unchanged.</p>
         <ol>
           <li>Verify the downloaded ZIP against its matching release checksum before extraction or signing.</li>
           <li>Save your work, quit every Foldmark copy and back up documents/assets and user state. Copy the verified app into a new empty local folder.</li>
@@ -367,14 +367,14 @@
 codesign --verify --deep --strict "/path/to/local-copy/Foldmark.app"</code></pre>
         <p>The ad-hoc <code>-</code> identity needs no paid certificate. It does not identify a trusted publisher, notarize the app or guarantee Gatekeeper acceptance. If macOS offers its per-app Privacy &amp; Security approval, consider it only after checking provenance. Do not disable Gatekeeper globally or strip quarantine. Stop on unexpected security warnings.</p>
         <p>Re-signing can change app hashes: release checksums refer to the original download. Check About against the final release manifest and try edit/save/reopen with a disposable copy. Keep the old app and backups; arbitrary downgrades are not certified.</p>
-        <p class="small-note">This is a preview, not a live download. The final package will include full installation, source and update/recovery instructions. Signing instructions have a local disposable-copy check; remote-download acceptance remains open.</p>
+        <p class="small-note">Launch is pending; these are not live downloads. The verified package includes source and update/recovery instructions. Local signing, isolated native smoke and source reconstruction passed. Downloaded second-Mac acceptance, owner normal-use acceptance of this exact candidate and co-creator marker/syntax review remain explicitly open for this experimental beta.</p>
       </section>
       <section class="wrap section" id="github" aria-labelledby="github-title">
         <p class="eyebrow">Open code. A shared place to improve it.</p>
         <h2 id="github-title">Code and contact, on GitHub.</h2>
-        <p>The public repository, issue tracker and prerelease links will appear here after publication approval. Questions and bug reports will use GitHub Issues only. Security reports will use GitHub’s private vulnerability-reporting form; never post vulnerability details in a public issue.</p>
+        <p>Selected launch destinations: <a href="https://github.com/olelbis/foldmark-public">source and contributions</a>, <a href="https://github.com/olelbis/foldmark-public/issues">Issues for questions and bugs</a>, and the <a href="https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.2">beta.2 prerelease</a>. They remain private or unavailable until the approved launch. For security reports use <a href="https://github.com/olelbis/foldmark-public/security/advisories/new">GitHub’s private vulnerability-reporting form</a> after activation; never post vulnerability details in a public issue.</p>
         <p>No personal email, phone, messaging account or external contact form is offered. Include the build, macOS version and a disposable reproduction in reports. Keep personal documents, recovery drafts, paths, credentials and signing keys private.</p>
-        <p>Project credits: <a href="https://github.com/olelbis">olelbis</a> and <a href="https://github.com/duckbreast">duckbreast</a>. Source, release and contact endpoints are not activated in this local preview.</p>
+        <p>Project credits: <a href="https://github.com/olelbis">olelbis</a> and <a href="https://github.com/duckbreast">duckbreast</a>. Source is staged privately; public release, security reporting and Pages activation still require owner approval.</p>
       </section>
       <section class="support wrap" id="support" aria-labelledby="support-title">
         <div class="support-card">
