@@ -91,6 +91,16 @@ This is a fresh local check of the selected existing cases, with native/browser 
 
 This inventory does not satisfy the independent [co-creator syntax-reveal review and real-use gates](COMPATIBILITY.md#what-remains-before-recommending-stable). Continue real writing while beta preparation proceeds; the recorded week-of-use requirement remains a stable-candidate gate. Japanese Romaji owner acceptance is already recorded; it does not substitute for the co-creator review. Downloaded second-Mac acceptance is still issue #12. Move-text-by-dragging control, VoiceOver, formal contrast and enlarged-text work remain deferred; this scope review does not reopen them. Performance benchmarking remains last on the selected stable candidate. A documented unsupported or unverified case is not automatically another bug-fix PR; triage concrete reproductions against this contract.
 
+## M5 beta.3 native caret and mode compatibility
+
+On 9 December 2026, checked the exact public [beta.3 / build 26](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.3), source `6e15424eb1b4`, on Apple Silicon/macOS 26.7.3 (25G342). The app came from the published ZIP with SHA-256 `bbe9960b79e83f5381d3fac643d281b95ef2129bb922f657b3c7f411b7ec4ce3` and passed strict signature verification. Reused the [M5 disposable-profile isolation](M5_PRIVATE_UPDATES.md#public-beta2-and-beta3-transition-evidence), including the launch-only temporary-directory shim for the native lock. The package and executable were unchanged.
+
+- In Visual, the active bold and italic runs showed their delimiters and hid them again on departure. A native click inside a recognized inline link exposed its brackets and destination. Moving the caret into the link with the arrow key also revealed it. An inline code span showed its backticks under the caret. Moving to plain prose hid the inactive markup. The document stayed clean through these caret moves.
+- Repeated Visual ↔ Markdown switches kept the displayed source and clean state. A Markdown edit appeared in Visual. Undo from Visual restored the original source and clean state, and Redo from Markdown restored the edit. A second edit made in Visual appeared in Markdown and Undo restored the saved source.
+- Saving from Visual and reopening yielded the original UTF-8 bytes except for the intended plain-word replacement. The BOM, all nine CRLF line endings, formatting, inline link, inline code, escaped punctuation and HTML comment were preserved. Final SHA-256 `71af085973867913564e4effae70589b0098d78df5263f23c13978b55d59fbfb`.
+
+Reused 98 existing frontend tests in five files for caret reveal, Visual projection, raw source, preservation and workspace history. All passed. These checks support the documented behavior for the tested constructs and round trip. Co-creator review, other syntax combinations and the second-Mac acceptance retain their existing scope.
+
 ## Historical inventory verification — 16 November 2026
 
 The PR #63 documentation review changed no application source, dependency, parser configuration or behavior. It compared the then-current projection/renderer with their existing tests and feature acceptance records. Existing tests rerun locally on 16 November 2026:
