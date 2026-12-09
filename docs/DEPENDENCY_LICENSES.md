@@ -2,6 +2,24 @@
 
 **6 December 2026 licensing review:** original project code is GPL-3.0-only, integrated in PR #107 (private archive). This inventory retains its historical observation dates and is not relabeled as a new graph measurement. Dependency locks are unchanged; the latest retained 36-group binary/runtime notices were reviewed during [the migration](GPL_MIGRATION.md). Recheck exact component sources/notices for the next GPL package.
 
+## M5 review of published beta.3 materials
+
+On 9 December 2026, checked [beta.3 / build 26](https://github.com/olelbis/foldmark-public/releases/tag/v0.1.0-beta.3), from tagged source `6e15424eb1b42d0f7dc0633455e6ad0da337196a`. Both archive sizes and SHA-256 values matched the published assets. The source ZIP and receipt inside the app ZIP matched the separately published companions. The existing packager verified the manifest, exact project tree, legal copies, source receipt and recovery guide.
+
+| Material | Observed result |
+| --- | --- |
+| First-party terms | The GPL text, brand terms and source instructions match the tagged project files. All four in-app legal files match their copies at the ZIP root, including the third-party notices. The app package has no proprietary agreement or NDA in its delivery materials. |
+| Go | All 12 production modules and their checksums match the actual executable's Go build information and tagged `go.sum`. After `go mod verify`, all 2,548 archived module files matched the corresponding local module ZIP entries. The legacy `pkg/errors` descriptor matches the cache and is supplied by the reconstruction recipe. Go 1.27.4 runtime version and notice files match the installed pinned toolchain. |
+| Frontend | The 22 production entries match the transitive production graph in the tagged pnpm lockfile. The additional Vite 8.3.5 helper is recorded separately, with its source and notices. All 23 frontend published-code groups match the lockfile integrity metadata and the installed copies byte for byte. Each also includes recorded upstream provenance and unbundled source. |
+| Notices and source groups | The inventory and source receipt match one-to-one across 36 groups: 12 Go modules, the Go runtime, 22 frontend production dependencies and the Vite helper. All 39 notice texts match the corresponding source-group files after trimming surrounding whitespace. The archive has 380 project files and 18,173 third-party files. |
+| Foldmark, logos and Kori | Archived artwork, the origin/prompt record and brand terms match the tag and current tree. The transparent About icon is embedded in the binary and matches the frontend copy. The Dock master matches the Wails input. The two bundled ICNS resources are byte-identical; the decoded 1024-pixel icon matches the appearance of the archived master at that size. The bundle records the expected Foldmark name and icon. |
+
+The inner GPL package README directs beta users to `project/docs/PUBLIC_BETA_INSTALLATION.md` in the source companion. In beta.3 that document still describes beta.2, including its checksum and build. The separate [published beta.3 guide](https://github.com/olelbis/foldmark-public/releases/download/v0.1.0-beta.3/PUBLIC_BETA_INSTALLATION.md) has the correct identity and hashes. Use that guide for beta.3. For the next package, verify each guide referenced from the ZIP against its version, signing policy and published checksum. Stable installation instructions should describe the Developer ID/notarized route and cover app-only update and recovery. Preserve the existing release assets.
+
+The beta.3 runtime dependency pins and tracked brand inputs still match the reviewed `main`. Recheck the selected stable artifact and source companion before publication. This review traces the supplied artwork and recorded origins. Foldmark name clearance and enforceability of branding rights remain open under the [brand terms](../assets/brand/TERMS.md#provenance-and-limits).
+
+## Historical installed graph inventory
+
 Generated from `pnpm --dir frontend licenses list --json`, 2026-10-24. This lists the installed host graph; platform-optional packages for other systems remain pinned in the lockfile. Package metadata is evidence for review, not a replacement for preserving upstream notices when distributing.
 
 | Package | Version | Declared license |
