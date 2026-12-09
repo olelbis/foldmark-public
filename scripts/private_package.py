@@ -33,6 +33,8 @@ APP_FILES = {
 }
 REQUIRED_APP = APP_FILES - {"Contents/Resources/appicon.icns"}
 GENERATED = {"README-TEST-PRIVATO.txt", "REPORT-TEST.md", "UPDATE-RECOVERY.txt"}
+INSTALLATION_GUIDE = "INSTALLATION.txt"
+INSTALLATION_SCHEMA = 4
 MAX_FILE = 256 * 1024 * 1024
 MAX_TOTAL = 512 * 1024 * 1024
 EXECUTABLE = "Foldmark.app/Contents/MacOS/Foldmark"
@@ -182,7 +184,7 @@ def validate_identity(identity: dict, files: dict[str, bytes]) -> None:
     policy = distribution(identity)
     materials, legal, agreement_text, agreement_pdf = contract_names(policy)
     app_files = {"Foldmark.app/" + n for n in app_names(policy)}
-    actual = set(files) - GENERATED
+    actual = set(files) - GENERATED - {INSTALLATION_GUIDE}
     require(actual <= set(materials) | app_files and set(materials) | (app_files - {"Foldmark.app/Contents/Resources/appicon.icns"}) <= actual, "Files do not match the selected use/signing contract")
     revision = identity.get("sourceRevision", "")
     require(bool(re.fullmatch(r"[0-9a-f]{40}", revision)), "Expected full application source SHA")
@@ -367,7 +369,7 @@ def archive_bytes(path: Path) -> tuple[dict, dict[str, bytes], str]:
         files = {}
         for entry in entries:
             relative = entry.filename.removeprefix(prefix + "/")
-            require(entry.filename == prefix + "/" + relative and relative in {*MATERIALS, *GPL_MATERIALS, STABLE_TERMS, STABLE_TEXT, STABLE_PDF, *GENERATED, "MANIFEST.json", *("Foldmark.app/" + n for n in app_names({"purpose": "stable", "signing": "developer-id", "codeLicense": GPL_LICENSE}) | app_names({"purpose": "stable", "signing": "developer-id"}) | APP_FILES)}, "Unexpected archive path: " + entry.filename)
+            require(entry.filename == prefix + "/" + relative and relative in {*MATERIALS, *GPL_MATERIALS, STABLE_TERMS, STABLE_TEXT, STABLE_PDF, *GENERATED, INSTALLATION_GUIDE, "MANIFEST.json", *("Foldmark.app/" + n for n in app_names({"purpose": "stable", "signing": "developer-id", "codeLicense": GPL_LICENSE}) | app_names({"purpose": "stable", "signing": "developer-id"}) | APP_FILES)}, "Unexpected archive path: " + entry.filename)
             expected_mode = 0o755 if relative == EXECUTABLE else 0o644
             require(entry.external_attr >> 16 == stat.S_IFREG | expected_mode, "Unsafe archive mode")
             files[relative] = archive.read(entry)
@@ -382,11 +384,13 @@ def verify_archive(path: Path, expected_sha256: str | None = None, expected_team
     if expected_sha256 is not None:
         require(digest(path.read_bytes()) == expected_sha256, "ZIP checksum mismatch")
     manifest, files, prefix = archive_bytes(path)
-    require(type(manifest.get("schemaVersion")) is int and manifest["schemaVersion"] in (1, 2, 3) and manifest.get("files") == {name: digest(data) for name, data in files.items()}, "Manifest/files mismatch")
-    require((manifest["schemaVersion"] >= 2) == ("distribution" in manifest), "Schema/distribution mismatch")
-    require((manifest["schemaVersion"] == 3) == (manifest.get("distribution", {}).get("codeLicense") == GPL_LICENSE), "Schema/license mismatch")
-    require(GENERATED <= files.keys(), "Missing required package instructions/report")
+    schema = manifest.get("schemaVersion")
+    require(type(schema) is int and schema in (1, 2, 3, INSTALLATION_SCHEMA) and manifest.get("files") == {name: digest(data) for name, data in files.items()}, "Manifest/files mismatch")
+    require((schema >= 2) == ("distribution" in manifest), "Schema/distribution mismatch")
     policy = distribution(manifest)
+    require((schema >= 3) == (policy.get("codeLicense") == GPL_LICENSE), "Schema/license mismatch")
+    require(GENERATED <= files.keys(), "Missing required package instructions/report")
+    require((INSTALLATION_GUIDE in files) == (schema == INSTALLATION_SCHEMA), "Unexpected or missing installation guide for archive schema")
     require(manifest.get("signature") == signature_label(policy), "Signature label/policy mismatch")
     require(files["UPDATE-RECOVERY.txt"] == (REPOSITORY / "docs/private-package/UPDATE-RECOVERY.txt").read_bytes(), "Stale update/recovery guide")
     require(b"UPDATE-RECOVERY.txt" in files["README-TEST-PRIVATO.txt"], "Missing reader guide pointer")
@@ -400,8 +404,8 @@ def verify_archive(path: Path, expected_sha256: str | None = None, expected_team
     require((b"NOT FOR DELIVERY" in files["README-TEST-PRIVATO.txt"]) == review, "Review marker mismatch")
     require(manifest["purpose"] == package_purpose(policy, review), "Purpose/contract mismatch")
     validate_identity(manifest, files)
-    if manifest["schemaVersion"] >= 2:
-        require(all(files[name] == data for name, data in generated_files(manifest, policy, review).items()), "Instructions do not match selected policy/source")
+    if schema >= 2:
+        require(all(files[name] == data for name, data in generated_files(manifest, policy, review, schema).items()), "Instructions do not match selected policy/source")
     require(manifest.get("componentNoticeGroups") == len(json.loads(files["COMPONENTS.json"])), "Notice group count mismatch")
     if policy["signing"] == "developer-id":
         require(expected_team_id == policy["teamID"], "Supply the independently expected Team ID")
@@ -426,7 +430,49 @@ def package_name(identity: dict, review: bool) -> str:
     return ("REVIEW-" if review else "") + "Foldmark-" + identity["version"].removeprefix("v") + "-build" + str(identity["build"]) + "-arm64"
 
 
-def generated_files(identity: dict, policy: dict, review: bool) -> dict[str, bytes]:
+def installation_guide(label: str, zip_name: str, policy: dict, review: bool) -> bytes:
+    """Describe installation of this archive using its exact identity and signing policy."""
+    review_note = "NOT FOR DELIVERY — LOCAL REVIEW ONLY\n\n" if review else ""
+    guide = f"""{review_note}FOLDMARK INSTALLATION
+{label}
+Signing policy: {policy["signing"]}
+Package purpose: {policy["purpose"]}
+Reference platform: Apple Silicon / macOS 26.7.3.
+
+Keep the original ZIP, its manifest and the matching source companion.
+From the download directory, verify the original ZIP before extraction:
+  shasum -a 256 -c {zip_name}.sha256
+Get that checksum file from the same trusted distribution as this ZIP.
+Extract into a new folder. Read UPDATE-RECOVERY.txt before replacing an app.
+
+"""
+    if policy["signing"] == "adhoc-evaluation":
+        guide += """This build has an ad-hoc signature. It has no Developer ID or notarization.
+If this build's release instructions call for recipient-local signing, sign a
+separate extracted copy and verify it:
+  codesign --force --sign - --timestamp=none "/path/to/local-copy/Foldmark.app"
+  codesign --verify --deep --strict "/path/to/local-copy/Foldmark.app"
+Local signing changes bytes and does not establish publisher trust or guarantee
+that macOS opens the app. Use the per-app macOS opening flow only if offered
+after verifying provenance.
+"""
+    else:
+        guide += f"""Use the supplied Developer ID application with its attached notarization ticket.
+Verify the publisher against the separately trusted release details and confirm
+that its Team ID is {policy["teamID"]}. Keep the original signature. Open through
+the ordinary macOS flow and report any unexpected trust warning.
+"""
+    guide += """
+For updates, save and quit Foldmark, back up your documents, assets and user
+state, and replace only the app. Check About against the identity above and try
+open, edit, save and reopen on a disposable copy. Keep the previous app and
+follow UPDATE-RECOVERY.txt for rollback. Stop on unexpected security warnings.
+Keep Gatekeeper and quarantine protections enabled.
+"""
+    return guide.encode()
+
+
+def generated_files(identity: dict, policy: dict, review: bool, schema: int) -> dict[str, bytes]:
     """Bind new-schema recipient instructions to the exact policy and source label."""
     signing, purpose = policy["signing"], policy["purpose"]
     generated = {}
@@ -443,6 +489,11 @@ def generated_files(identity: dict, policy: dict, review: bool) -> dict[str, byt
             report_template = "PACKAGE-GPL-STABLE-REPORT.txt"
             report_title = "Foldmark stable release feedback"
     label = identity["version"] + " / build " + str(identity["build"]) + " / source " + identity["sourceRevision"]
+    if schema == INSTALLATION_SCHEMA:
+        # Keep the original template intact for verification of published schema 3 archives.
+        readme = readme.split("\nRECIPIENT-LOCAL SIGNING -", 1)[0].rstrip()
+        readme += "\n\nRead INSTALLATION.txt in this ZIP for this build's installation instructions.\n"
+        generated[INSTALLATION_GUIDE] = installation_guide(label, package_name(identity, review) + ".zip", policy, review)
     generated["README-TEST-PRIVATO.txt"] = (("NOT FOR DELIVERY — LOCAL REVIEW ONLY\n" if review else "") + label + "\n\n" + readme).encode()
     report = (REPOSITORY / "docs/private-package" / report_template).read_text()
     generated["REPORT-TEST.md"] = (f"# {report_title}\n\nBuild: {label}\n\n" + report).encode()
@@ -473,10 +524,11 @@ def create_package(app: Path, materials: Path, record: Path, output: Path, revie
     native_checks(app, requested)
     require(files == input_files(app, materials, requested), "Inputs changed during native inspection")
     name = package_name(identity, review)
-    files.update(generated_files(identity, requested, review))
+    schema = INSTALLATION_SCHEMA if requested.get("codeLicense") == GPL_LICENSE else 2 if "distribution" in identity else 1
+    files.update(generated_files(identity, requested, review, schema))
     manifest = {key: identity[key] for key in ("version", "build", "sourceRevision", "sourceTree", "executableSHA256")}
     manifest.update(
-        schemaVersion=3 if requested.get("codeLicense") == GPL_LICENSE else 2 if "distribution" in identity else 1,
+        schemaVersion=schema,
         product="Foldmark",
         architecture="arm64",
         evaluationBaseline="macOS 26.7.3 / Apple Silicon",
