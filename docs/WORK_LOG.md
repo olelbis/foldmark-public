@@ -1403,3 +1403,9 @@ No commit, push, merge, release or public site deployment is authorized by this 
 - Downloaded the exact published beta.2/build 25 and beta.3/build 26 ZIPs, validated published hashes and extracted signatures, and exercised the round trip in the same disposable profile on Apple Silicon/macOS 26.7.3. Verified the temporary native lock independently from the app in use.
 - Both draft recoveries produced exact rescue Markdown bytes, and saves preserved BOM/CRLF and the relative image path. Both apps displayed the valid isolated PNG in the follow-up check and retained its bytes on save. Recent entries and sidebar state crossed the pair, and no draft remained after the final save. [Scope, hashes and limits](M5_PRIVATE_UPDATES.md#public-beta2-and-beta3-transition-evidence).
 - Reused `go test ./internal/recovery ./internal/documents ./internal/desktop`; all passed. The published packages and their embedded guide, application source and installed app were unchanged. No CI or deployment ran.
+
+## 2026-12-09 - Beta.3 native caret and mode compatibility
+
+- Created `docs/m5-beta3-compatibility` from aligned main `8a544b1` and immediately ran `pnpm --dir frontend audit:dependencies`. The unfiltered audit found no known vulnerabilities. The existing Node launcher engine warning remains.
+- Checked the public beta.3/build 26 on macOS 26.7.3 with a fresh disposable profile and isolated native lock. Confirmed active bold, italic, inline link and inline-code markers, clean mode switches, cross-mode Undo/Redo, and exact-byte save/reopen after one intended edit. [Native evidence and limits](MARKDOWN_SUPPORT.md#m5-beta3-native-caret-and-mode-compatibility). No application defect was reproduced.
+- With Node 24.19.0, reused Vitest 5.0.5 on `visual-reveal.test.ts`, `visual.test.ts`, `source.test.ts`, `preservation.test.ts` and `workspace.test.ts`: 98 passed. No source, dependency, installed app or user data change. No CI or deployment ran.
