@@ -563,11 +563,11 @@ class PackageTests(unittest.TestCase):
         return data
 
     def test_gpl_source_companion_and_legacy_terms_never_mix(self):
-        """Schema3 on synthetic inputs retains source rights and excludes old NDA/expiry materials."""
+        """GPL packaging on synthetic inputs retains source rights and excludes old NDA/expiry materials."""
         policy, _ = self.gpl_fixture()
         archive = self.create()
         value = p.verify_archive(archive, p.digest(archive.read_bytes()))
-        self.assertEqual(value["schemaVersion"], 3)
+        self.assertEqual(value["schemaVersion"], 4)
         self.assertEqual(value["distribution"], policy)
         with zipfile.ZipFile(archive) as src:
             names = [name.split("/", 1)[1] for name in src.namelist()]
@@ -584,6 +584,37 @@ class PackageTests(unittest.TestCase):
         for name in ["NDA-TEST-PRIVATO-editabile.txt", "TERMINI-TEST-PRIVATO.txt"]:
             with self.subTest(extra=name), self.assertRaisesRegex(ValueError, "Files do not match"):
                 p.validate_identity(self.identity, dict(files, **{name: b"no redistribution"}))
+
+    def test_gpl_installation_guide_matches_archive_identity(self):
+        """Create and verify a beta fixture, then reject a rehashed guide for another build."""
+        self.gpl_fixture("v0.1.0-beta.4")
+        archive = self.create(review=True)
+        manifest = p.verify_archive(archive, p.digest(archive.read_bytes()))
+        _, files, _ = p.archive_bytes(archive)
+        self.assertIn(b"INSTALLATION.txt", files["README-TEST-PRIVATO.txt"])
+        self.assertNotIn(b"PUBLIC_BETA_INSTALLATION.md", files["README-TEST-PRIVATO.txt"])
+        guide = files["INSTALLATION.txt"]
+        self.assertIn(f"v0.1.0-beta.4 / build 18 / source {self.sha}".encode(), guide)
+        self.assertIn((archive.name + ".sha256").encode(), guide)
+        self.assertIn(b"adhoc-evaluation", guide)
+        self.assertIn(b"NOT FOR DELIVERY", guide)
+        for replacement in [None, guide.replace(b"build 18", b"build 17"), guide.replace(b"adhoc-evaluation", b"developer-id")]:
+            def change(entry, data):
+                """Rehash altered members so the independent guide check must reject them."""
+                if entry.filename.endswith("/INSTALLATION.txt"):
+                    return None if replacement is None else (entry, replacement)
+                if entry.filename.endswith("/MANIFEST.json"):
+                    manifest_files = dict(manifest["files"])
+                    if replacement is None:
+                        del manifest_files["INSTALLATION.txt"]
+                    else:
+                        manifest_files["INSTALLATION.txt"] = p.digest(replacement)
+                    data = p.json_bytes(dict(manifest, files=manifest_files))
+                return entry, data
+
+            with self.subTest(replacement=replacement is not None):
+                with self.assertRaisesRegex(ValueError, "installation guide|Instructions do not match"):
+                    p.verify_archive(self.rewrite(archive, change))
 
     def test_public_gpl_stable_package_and_report(self):
         """Run record/create/verify over disposable GPL stable inputs and reviewed notices."""
@@ -616,7 +647,7 @@ class PackageTests(unittest.TestCase):
             p.verify_archive(archive, digest, expected_team_id="ZZZZZ12345")
         manifest = p.verify_archive(archive, digest, expected_team_id=team)
         self.assertEqual(manifest["distribution"], policy)
-        self.assertEqual(manifest["schemaVersion"], 3)
+        self.assertEqual(manifest["schemaVersion"], 4)
         self.assertEqual(manifest["purpose"], "local-review-not-for-delivery")
         _, files, _ = p.archive_bytes(archive)
         self.assertIn("SOURCE-CODE.zip", files)
@@ -624,6 +655,11 @@ class PackageTests(unittest.TestCase):
         self.assertIn("UPDATE-RECOVERY.txt", files)
         self.assertEqual(files["Foldmark.app/" + p.TICKET], ticket_bytes)
         self.assertFalse(set(files) & {p.STABLE_TERMS, p.STABLE_TEXT, p.STABLE_PDF})
+        guide = files["INSTALLATION.txt"]
+        self.assertIn(b"Signing policy: developer-id", guide)
+        self.assertIn(b"Package purpose: stable", guide)
+        self.assertIn(team.encode(), guide)
+        self.assertNotIn(b"codesign --force", guide)
         report = files["REPORT-TEST.md"]
         self.assertNotIn(b"received private channel", report)
         self.assertIn(b"GitHub Issues", report)

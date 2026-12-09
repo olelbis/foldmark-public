@@ -10,7 +10,7 @@
 
 ## Historical schema 1/2 instructions and artifact records
 
-The remaining procedure/material tables describe the historical proprietary producer and exact archives only. New GPL source selects schema 3 and [the new source-companion contract](GPL_DISTRIBUTION.md); it must not use the NDA/stable agreements below. Canonical legacy templates are preserved to verify old archives.
+The remaining procedure/material tables describe the historical proprietary producer and exact archives only. New GPL ZIPs use schema 4 with a build-specific installation guide and [the GPL source-companion contract](GPL_DISTRIBUTION.md). Published schema 3 archives retain their original instructions. GPL packages must exclude the NDA/stable agreements below. Canonical legacy templates are preserved to verify old archives.
 
 The owner authorized proprietary evaluation and confirmed co-creator consent on 25 November 2026. This does not authorize public publication or delivery before completing the NDA fields/signatures. Earlier MIT/GPL builds cannot simply be relabeled. The supported reference baseline remains Apple Silicon/macOS 26.7.3; a lower binary deployment target does not expand that support.
 
