@@ -1423,3 +1423,14 @@ No commit, push, merge, release or public site deployment is authorized by this 
 - Reproduced the historical beta guide pointer with a disposable beta.4 fixture. New GPL ZIPs use schema 4 and include `INSTALLATION.txt`, generated from the exact version, build, source, checksum filename and signing policy. The internal README points to this file. The verifier rejects a missing, mismatched or out-of-schema guide, even if the manifest file hash was recalculated. Earlier schemas retain their original instructions.
 - Ran `create --review` and `verify` with the already extracted beta.3/build 26 app and matching GPL materials. The review ZIP provides its own installation guide. Both published beta.2 and beta.3 ZIPs passed read-only verification against their original SHA-256 values.
 - All 44 local Python tests passed, including the targeted fixture for altered instructions and the synthetic Developer ID stable policy. No runtime application change, CI, signing, Apple submission or deploy.
+
+## 2026-12-11 - M5 preliminary Foldmark name check
+
+- Created `docs/m5-foldmark-name-check` from aligned main `30a61a8` and immediately ran `pnpm --dir frontend audit:dependencies`. The unfiltered audit found no known vulnerabilities. The existing Node launcher engine warning remains.
+- Screened Italy, EU-level, US federal and Madrid System records. Recorded the exact searches with usable results and the remaining coverage, including the UK register and EU national databases. Found an exact-name open-source visual Markdown editor and adjacent same-name Chrome extensions. [Results and follow-up](M5_FOLDMARK_NAME_CHECK.md).
+- Documentation only. Final naming review stays open. No CI or deployment ran.
+
+## 2026-12-13 - M5 preliminary KoriDraft name check
+
+- Extended the draft name review on `docs/m5-foldmark-name-check`. Searches returned no full-name or tested variant match in the UIBM, EUIPO, USPTO and Madrid Monitor result sets. The closest software use is the Kori Markdown app. Recorded the expired EU Kori registration and the US KORI fitness-app filing in class 9, with coverage gaps. [Search details](M5_FOLDMARK_NAME_CHECK.md#koridraft-candidate-screen--13-december-2026).
+- Naming clearance remains open. Documentation only. No commit, CI or deployment ran.
